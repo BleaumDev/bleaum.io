@@ -745,3 +745,111 @@ export const CartIcon = (p: Props) => (
     </Pop>
   </AnimatedIcon>
 )
+
+// ── Marketing page icons (grow/marketing/page.tsx) ──
+
+// Email & SMS campaigns: a letter with a text bubble over it; the bubble hops on hover.
+export const CampaignIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${rr(4, 17, 33, 25, 3.5)}M6 20l14.5 11L35 20`} />
+    {[[4, 6, 1], [10, 9, 1.3], [16.5, 7, 1.6]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <g className={`${hov} origin-bottom-left group-hover:-translate-y-1 group-hover:-rotate-6`}>
+        <path d="M28 4h13a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7l-6 5v-5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" className={solid} />
+        {[29.5, 34.5, 39.5].map((x) => <circle key={x} cx={x} cy={12} r={1.5} className={cut} />)}
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Segmentation: a pie of customers; one slice pulls out on hover.
+export const SegmentIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d="M21 10a17 17 0 1 0 17 17H21z" />
+    {[[13.5, 21], [13.5, 32], [24, 36]].map(([x, y], i) => <Dot key={i} x={x} y={y} r={2.2} />)}
+    <Pop>
+      <path d="M26 5a17 17 0 0 1 17 17H26z" className={`${solid} ${hov} origin-bottom-left group-hover:translate-x-1 group-hover:-translate-y-1`} />
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Push notifications: an alert sliding out of a phone; it nudges further on hover.
+export const PushIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${rr(7, 4, 24, 40, 4.5)}M15 8.5h8`} />
+    {[15, 19, 23].map((x) => <Dot key={x} x={x} y={38} r={1.2} />)}
+    <Pop>
+      <g className={`${hov} origin-center group-hover:translate-x-1 group-hover:scale-105`}>
+        <rect x="16" y="15" width="30" height="14" rx="4" className={solid} />
+        <circle cx="22.5" cy="22" r="2.5" className={cut} />
+        <path d="M28 19.5h13M28 24.5h8" className="stroke-navy-900" />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Win back: a customer inside an arrow that comes round again; it turns on hover.
+export const WinBackIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${ring(24, 19.5, 5.5)}M14.5 34c1-5 5-7.5 9.5-7.5s8.5 2.5 9.5 7.5`} />
+    <g className="transition-transform duration-700 ease-soft [transform-origin:24px_24px] group-hover:rotate-[40deg]">
+      <path {...D} d="M42 24a18 18 0 1 1-6-13.4" className={acc} />
+      <Pop>
+        <path d="M32 15l7.5-9 2.5 11z" className={solid} />
+      </Pop>
+    </g>
+    {[[44.5, 34, 1.3], [41, 40, 1]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+  </AnimatedIcon>
+)
+
+// Birthdays & anniversaries: a cake; the flame flickers on hover.
+export const BirthdayIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${rr(7, 25, 34, 18, 3)}M24 25v-8`} />
+    <path {...D} d="M7 33c2.8 4 5.7 4 8.5 0s5.7-4 8.5 0 5.7 4 8.5 0 5.7-4 8.5 0" className={acc} />
+    <Pop>
+      <path d="M24 3c2.8 3.3 4 5.5 4 7a4 4 0 0 1-8 0c0-1.5 1.2-3.7 4-7z" className={`${solid} ${hov} origin-bottom group-hover:scale-125`} />
+    </Pop>
+    {[[8, 12, 1.3], [13, 18, 1], [39, 11, 1.5], [35, 18, 1]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+  </AnimatedIcon>
+)
+
+// Deals: a price tag with a percent stamp; the tag swings on hover.
+export const DealIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <g className={`${hov} origin-top-right group-hover:rotate-6`}>
+      <path {...D} d={`M25 5h15a3 3 0 0 1 3 3v15L23 43 5 25z${ring(36, 12, 2.5)}`} />
+      <Pop>
+        <circle cx="22.5" cy="25.5" r="9" className={solid} />
+        <path d="M19 29l7-7" className="stroke-navy-900" />
+        <circle cx="19.5" cy="22.5" r="1.6" className={cut} />
+        <circle cx="25.5" cy="28.5" r="1.6" className={cut} />
+      </Pop>
+    </g>
+    {[[7, 8, 1.4], [13, 5, 1], [41, 39, 1.3]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+  </AnimatedIcon>
+)
+
+// QR loyalty scan: a code with a scan line that sweeps down on hover.
+export const QrIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={rr(5, 5, 15, 15, 3) + rr(28, 5, 15, 15, 3) + rr(5, 28, 15, 15, 3)} />
+    {[[12.5, 12.5], [35.5, 12.5], [12.5, 35.5]].map(([x, y], i) => <Dot key={i} x={x} y={y} r={2.8} />)}
+    {[[30.5, 30.5], [41, 30.5], [35.75, 35.75], [30.5, 41], [41, 41]].map(([x, y]) => <Dot key={`${x},${y}`} x={x} y={y} r={2.2} />)}
+    <Pop>
+      <rect x="2" y="22.5" width="44" height="3" rx="1.5" className={`${solid} ${hov} group-hover:translate-y-2.5`} />
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Slow day boost: a calendar whose sales line climbs; the arrow pushes up on hover.
+export const BoostIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${rr(4, 9, 40, 35, 4)}M4 18h40M14 4v10M34 4v10`} />
+    <path {...D} d="M11 38l8-8 6 4 10-10" strokeWidth={2.25} className={acc} />
+    {[[11, 25], [38, 38]].map(([x, y], i) => <Dot key={i} x={x} y={y} r={1.5} />)}
+    <Pop>
+      <path d="M29.5 22.5h8v8z" strokeWidth={1.5} className={`${hov} origin-center fill-copper-400 stroke-copper-400 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:scale-125`} />
+    </Pop>
+  </AnimatedIcon>
+)

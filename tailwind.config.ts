@@ -115,6 +115,11 @@ const config = {
         "to-cart": { "0%, 14%": { transform: "translate(0, 0)", opacity: "0" }, "18%": { opacity: "1" }, "46%": { transform: "translate(var(--tx), var(--ty))", opacity: "1" }, "50%, 100%": { transform: "translate(var(--tx), var(--ty))", opacity: "0" } },
         bump: { "0%, 46%, 66%, 100%": { transform: "scale(1)" }, "54%": { transform: "scale(1.4)" } },
         typing: { "0%": { transform: "scaleX(0)" }, "45%, 90%": { transform: "scaleX(1)" }, "100%": { transform: "scaleX(0)" } },
+        // Marketing hero: the megaphone kicks and its sound arcs ripple (1.5s); a customer reacts as a message lands (4.5s,
+        // a message arrives at 45%).
+        shout: { "0%, 30%, 100%": { transform: "scale(1)" }, "6%": { transform: "scale(.965) rotate(-1.5deg)" }, "16%": { transform: "scale(1.02) rotate(.6deg)" } },
+        blare: { "0%, 100%": { opacity: ".18", transform: "translateX(-7px)" }, "40%": { opacity: "1", transform: "translateX(4px)" } },
+        react: { "0%, 42%": { opacity: "0", transform: "scale(0)" }, "48%": { opacity: "1", transform: "scale(1.3)" }, "54%, 86%": { opacity: "1", transform: "scale(1)" }, "94%, 100%": { opacity: "0", transform: "scale(.6)" } },
       },
       animation: {
         rise: "rise .7s cubic-bezier(.2, .7, .2, 1) both",
@@ -132,6 +137,9 @@ const config = {
         "to-cart": "to-cart 4.5s cubic-bezier(.5, 0, .3, 1) infinite",
         bump: "bump 4.5s ease-in-out infinite",
         typing: "typing 4.5s steps(14) infinite",
+        shout: "shout 1.5s ease-out infinite",
+        blare: "blare 1.5s ease-out infinite",
+        react: "react 4.5s ease-out infinite both",
       },
     },
   },

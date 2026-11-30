@@ -1,25 +1,12 @@
-import type { ComponentType } from "react"
+import { Fragment, type ComponentType } from "react"
 import type { Metadata } from "next"
-import {
-  ArrowRightIcon,
-  BarChart2Icon,
-  BellIcon,
-  CalendarIcon,
-  CheckIcon,
-  GiftIcon,
-  HeartIcon,
-  MailIcon,
-  ReceiptIcon,
-  ShoppingCartIcon,
-  SmartphoneIcon,
-  StarIcon,
-  TargetIcon,
-  TrendingUpIcon,
-  ZapIcon,
-} from "lucide-react"
+import { ArrowRightIcon, CheckIcon } from "lucide-react"
+import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
+import { Road } from "@/components/views/integrations-hero-art"
+import { MarketingHeroArt } from "@/components/views/marketing-hero-art"
 
 export const metadata: Metadata = {
   title: "Marketing & Loyalty",
@@ -27,7 +14,7 @@ export const metadata: Metadata = {
     "Loyalty programs, campaigns and customer segments that bring shoppers back, all connected to your POS.",
 }
 
-type Icon = ComponentType<{ className?: string }>
+type Icon = ComponentType<{ className?: string; delay?: number }>
 
 // Copy is unchanged from the old page. website-updates/marketing.md #51 is already applied, and the 40% and
 // 2.3x claims (#49, #50) stay out. The "Coming Soon" tags (#48) and the 300+ count (#52) wait on the business.
@@ -35,21 +22,21 @@ const benefits = ["Personal messages that convert", "Loyalty programs that work"
 
 const features: { icon: Icon; title: string; text: string; items: string[]; tag: string; quote?: string }[] = [
   {
-    icon: MailIcon,
+    icon: icons.CampaignIcon,
     title: "Smart Email & SMS Campaigns",
     text: "Send the right message at the right time. No marketing degree required—just results.",
     items: ["Drag-and-drop campaign builder", "Pre-built templates", "A/B testing built-in"],
     tag: "Coming Soon",
   },
   {
-    icon: TargetIcon,
+    icon: icons.SegmentIcon,
     title: "Customer Segmentation That Works",
     text: "Target based on real behavior—purchase history, visit frequency, favorite products.",
     items: ["Smart customer segments", "Behavioral triggers", "Purchase-based targeting"],
     tag: "Coming Soon",
   },
   {
-    icon: HeartIcon,
+    icon: icons.MarketingIcon,
     title: "Loyalty Programs That Stick",
     text: "Keep customers coming back with rewards they actually want—and you can actually afford.",
     items: ["Points & rewards system", "VIP tiers", "Birthday & anniversary perks"],
@@ -57,7 +44,7 @@ const features: { icon: Icon; title: string; text: string; items: string[]; tag:
     quote: "Our regulars spend more since we launched loyalty.",
   },
   {
-    icon: BarChart2Icon,
+    icon: icons.ReportingIcon,
     title: "Real-Time Results",
     text: "See what's working instantly. Track opens, clicks, sales, and ROI—all in one dashboard.",
     items: ["Live campaign tracking", "Revenue attribution", "Customer journey insights"],
@@ -68,57 +55,57 @@ const features: { icon: Icon; title: string; text: string; items: string[]; tag:
 
 const automation: { icon: Icon; title: string; text: string }[] = [
   {
-    icon: ZapIcon,
+    icon: icons.LightningIcon,
     title: "Smart Triggers & Automated Campaigns",
     text: "Smart triggers, push notifications, and seamless campaigns that work across web, app, and in-store",
   },
   {
-    icon: SmartphoneIcon,
+    icon: icons.PushIcon,
     title: "Push Notifications on Mobile",
     text: "Reach customers instantly through personalized, scheduled push alerts in your branded mobile app.",
   },
   {
-    icon: GiftIcon,
+    icon: icons.ReferIcon,
     title: "Welcome New Customers",
     text: "First-time visitor? Send a warm welcome with an automatic offer via text or app notification.",
   },
   {
-    icon: CalendarIcon,
+    icon: icons.WinBackIcon,
     title: "Win Back Lost Customers",
     text: "Haven't seen them in 30 days? Auto-send a \"We miss you\" deal to bring them back.",
   },
   {
-    icon: StarIcon,
+    icon: icons.BirthdayIcon,
     title: "Birthday & Anniversary Rewards",
     text: "Send personalized messages and gifts tied to key dates—fully automated.",
   },
   {
-    icon: ReceiptIcon,
+    icon: icons.DealIcon,
     title: "BOGO & Targeted Deals",
     text: "Run mix-and-match promotions, category-specific discounts, or time-sensitive flash sales across both web and app.",
   },
   {
-    icon: SmartphoneIcon,
+    icon: icons.QrIcon,
     title: "Loyalty QR Code Scanning",
     text: "Let customers scan in-store with your mobile app to earn and redeem loyalty points instantly.",
   },
   {
-    icon: BellIcon,
+    icon: icons.NotificationsIcon,
     title: "Loyalty Point Reminders",
     text: "Nudge customers when they're close to rewards—automatically.",
   },
   {
-    icon: GiftIcon,
+    icon: icons.InventoryIcon,
     title: "Low Stock Alerts for VIPs",
     text: "Let your best customers know when top products are about to run out.",
   },
   {
-    icon: TrendingUpIcon,
+    icon: icons.BoostIcon,
     title: "Slow Day Boosters",
     text: "Having a quiet Tuesday? Auto-send limited-time offers to nearby customers via app or SMS.",
   },
   {
-    icon: ShoppingCartIcon,
+    icon: icons.DevicesIcon,
     title: "Syncs with Your Website & Storefront",
     text: "Every campaign works across your online store, ecommerce, and in-store checkout—automatically.",
   },
@@ -126,12 +113,12 @@ const automation: { icon: Icon; title: string; text: string }[] = [
 
 const mobile: { icon: Icon; title: string; text: string }[] = [
   {
-    icon: BellIcon,
+    icon: icons.PushIcon,
     title: "Push Notifications",
     text: "Send targeted messages straight to their lock screen through your custom mobile app—fast, personal, and action-driven.",
   },
   {
-    icon: ShoppingCartIcon,
+    icon: icons.StoreIcon,
     title: "Website & App Sync",
     text: "Every promo, deal, or flash alert goes live across your app and website automatically—no double entry, no delays.",
   },
@@ -139,46 +126,26 @@ const mobile: { icon: Icon; title: string; text: string }[] = [
 
 const tick = <CheckIcon className="mt-1 size-4 shrink-0 text-h-accent" aria-hidden="true" />
 const tickDk = <CheckIcon className="mt-1 size-4 shrink-0 text-copper-400" aria-hidden="true" />
+const dot = <span className={ui.dotmark} aria-hidden="true" />
+const card = `${ui.lift} group flex h-full rounded-card border border-h-line bg-h-surface`
 
-// Icon chip: navy with a copper icon and a faint copper ring.
-const chip = "grid shrink-0 place-items-center rounded-ctl bg-navy-800 text-copper-400 shadow-[inset_0_0_0_1px_rgba(223,151,112,.28)]"
-
-// Decorative push notification, drawn in CSS. No text, so it adds no copy.
-const Note = ({ icon: I, cls }: { icon: Icon; cls: string }) => (
-  <div
-    className={`absolute flex w-64 animate-rise items-center gap-3 rounded-2xl border border-white/15 bg-navy-900/90 p-3 shadow-[0_24px_48px_-16px_rgba(0,0,0,.7)] backdrop-blur ${cls}`}
-  >
-    <span className={`${chip} size-10`}>
-      <I className="size-5" />
-    </span>
-    <div className="flex-1">
-      <div className="h-2 w-3/4 rounded-full bg-white/25" />
-      <div className="mt-2 h-1.5 w-1/2 rounded-full bg-white/15" />
-    </div>
-  </div>
-)
-
-// Decorative loyalty app: a phone with a points bar, and two notifications over it.
-function Preview() {
+// The wide first card of the autopilot band shows the idea as a picture: a trigger fires, a push goes out, a reward lands.
+const FLOW: Icon[] = [icons.LightningIcon, icons.PushIcon, icons.GiftIcon]
+function Flow() {
   return (
-    <div className="relative hidden h-[27rem] lg:block" aria-hidden="true">
-      <div className="absolute right-6 top-0 w-60 animate-rise rounded-[2rem] border-2 border-white/25 bg-navy-950 p-3 shadow-[0_32px_64px_-24px_rgba(0,0,0,.8)] [animation-delay:200ms]">
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/25" />
-        <div className="h-24 rounded-xl bg-[linear-gradient(100deg,rgba(223,151,112,.38),rgba(223,151,112,.04))]" />
-        <div className="mt-3 h-2 rounded-full bg-white/10">
-          <div className="h-full w-2/3 rounded-full bg-copper-400" />
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-2.5">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="rounded-lg bg-white/[.07] p-2">
-              <div className="h-14 rounded-md bg-white/[.07]" />
-              <div className="mt-2 h-1.5 w-3/4 rounded-full bg-copper-400/60" />
-            </div>
-          ))}
-        </div>
-      </div>
-      <Note icon={BellIcon} cls="left-0 top-14 [animation-delay:380ms]" />
-      <Note icon={GiftIcon} cls="bottom-12 left-10 [animation-delay:520ms]" />
+    <div className="flex items-center justify-center gap-1" aria-hidden="true">
+      {FLOW.map((I, i) => (
+        <Fragment key={i}>
+          {i > 0 && (
+            <svg viewBox="0 0 48 24" className="w-8 shrink-0 overflow-visible sm:w-12" fill="none">
+              <Road from={[3, 12]} to={[45, 12]} i={i} />
+            </svg>
+          )}
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl border border-h-line bg-h-bg">
+            <I className="size-10 text-h-text" delay={0.4 + i * 0.35} />
+          </span>
+        </Fragment>
+      ))}
     </div>
   )
 }
@@ -190,8 +157,8 @@ export default function MarketingPage() {
 
       {/* Hero */}
       <section className={`relative overflow-hidden text-white ${ui.heroBg}`} aria-labelledby="mkt-h">
-        <Bloom />
-        <div className={`${ui.wrap} relative grid items-center gap-12 py-hero lg:grid-cols-[7fr_5fr]`}>
+        {/* No Bloom here: its dots would swallow the dotted trails, and the art has the mark on its floor */}
+        <div className={`${ui.wrap} relative grid items-center gap-10 py-band lg:grid-cols-[1fr_1fr] lg:gap-14`}>
           <div>
             <h1 id="mkt-h" className={`${ui.h1} max-w-[16ch] animate-rise`}>
               Turn customers into regulars
@@ -215,7 +182,10 @@ export default function MarketingPage() {
               </DemoLink>
             </div>
           </div>
-          <Preview />
+          {/* The megaphone reaching its chosen customers, with the loyalty card */}
+          <div className="mx-auto w-full max-w-[33rem]">
+            <MarketingHeroArt />
+          </div>
         </div>
       </section>
 
@@ -225,12 +195,10 @@ export default function MarketingPage() {
           {features.map((f, i) => (
             <li key={f.title} {...ui.rv(i % 2)}>
               {/* The reveal and the hover lift both set `transition`, so they sit on separate elements. */}
-              <div className={`${ui.lift} group relative flex h-full flex-col overflow-hidden rounded-card border border-h-line bg-h-surface p-6 sm:p-8`}>
+              <div className={`${card} relative flex-col overflow-hidden p-6 sm:p-8`}>
                 <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#DF9770,transparent)] opacity-0 transition-opacity duration-250 group-hover:opacity-100" />
                 <div className="mb-5 flex items-start justify-between gap-4">
-                  <span className={`${chip} size-12`}>
-                    <f.icon className="size-6" />
-                  </span>
+                  <f.icon className="size-14 text-h-text" delay={0.2 + (i % 2) * 0.12} />
                   <span className="rounded-full bg-copper-400/[.16] px-3 py-1 text-[.8125rem] font-semibold text-h-accent">
                     {f.tag}
                   </span>
@@ -246,9 +214,11 @@ export default function MarketingPage() {
                   ))}
                 </ul>
                 {f.quote && (
-                  <p className="mt-6 border-l-2 border-copper-400 pl-4 font-display text-[1rem] font-medium leading-[1.5]">
-                    &ldquo;{f.quote}&rdquo;
-                  </p>
+                  <div className="mt-auto pt-6">
+                    <p className="border-l-2 border-copper-400 pl-4 font-display text-[1rem] font-medium leading-[1.5]">
+                      &ldquo;{f.quote}&rdquo;
+                    </p>
+                  </div>
                 )}
               </div>
             </li>
@@ -260,7 +230,7 @@ export default function MarketingPage() {
       <section className={`home-dk py-pad ${ui.heroBg}`} aria-labelledby="auto-h">
         <div className={ui.wrap}>
           <div {...ui.rv(0, "max-w-[60ch]")}>
-            <span className={ui.dotmark} aria-hidden="true" />
+            {dot}
             <h2 id="auto-h" className={ui.h2}>Marketing on Autopilot</h2>
             <p className="mt-4 text-[1.125rem] text-h-muted">
               Set it once, watch it work. Our smart automation and mobile tools handle the heavy lifting—so you can
@@ -269,13 +239,15 @@ export default function MarketingPage() {
           </div>
           <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {automation.map((a, i) => (
-              <li key={a.title} {...ui.rv(i % 3, i === 0 ? "lg:col-span-2" : "")}>
-                <div className={`${ui.lift} flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
-                  <span className={`${chip} size-11`}>
-                    <a.icon className="size-5" />
-                  </span>
-                  <h3 className={ui.h3}>{a.title}</h3>
-                  <p className="text-[.9375rem] text-h-muted">{a.text}</p>
+              // The first card is double width, which fills the grid: 12 cells for 11 cards
+              <li key={a.title} {...ui.rv(i % 3, i === 0 ? "md:col-span-2" : "")}>
+                <div className={`${card} gap-6 p-6 ${i === 0 ? "flex-col sm:flex-row sm:items-center sm:justify-between" : "flex-col gap-4"}`}>
+                  <div className="flex flex-col gap-4">
+                    <a.icon className="size-14 text-h-text" delay={0.2 + (i % 3) * 0.12} />
+                    <h3 className={ui.h3}>{a.title}</h3>
+                    <p className="max-w-[40ch] text-[.9375rem] text-h-muted">{a.text}</p>
+                  </div>
+                  {i === 0 && <Flow />}
                 </div>
               </li>
             ))}
@@ -287,7 +259,7 @@ export default function MarketingPage() {
       <section className="bg-h-surface2 py-pad" aria-labelledby="mobile-h">
         <div className={`${ui.wrap} grid items-start gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20`}>
           <div {...ui.rv()}>
-            <span className={ui.dotmark} aria-hidden="true" />
+            {dot}
             <h2 id="mobile-h" className={ui.h2}>Built for How Customers Really Shop</h2>
             <p className="mt-4 text-h-muted">
               Your customers live on their phones. With push notifications, mobile alerts, and real-time offers across
@@ -298,10 +270,8 @@ export default function MarketingPage() {
           <ul className="grid gap-4 sm:grid-cols-2">
             {mobile.map((m, i) => (
               <li key={m.title} {...ui.rv(i)}>
-                <div className={`${ui.lift} flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
-                  <span className={`${chip} size-11`}>
-                    <m.icon className="size-5" />
-                  </span>
+                <div className={`${card} flex-col gap-4 p-6`}>
+                  <m.icon className="size-14 text-h-text" delay={0.2 + i * 0.12} />
                   <h3 className={ui.h3}>{m.title}</h3>
                   <p className="text-[.9375rem] text-h-muted">{m.text}</p>
                 </div>
@@ -316,6 +286,7 @@ export default function MarketingPage() {
         <Bloom cta />
         <div className={ui.wrap}>
           <div {...ui.rv(0, "relative max-w-[60ch]")}>
+            <icons.ValuesIcon className="mb-4 size-16 text-white" delay={0.2} />
             <h2 id="cta-h" className={`${ui.heading} text-h2 font-normal`}>Ready to Build Real Loyalty?</h2>
             <p className="mt-3 text-[1.25rem] text-fog-200">
               300+ retailers use Bleaum to turn one-time buyers into regulars. See how it could work for you in a live
