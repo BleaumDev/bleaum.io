@@ -1,14 +1,6 @@
 import { Fragment, type ComponentType } from "react"
 import type { Metadata } from "next"
-import {
-  ArrowRightIcon,
-  BanknoteIcon,
-  CheckIcon,
-  CreditCardIcon,
-  LinkIcon,
-  QrCodeIcon,
-  WalletIcon,
-} from "lucide-react"
+import { ArrowRightIcon, CheckIcon } from "lucide-react"
 import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
@@ -129,12 +121,12 @@ const industries: { icon: Icon; name: string }[] = [
 
 // Each stack is the old "A + B" line split into its parts, so the words are unchanged.
 const method: Record<string, Icon> = {
-  "Credit Terminal": CreditCardIcon,
-  "Virtual ACH": BanknoteIcon,
-  "QR Wallet": QrCodeIcon,
-  eCommerce: LinkIcon,
-  "Standard Processing": WalletIcon,
-  "Card Processing": CreditCardIcon,
+  "Credit Terminal": icons.MiniTerminalIcon,
+  "Virtual ACH": icons.MiniBankIcon,
+  "QR Wallet": icons.MiniQrIcon,
+  eCommerce: icons.MiniCartIcon,
+  "Standard Processing": icons.MiniWalletIcon,
+  "Card Processing": icons.MiniSwipeIcon,
 }
 
 const workflows: { icon: Icon; name: string; stack: string[] }[] = [
@@ -386,7 +378,8 @@ export default function PaymentsPage() {
                               data-fx="pill"
                               className="inline-flex items-center gap-2 rounded-full border border-h-line bg-h-surface2 px-3 py-1.5 text-[.875rem] font-medium"
                             >
-                              <I className="size-4 text-h-accent" aria-hidden="true" />
+                              {/* Two colours, as on the larger icons: lines follow the text, details stay copper */}
+                              <I className="size-4 text-h-text" delay={0.5 + j * 0.2} />
                               {m}
                             </span>
                           </Fragment>

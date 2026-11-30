@@ -966,3 +966,89 @@ export const EventsIcon = (p: Props) => (
     </Pop>
   </AnimatedIcon>
 )
+
+// ── Payment method icons (the workflow tags on grow/payments/page.tsx) ──
+// Made to be read at 16px: heavy lines, few parts, motions big enough to see. Each also keeps one small motion going.
+
+// Their dots skip the large icons' twinkle: faded to a third, a dot this small loses its colour.
+const Mini = ({ children, className = "size-4", delay }: Props & { children: ReactNode }) => (
+  <AnimatedIcon className={`${className} [stroke-width:4] [&_[data-dot]]:!opacity-100`} delay={delay}>
+    {children}
+  </AnimatedIcon>
+)
+// A looping part. It sits inside <Pop>, because GSAP owns the transform of the [data-pop] group itself.
+const Loop = ({ children, motion }: { children: ReactNode; motion: string }) => (
+  <Pop>
+    <g className={`[transform-box:fill-box] ${motion}`}>{children}</g>
+  </Pop>
+)
+
+// Credit terminal: its receipt keeps printing.
+export const MiniTerminalIcon = (p: Props) => (
+  <Mini {...p}>
+    <Loop motion="origin-bottom motion-safe:animate-mi-print">
+      <path d="M16 15V2l4 2.800L24 2l4 2.800L32 2v13z" strokeWidth={1.5} className="fill-copper-400 stroke-copper-400" />
+    </Loop>
+    <path {...D} d={`${rr(9, 16, 30, 30, 6)}M18 26h12`} />
+    {[17, 24, 31].map((x) => <Dot key={x} x={x} y={37} r={3.2} />)}
+  </Mini>
+)
+
+// Virtual ACH: the bank's roof hops.
+export const MiniBankIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d="M11 24v13M24 24v13M37 24v13M5 43h38" />
+    <Loop motion="motion-safe:animate-mi-hop">
+      <path d="M24 5l20 13H4z" className="fill-copper-400 stroke-copper-400" />
+    </Loop>
+  </Mini>
+)
+
+// QR wallet: a line scans the code.
+export const MiniQrIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d={rr(5, 5, 15, 15, 3) + rr(28, 5, 15, 15, 3) + rr(5, 28, 15, 15, 3)} />
+    {[[30.5, 30.5], [41.5, 30.5], [36, 36], [30.5, 41.5], [41.5, 41.5]].map(([x, y]) => <Dot key={`${x},${y}`} x={x} y={y} r={3} />)}
+    <Loop motion="motion-safe:animate-mi-scan">
+      <rect x="2" y="22" width="44" height="4.5" rx="2.25" className={solid} />
+    </Loop>
+  </Mini>
+)
+
+// eCommerce: an item keeps dropping into the cart.
+export const MiniCartIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d="M3 10h6l6 24h22l6-17H12" />
+    <Dot x={18} y={42} r={3.8} />
+    <Dot x={35} y={42} r={3.8} />
+    <Loop motion="motion-safe:animate-mi-drop">
+      <rect x="20" y="16" width="15" height="12" rx="3" className={solid} />
+    </Loop>
+  </Mini>
+)
+
+// Standard processing: a card slides in and out of a wallet.
+export const MiniWalletIcon = (p: Props) => (
+  <Mini {...p}>
+    <Loop motion="origin-bottom motion-safe:animate-mi-peek">
+      <rect x="11" y="4" width="23" height="15" rx="3" className={solid} />
+    </Loop>
+    <path {...D} d={`${rr(4, 17, 40, 27, 6)}M44 25H33a5.500 5.500 0 0 0 0 11h11`} />
+    <Dot x={34} y={30.5} r={2.6} />
+  </Mini>
+)
+
+// Card processing: a card swipes through, trailing speed lines.
+export const MiniSwipeIcon = (p: Props) => (
+  <Mini {...p}>
+    <Pop>
+      <path d="M1 17h5M0 25h6M2 33h4" className={`${acc} motion-safe:animate-mi-streak`} />
+    </Pop>
+    <g className="motion-safe:animate-mi-swipe">
+      <path {...D} d={`${rr(11, 12, 35, 25, 5)}M11 20.500h35`} />
+      <Pop>
+        <rect x="17" y="26.500" width="11" height="5.500" rx="1.8" className={solid} />
+      </Pop>
+    </g>
+  </Mini>
+)
