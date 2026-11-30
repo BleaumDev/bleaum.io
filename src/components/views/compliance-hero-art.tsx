@@ -22,7 +22,7 @@ const line = "#C9D5E1"
 const slate = "#53687F"
 
 // A solid's side: copies of its face stepped back one unit at a time, farthest first, so the edge stays hard.
-const layers = (n: number) => Array.from({ length: n }, (_, i) => n - i)
+export const layers = (n: number) => Array.from({ length: n }, (_, i) => n - i)
 
 // A gear with `n` teeth, turned so it starts at `turn` degrees. n divides by 4, so the spin stays centred.
 const gearPath = (n: number, outer: number, inner: number, turn: number) =>
@@ -207,7 +207,7 @@ function Agency() {
 }
 
 // A report card shell: a white slab with a solid side.
-function Slab({ w, h }: { w: number; h: number }) {
+export function Slab({ w, h }: { w: number; h: number }) {
   const card = { width: w, height: h, rx: 16 }
   return (
     <>
@@ -276,9 +276,21 @@ const TILES = [
   { Icon: icons.IntegrationsIcon, cx: 406, cy: 610, tie: "M406 570V560" },
 ]
 
-export function ComplianceHeroArt() {
+// Icon tiles: html over the art, so the icons assemble themselves as they do everywhere else. (cx, cy) is a tile's
+// middle in the art's units, and `delay` starts each icon assembling just as the intro pops its tile.
+type Tile = { Icon: typeof icons.LockIcon; cx: number; cy: number }
+export function IconTiles({ tiles, width, height, delay }: { tiles: Tile[]; width: number; height: number; delay: number }) {
   const pct = (v: number, of: number) => `${(v / of) * 100}%`
+  return tiles.map(({ Icon, cx, cy }, i) => (
+    <div key={i} data-s="tile" className="absolute" style={{ left: pct(cx - TILE / 2, width), top: pct(cy - TILE / 2, height), width: pct(TILE, width) }}>
+      <div className="grid aspect-square place-items-center rounded-[21%] bg-white shadow-[1px_1px_0_#6F849B,2px_2px_0_#6F849B,3px_3px_0_#6F849B,4px_4px_0_#6F849B,5px_5px_0_#6F849B,6px_6px_0_#6F849B,7px_7px_0_#B4C4D3]">
+        <Icon className="h-auto w-[68%] text-navy-900 [stroke-width:2.25]" delay={delay + i * 0.12} />
+      </div>
+    </div>
+  ))
+}
 
+export function ComplianceHeroArt() {
   return (
     <ComplianceHeroIntro>
       <div className="relative aspect-[612/650] w-full" aria-hidden="true">
@@ -300,15 +312,7 @@ export function ComplianceHeroArt() {
           <Gauge />
           <Label />
         </svg>
-        {/* Icon tiles: html over the art, so the icons assemble themselves as they do everywhere else */}
-        {TILES.map(({ Icon, cx, cy }, i) => (
-          <div key={i} data-s="tile" className="absolute" style={{ left: pct(cx - TILE / 2, FW), top: pct(cy - TILE / 2, FH), width: pct(TILE, FW) }}>
-            <div className="grid aspect-square place-items-center rounded-[21%] bg-white shadow-[1px_1px_0_#6F849B,2px_2px_0_#6F849B,3px_3px_0_#6F849B,4px_4px_0_#6F849B,5px_5px_0_#6F849B,6px_6px_0_#6F849B,7px_7px_0_#B4C4D3]">
-              {/* The delay starts the icon assembling just as the intro pops its tile */}
-              <Icon className="h-auto w-[68%] text-navy-900 [stroke-width:2.25]" delay={2.5 + i * 0.12} />
-            </div>
-          </div>
-        ))}
+        <IconTiles tiles={TILES} width={FW} height={FH} delay={2.5} />
       </div>
     </ComplianceHeroIntro>
   )
