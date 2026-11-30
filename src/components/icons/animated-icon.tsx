@@ -16,14 +16,14 @@ export function AnimatedIcon({ children, className = "size-14", delay = 0 }: { c
     const mm = gsap.matchMedia()
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const q = (s: string) => el.querySelectorAll<SVGElement>(s)
-      const dots = q("[data-dot]")
+      const [dots, lines, pops] = [q("[data-dot]"), q("[data-draw]"), q("[data-pop]")]
       const fromCenter = (axis: "cx" | "cy") => (_: number, d: SVGElement) => 24 - +d.getAttribute(axis)!
-      const tl = gsap
-        .timeline({ paused: true, delay })
-        .from(dots, { x: fromCenter("cx"), y: fromCenter("cy"), scale: 0, transformOrigin: "50% 50%", duration: 0.7, stagger: 0.05, ease: "back.out(2.5)" })
-        .from(q("[data-draw]"), { strokeDashoffset: 1.05, duration: 0.8, stagger: 0.1, ease: "power2.inOut" }, 0.15)
-        .from(q("[data-pop]"), { scale: 0, rotate: -60, transformOrigin: "50% 50%", duration: 0.7, ease: "back.out(2.5)" }, "-=0.45")
-        .to(dots, { opacity: 0.35, duration: 1.4, ease: "sine.inOut", stagger: { each: 0.35, from: "random", repeat: -1, yoyo: true } })
+      // Not every icon has all three parts, and GSAP warns about an empty target, so each step needs its parts
+      const tl = gsap.timeline({ paused: true, delay })
+      if (dots.length) tl.from(dots, { x: fromCenter("cx"), y: fromCenter("cy"), scale: 0, transformOrigin: "50% 50%", duration: 0.7, stagger: 0.05, ease: "back.out(2.5)" })
+      if (lines.length) tl.from(lines, { strokeDashoffset: 1.05, duration: 0.8, stagger: 0.1, ease: "power2.inOut" }, 0.15)
+      if (pops.length) tl.from(pops, { scale: 0, rotate: -60, transformOrigin: "50% 50%", duration: 0.7, ease: "back.out(2.5)" }, "-=0.45")
+      if (dots.length) tl.to(dots, { opacity: 0.35, duration: 1.4, ease: "sine.inOut", stagger: { each: 0.35, from: "random", repeat: -1, yoyo: true } })
       // Plays once the icon is half on screen (scrolled to, or its header menu opened).
       // Resets only once it is fully gone below the screen, or hidden with its closed menu (a zero-size box), so
       // scrolling down to it plays it again. One that leaves off the top stays finished for the scroll back up.

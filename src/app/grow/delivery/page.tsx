@@ -1,9 +1,10 @@
 import type { ComponentType } from "react"
 import type { Metadata } from "next"
-import { MapPinIcon, PackageIcon, RefreshCwIcon, SmartphoneIcon, SmileIcon, ZapIcon } from "lucide-react"
-import { Bloom } from "@/components/views/bloom"
+import { ArrowRightIcon, CheckIcon } from "lucide-react"
+import * as icons from "@/components/icons/product-icons"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
+import { DeliveryCtaArt, DeliveryHeroArt } from "@/components/views/delivery-hero-art"
 
 export const metadata: Metadata = {
   title: "Delivery",
@@ -11,12 +12,12 @@ export const metadata: Metadata = {
     "Route planning, a connected driver app, live tracking and ID and signature checks for retail delivery.",
 }
 
-type Feature = { icon: ComponentType<{ className?: string }>; title: string; text: string; items: string[] }
+type Feature = { icon: ComponentType<{ className?: string; delay?: number }>; title: string; text: string; items: string[] }
 
 // Copy is unchanged from the old page; website-updates/delivery.md #64 and #65 are already applied.
 const core: Feature[] = [
   {
-    icon: RefreshCwIcon,
+    icon: icons.OrderDoorIcon,
     title: "From Order to Door—No Guesswork",
     text: "No more switching tabs or copying addresses. Orders flow straight from your POS to the driver app.",
     items: [
@@ -26,7 +27,7 @@ const core: Feature[] = [
     ],
   },
   {
-    icon: SmartphoneIcon,
+    icon: icons.DriverAppIcon,
     title: "A Driver App Drivers Actually Like",
     text: "No more lost drivers or missed stops. Focus on delivering, not troubleshooting.",
     items: [
@@ -37,7 +38,7 @@ const core: Feature[] = [
     ],
   },
   {
-    icon: MapPinIcon,
+    icon: icons.ZoneIcon,
     title: "Zones, GPS, and Full Control",
     text: "Set your own rules—by zone, GPS, time, or order value. Deliver where and when you want.",
     items: [
@@ -48,7 +49,7 @@ const core: Feature[] = [
     ],
   },
   {
-    icon: PackageIcon,
+    icon: icons.WholesaleIcon,
     title: "Inventory on Wheels—No More Guesswork",
     text: "Track every item, every stop, every time. Compliance is built in.",
     items: [
@@ -62,7 +63,7 @@ const core: Feature[] = [
 
 const more: Feature[] = [
   {
-    icon: ZapIcon,
+    icon: icons.DeliveryIcon,
     title: "Deliver More, Stress Less",
     text: "Whether you've got one driver or a fleet, deliver more, faster—with less stress.",
     items: [
@@ -73,7 +74,7 @@ const more: Feature[] = [
     ],
   },
   {
-    icon: SmileIcon,
+    icon: icons.EtaIcon,
     title: "Customers Know Exactly What's Happening",
     text: "No more 'where's my order?' calls. Real-time updates and driver ETAs.",
     items: [
@@ -85,21 +86,22 @@ const more: Feature[] = [
   },
 ]
 
+// The hero's selling lines are the page's own, from the cards below: no new copy.
+const heroPoints = [core[0].items[0], core[1].items[1], core[1].items[3]]
+
 function Card({ f, i }: { f: Feature; i: number }) {
-  const Icon = f.icon
   return (
     // The reveal and the hover lift both set `transition`, so they sit on separate elements.
     <li {...ui.rv(i)}>
-      <div className={`${ui.lift} flex h-full flex-col rounded-card border border-h-line bg-h-surface p-6 sm:p-8`}>
-        <span className="mb-5 grid size-11 place-items-center rounded-ctl bg-h-surface2 text-h-accent">
-          <Icon className="size-5" />
-        </span>
+      <div className={`${ui.lift} group relative flex h-full flex-col overflow-hidden rounded-card border border-h-line bg-h-surface p-6 sm:p-8`}>
+        <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#DF9770,transparent)] opacity-0 transition-opacity duration-250 group-hover:opacity-100" />
+        <f.icon className="mb-5 size-14 text-h-text" delay={0.2 + i * 0.12} />
         <h2 className={ui.h3}>{f.title}</h2>
         <p className="mt-2 text-[.9375rem] text-h-muted">{f.text}</p>
         <ul className="mt-5 grid gap-3 border-t border-h-line pt-5 text-[.9375rem]">
           {f.items.map((t) => (
             <li key={t} className="flex gap-3">
-              <span className="mt-[.55em] size-1.5 shrink-0 rounded-full bg-h-accent" aria-hidden="true" />
+              <CheckIcon className="mt-1 size-4 shrink-0 text-h-accent" aria-hidden="true" />
               {t}
             </li>
           ))}
@@ -116,21 +118,39 @@ export default function DeliveryPage() {
 
       {/* Hero */}
       <section className={`relative overflow-hidden text-white ${ui.heroBg}`} aria-labelledby="delivery-h">
-        <Bloom />
-        <div className={`${ui.wrap} relative py-hero`}>
-          <h1 id="delivery-h" className={`${ui.h1} animate-rise`}>
-            Bleaum Last-Mile Delivery
-          </h1>
-          <p className="mt-5 max-w-[34ch] animate-rise font-display text-quote font-medium leading-[1.4] [animation-delay:90ms]">
-            Real-time routes. Fewer headaches. Happy customers.
-          </p>
-          <p className="mt-4 max-w-[52ch] animate-rise text-[1.125rem] text-fog-200 [animation-delay:180ms]">
-            We built Bleaum Delivery after too many nights tracking down lost drivers, fixing manifest mistakes, and
-            fielding &quot;where&apos;s my order?&quot; calls. Now, your team can see every order, every route, and every
-            delivery—live.
-          </p>
-          <div className={`${ui.actions} mt-8 animate-rise [animation-delay:270ms]`}>
-            <DemoLink className={`${ui.btnCopper} ${ui.stack}`}>Book a Demo</DemoLink>
+        {/* No Bloom here: its dots would swallow the dotted trails */}
+        <div className={`${ui.wrap} relative grid items-center gap-10 py-band lg:grid-cols-[1fr_1fr] lg:gap-14`}>
+          <div>
+            <h1 id="delivery-h" className={`${ui.h1} max-w-[16ch] animate-rise`}>
+              Bleaum Last-Mile Delivery
+            </h1>
+            <p className={`${ui.heading} mt-5 animate-rise text-[clamp(1.625rem,1.2rem+1.5vw,2.25rem)] font-medium [animation-delay:90ms]`}>
+              <span className="block">Real-time routes.</span> <span className="block">Fewer headaches.</span>{" "}
+              <span className="block text-copper-400">Happy customers.</span>
+            </p>
+            <p className="mt-5 max-w-[52ch] animate-rise text-[1.125rem] text-fog-200 [animation-delay:150ms]">
+              We built Bleaum Delivery after too many nights tracking down lost drivers, fixing manifest mistakes, and
+              fielding &quot;where&apos;s my order?&quot; calls. Now, your team can see every order, every route, and every
+              delivery—live.
+            </p>
+            <ul className="mt-6 grid animate-rise gap-2.5 border-t border-white/15 pt-6 [animation-delay:210ms]">
+              {heroPoints.map((t) => (
+                <li key={t} className="flex gap-3 font-medium">
+                  <CheckIcon className="mt-1 size-4 shrink-0 text-copper-400" aria-hidden="true" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className={`${ui.actions} mt-8 animate-rise [animation-delay:270ms]`}>
+              <DemoLink className={`${ui.btnCopper} ${ui.stack} gap-2`}>
+                Book a Demo
+                <ArrowRightIcon className="size-4" aria-hidden="true" />
+              </DemoLink>
+            </div>
+          </div>
+          {/* An order travelling from the store to the driver app, then out to three doors */}
+          <div className="mx-auto w-full max-w-[34rem]">
+            <DeliveryHeroArt />
           </div>
         </div>
       </section>
@@ -155,9 +175,10 @@ export default function DeliveryPage() {
 
       {/* Call to action */}
       <section className={`relative overflow-hidden py-pad text-white ${ui.ctaBg}`} aria-labelledby="cta-h">
-        <Bloom cta />
-        <div className={ui.wrap}>
+        {/* No Bloom here: the art prints the mark on its own floor */}
+        <div className={`${ui.wrap} grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14`}>
           <div {...ui.rv(0, "relative max-w-[60ch]")}>
+            <icons.DeliveryIcon className="mb-4 size-16 text-white" delay={0.2} />
             <h2 id="cta-h" className={`${ui.heading} text-h2 font-normal`}>Ready for Delivery That Just Works?</h2>
             <p className="mt-3 text-[1.25rem] text-fog-200">
               Want to see how Bleaum Delivery could work for your team? Let&apos;s set up a quick demo and show you the
@@ -169,6 +190,10 @@ export default function DeliveryPage() {
                 <span className="sm:hidden">Schedule a Demo</span>
               </DemoLink>
             </div>
+          </div>
+          {/* The van at the door, the parcel delivered, the customer updated */}
+          <div className="mx-auto w-full max-w-[31rem]">
+            <DeliveryCtaArt />
           </div>
         </div>
       </section>

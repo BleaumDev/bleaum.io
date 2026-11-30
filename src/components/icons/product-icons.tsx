@@ -967,6 +967,65 @@ export const EventsIcon = (p: Props) => (
   </AnimatedIcon>
 )
 
+// ── Delivery page icons (grow/delivery/page.tsx) ──
+
+// Order to door: a parcel arriving at an open doorway; it slides closer on hover.
+export const OrderDoorIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d="M19 43V9a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v34M15 43h31" />
+    <Dot x={37} y={25} r={2.25} />
+    {[[4, 21, 1.1], [9, 21, 1.4], [14, 21, 1.7]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <g className={`${hov} group-hover:translate-x-1.5`}>
+        <rect x="5" y="27" width="21" height="16" rx="2.5" className={solid} />
+        <path d="M15.5 27v6" className="stroke-navy-900" />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Driver app: a phone with the turn-by-turn arrow; it drives forward on hover.
+export const DriverAppIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${rr(10, 4, 28, 40, 5)}M20 9h8`} />
+    {[19, 24, 29].map((x) => <Dot key={x} x={x} y={38} r={1.3} />)}
+    <Pop>
+      <path d="M24 14l9 19.500-9-5-9 5z" className={`${solid} ${hov} origin-center group-hover:-translate-y-1 group-hover:scale-110`} />
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Zones and GPS: a drawn delivery zone with a locator inside; the locator turns on hover.
+export const ZoneIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d="M7 14L27 5l15 12-5 23-26 3z" />
+    {[[7, 14], [27, 5], [42, 17], [37, 40], [11, 43]].map(([x, y]) => <Dot key={`${x},${y}`} x={x} y={y} r={3} />)}
+    <Pop>
+      <g className="transition-transform duration-700 ease-soft [transform-origin:24px_24px] group-hover:rotate-90">
+        <circle cx="24" cy="24" r="6.5" className={solid} />
+        <circle cx="24" cy="24" r="2.2" className={cut} />
+        <path d="M24 13v4M24 31v4M13 24h4M31 24h4" className={acc} />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Live updates and ETAs: a drop-off pin with a clock on it; the hands sweep on hover.
+export const EtaIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`M18 42S5 30.500 5 19.500a13 13 0 0 1 26 0c0 1.500-.2 3-.7 4.500${ring(18, 19, 4.5)}`} />
+    {[[36, 7, 1.7], [42, 12, 1.3], [8, 44, 1], [28, 44, 1]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <circle cx="34" cy="33" r="11" className={solid} />
+      <path
+        d="M34 27v6l4.500 2.500"
+        strokeWidth={2.25}
+        className="stroke-navy-900 transition-transform duration-700 ease-soft [transform-origin:34px_33px] group-hover:rotate-[360deg]"
+      />
+    </Pop>
+  </AnimatedIcon>
+)
+
 // ── Payment method icons (the workflow tags on grow/payments/page.tsx) ──
 // Made to be read at 16px: heavy lines, few parts, motions big enough to see. Each also keeps one small motion going.
 
