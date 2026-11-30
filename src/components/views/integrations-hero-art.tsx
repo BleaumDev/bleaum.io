@@ -51,7 +51,7 @@ function Carton({ x, y }: { x: number; y: number }) {
 }
 
 // A dotted road with a copper packet riding it, away from the box (toward it when `inbound`). `i` staggers the packets.
-export function Road({ from, to, inbound, i }: { from: Pt; to: Pt; inbound?: boolean; i: number }) {
+export function Road({ from, to, inbound, i, glow = true }: { from: Pt; to: Pt; inbound?: boolean; i: number; glow?: boolean }) {
   const d = `M${p(from)}L${p(to)}`
   return (
     <>
@@ -60,7 +60,7 @@ export function Road({ from, to, inbound, i }: { from: Pt; to: Pt; inbound?: boo
       {[
         { w: 22, c: "#DF9770", o: 0.3 },
         { w: 10, c: "#FFE2C6", o: 1 },
-      ].map((s) => (
+      ].slice(glow ? 0 : 1).map((s) => (
         <path
           key={s.w}
           d={d}

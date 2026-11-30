@@ -18,9 +18,6 @@ const build: Build = (root, q) => {
   return (
     gsap
       .timeline({ paused: true, defaults: { ease: "power3.out" } })
-      // The mark on the floor ripples out from its centre
-      .from(root.querySelectorAll('[data-s="floor"] circle'), { attr: { r: 0 }, duration: 0.6, ease: "back.out(3)", stagger: (_: number, c: Element) => Math.hypot(+c.getAttribute("cx")!, +c.getAttribute("cy")!) * 0.003 }, 0)
-      .from(q("shadow"), { ...mid, scale: 0, opacity: 0, duration: 0.8, stagger: 0.4 }, 0.2)
       // The spreadsheet scatters in, and the stores drop
       .from(q("sheet"), { opacity: 0, duration: 0.5 }, 0.1)
       .from(q("cell"), { x: () => gsap.utils.random(-120, 120), y: () => gsap.utils.random(-160, 60), opacity: 0, duration: 0.8, stagger: { each: 0.012, from: "random" } }, 0.2)

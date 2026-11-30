@@ -82,7 +82,7 @@ export default function ReportingAnalyticsPage() {
 
       {/* Hero */}
       <section className={`relative overflow-hidden text-white ${ui.heroBg}`} aria-labelledby="rep-h">
-        {/* No Bloom here: its dots would swallow the dotted trails, and the art has the mark on its floor */}
+        {/* No Bloom here: its dots would swallow the dotted trails */}
         <div className={`${ui.wrap} relative grid items-center gap-10 py-band lg:grid-cols-[1fr_1fr] lg:gap-14`}>
           <div>
             <h1 id="rep-h" className={`${ui.h1} max-w-[20ch] animate-rise`}>

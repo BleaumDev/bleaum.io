@@ -9,6 +9,8 @@ import { ReportingCtaIntro, ReportingHeroIntro } from "./reporting-hero-intro"
 // floats beside it. Wordless, so it adds no copy. Its own silhouette: not the open box (Home, Integrations), the
 // platform (Industries), the POS tablet, the web store (Ecommerce), the megaphone (Marketing), the card terminal
 // (Payments) or the city slab (Delivery).
+// Kept crisp on purpose: solid colours, nothing tilted, no soft shadows or glows, and nothing large drifting (a moving
+// edge renders soft).
 // On load the scene builds itself: reporting-hero-intro.tsx animates the data-s hooks (keep them off elements that
 // have their own transform attribute or CSS animation).
 const FW = 612
@@ -33,16 +35,16 @@ const PEAK = TREND[TREND.length - 1]
 // The spreadsheet behind the lens: dim, so only what the glass covers reads clearly.
 function Sheet() {
   return (
-    <g transform="translate(66 62) rotate(-8 255 190)">
+    <g transform="translate(72 56)">
       <g data-s="sheet">
-        <rect width={500} height={374} rx={18} fill="#FFFFFF" fillOpacity={0.05} stroke="#FFFFFF" strokeOpacity={0.12} strokeWidth={2} />
+        <rect width={500} height={374} rx={18} fill="#12263C" stroke="#35516E" strokeWidth={2} />
       </g>
       {Array.from({ length: 9 }, (_, r) =>
         Array.from({ length: 6 }, (_, c) => (
           <g key={`${r},${c}`} transform={`translate(${20 + c * 78} ${20 + r * 38})`}>
             <g data-s="cell">
-              <rect width={70} height={28} rx={6} fill="#FFFFFF" fillOpacity={r ? 0.05 : 0.12} />
-              <rect x={10} y={11} width={22 + ((r * 7 + c * 13) % 30)} height={6} rx={3} fill="#FFFFFF" fillOpacity={0.16} />
+              <rect width={70} height={28} rx={6} fill={r ? "#1A324C" : "#29455F"} />
+              <rect x={10} y={11} width={22 + ((r * 7 + c * 13) % 30)} height={6} rx={3} fill="#3F5C7A" />
             </g>
           </g>
         )),
@@ -69,13 +71,13 @@ function Lens() {
         {[-80, -25, 30].map((cx, i) => (
           <g key={cx} transform={`translate(${cx} -124)`}>
             <g data-s="kpi">
-              <rect width={50} height={34} rx={8} fill={i ? "#FFFFFF" : ink} stroke={i ? line : ink} strokeWidth={1.5} />
+              <rect width={50} height={34} rx={8} fill={i ? "#FFFFFF" : ink} stroke={i ? "#A9BBCC" : ink} strokeWidth={2} />
               <rect x={9} y={9} width={22} height={5} rx={2.5} fill={i ? line : slate} />
               <rect x={9} y={20} width={32} height={7} rx={3.5} fill={i ? ink : copper} />
             </g>
           </g>
         ))}
-        {[-48, -2, 44].map((gy) => <path key={gy} d={`M-128 ${gy}H128`} stroke={line} strokeWidth={1.5} strokeDasharray="4 6" />)}
+        {[-48, -2, 44].map((gy) => <path key={gy} d={`M-128 ${gy}H128`} stroke="#B4C4D3" strokeWidth={2} strokeDasharray="4 6" />)}
         {BARS.map((h, i) => (
           <g key={i} data-s="bar">
             <rect x={barX(i)} y={BASE - h} width={26} height={h} rx={6} fill={i === BARS.length - 1 ? "url(#rp-peak)" : "url(#rp-bar)"} />
@@ -115,7 +117,7 @@ const SLICES = [
 ]
 function Donut() {
   return (
-    <g transform="translate(16 238) rotate(-6)">
+    <g transform="translate(16 238)">
       <rect y={9} width={150} height={170} rx={18} fill="#8FA3B8" />
       <rect width={150} height={170} rx={18} fill="#F8FAFC" />
       <g transform="translate(75 66) rotate(-90)">
@@ -124,8 +126,9 @@ function Donut() {
           <circle key={s.at} data-s="slice" r={40} pathLength={100} stroke={s.c} strokeWidth={19} strokeDasharray={`${s.len} 100`} transform={`rotate(${s.at * 3.6})`} />
         ))}
       </g>
+      {/* The mark, cut down to nine dots big enough to stay sharp */}
       <g transform="translate(75 66)" fill={ink}>
-        <Mark r={16} gap={5} dot={2.4} />
+        {[-1, 0, 1].flatMap((x) => [-1, 0, 1].map((y) => <circle key={`${x},${y}`} cx={x * 9} cy={y * 9} r={[4, 3, 2.2][Math.abs(x) + Math.abs(y)]} />))}
       </g>
       {SLICES.map((s, i) => (
         <g key={s.at} data-s="legend">
@@ -162,19 +165,19 @@ const STORES = [
   { x: 440, y: 590 },
   { x: 548, y: 538 },
 ]
-// From each store's roof up to the lens rim.
-const ROADS: { from: Pt; to: Pt }[] = [
-  { from: [326, 470], to: [346, 424] },
-  { from: [438, 498], to: [420, 416] },
-  { from: [538, 446], to: [488, 374] },
-]
+// From the top of each store's roof toward the lens's centre, ending under the rim so no gap shows.
+const ROADS: { from: Pt; to: Pt }[] = STORES.map(({ x, y }) => {
+  const [dx, dy] = [x - LENS.x, y - 72 - LENS.y]
+  const k = (LENS.r + 2) / Math.hypot(dx, dy)
+  return { from: [x, y - 72], to: [LENS.x + dx * k, LENS.y + dy * k] }
+})
 
-// The four features of the page, floating round the scene, each tied to what it belongs to.
+// The four features of the page, set round the scene, each tied to what it belongs to.
 const TILES = [
-  { Icon: icons.InsightsAssistantIcon, cx: 96, cy: 108, tie: "M96 146V190H184" },
-  { Icon: icons.OneSystemIcon, cx: 570, cy: 72, tie: "M532 72H476V104" },
-  { Icon: icons.StateSyncIcon, cx: 570, cy: 316, tie: "M570 278V236H534" },
-  { Icon: icons.ReportingIcon, cx: 92, cy: 590, tie: "M130 590Q210 606 266 566" },
+  { Icon: icons.InsightsAssistantIcon, cx: 96, cy: 108, tie: "M96 146V190H180" },
+  { Icon: icons.OneSystemIcon, cx: 570, cy: 72, tie: "M532 72H476V108" },
+  { Icon: icons.StateSyncIcon, cx: 570, cy: 316, tie: "M570 278V236H530" },
+  { Icon: icons.ReportingIcon, cx: 92, cy: 590, tie: "M130 590Q210 606 271 564" },
 ]
 
 export function ReportingHeroArt() {
@@ -185,7 +188,6 @@ export function ReportingHeroArt() {
       <div className="relative aspect-[612/650] w-full" aria-hidden="true">
         <svg viewBox={`0 0 ${FW} ${FH}`} className="absolute inset-0 size-full overflow-visible" fill="none">
           <defs>
-            <radialGradient id="rp-shadow"><stop stopColor="#030A13" stopOpacity=".7" /><stop offset="1" stopColor="#030A13" stopOpacity="0" /></radialGradient>
             <linearGradient id="rp-rim" x1="-150" y1="-150" x2="150" y2="150" gradientUnits="userSpaceOnUse"><stop stopColor="#FFD2B0" /><stop offset=".5" stopColor="#DF9770" /><stop offset="1" stopColor="#8F4F2F" /></linearGradient>
             <linearGradient id="rp-glass" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFFFFF" /><stop offset="1" stopColor="#DCE6EF" /></linearGradient>
             <linearGradient id="rp-grip" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#3A79A9" /><stop offset="1" stopColor="#0F2F4C" /></linearGradient>
@@ -193,34 +195,23 @@ export function ReportingHeroArt() {
             <linearGradient id="rp-peak" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#F2B48F" /><stop offset="1" stopColor="#B9714A" /></linearGradient>
           </defs>
 
-          {/* The mark printed across the floor */}
-          <g data-s="floor" transform="matrix(.866 .5 -.866 .5 380 520)" fill="#F2B48F" fillOpacity={0.17}>
-            <Mark r={220} gap={22} dot={4.6} />
-          </g>
-          <ellipse data-s="shadow" cx={440} cy={570} rx={200} ry={70} fill="url(#rp-shadow)" />
-          <ellipse data-s="shadow" cx={250} cy={500} rx={180} ry={34} fill="url(#rp-shadow)" />
-
           <Sheet />
 
           {/* Live data running from each store into the lens */}
           {ROADS.map((r, i) => (
             <g key={i} data-s="road">
-              <Road {...r} i={i} />
+              <Road {...r} i={i} glow={false} />
             </g>
           ))}
 
           <g data-s="lens">
-            <g className="animate-float motion-reduce:animate-none">
-              <Lens />
-            </g>
+            <Lens />
           </g>
 
           {STORES.map((s) => <Store key={s.x} {...s} />)}
 
           <g data-s="donut">
-            <g className="animate-float motion-reduce:animate-none" style={{ animationDelay: "-2s" }}>
-              <Donut />
-            </g>
+            <Donut />
           </g>
 
           {TILES.map((t) => (
@@ -230,12 +221,9 @@ export function ReportingHeroArt() {
         {/* Icon tiles: html over the art, so the icons assemble themselves as they do everywhere else */}
         {TILES.map(({ Icon, cx, cy }, i) => (
           <div key={i} data-s="tile" className="absolute" style={{ left: pct(cx - TILE / 2, FW), top: pct(cy - TILE / 2, FH), width: pct(TILE, FW) }}>
-            <div
-              className="grid aspect-square place-items-center rounded-[21%] bg-white shadow-[0_14px_16px_rgba(3,10,19,.6)] animate-float motion-reduce:animate-none"
-              style={{ animationDelay: `${-i * 0.9}s` }}
-            >
+            <div className="grid aspect-square place-items-center rounded-[21%] bg-white shadow-[0_5px_0_#8FA3B8]">
               {/* The delay starts the icon assembling just as the intro pops its tile */}
-              <Icon className="h-auto w-[64%] text-navy-900" delay={2.7 + i * 0.12} />
+              <Icon className="h-auto w-[68%] text-navy-900 [stroke-width:2.25]" delay={2.7 + i * 0.12} />
             </div>
           </div>
         ))}
