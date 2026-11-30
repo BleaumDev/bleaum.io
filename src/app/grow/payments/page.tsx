@@ -3,30 +3,18 @@ import type { Metadata } from "next"
 import {
   ArrowRightIcon,
   BanknoteIcon,
-  BarChart2Icon,
-  BriefcaseIcon,
-  CalendarIcon,
   CheckIcon,
   CreditCardIcon,
-  DollarSignIcon,
-  HeartIcon,
   LinkIcon,
-  LockIcon,
   QrCodeIcon,
-  SettingsIcon,
-  ShieldCheckIcon,
-  ShoppingBagIcon,
-  ShoppingCartIcon,
-  TrendingUpIcon,
-  TruckIcon,
-  UserIcon,
   WalletIcon,
-  ZapIcon,
 } from "lucide-react"
+import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
 import { WorkflowsFx } from "@/components/views/workflows-fx"
+import { PaymentsHeroArt } from "@/components/views/payments-hero-art"
 
 export const metadata: Metadata = {
   title: "Payments",
@@ -34,20 +22,20 @@ export const metadata: Metadata = {
     "Bleaum Pay brings card terminals, pay-by-bank, QR wallet and online payments into your POS and ecommerce.",
 }
 
-type Icon = ComponentType<{ className?: string }>
+type Icon = ComponentType<{ className?: string; delay?: number }>
 
 // Copy is unchanged from the old page. website-updates/payments.md #54 to #59 and #61 are already applied there, and
 // the Cashless ATM pairing and the 25-30% claim stay out. The quote's attribution (#63) waits on the business.
 // The one new line, "Mix. Match. Get paid." with its sentence under Workflows, is #130 and is awaiting CEO review.
 const features: { icon: Icon; title: string; text?: string; items: string[] }[] = [
   {
-    icon: WalletIcon,
+    icon: icons.CashOffIcon,
     title: "No Cash, No Problem",
     text: "Let your customers pay how they want—right from their bank, online or in-store. No more fumbling for cash, no more awkward 'cash only' signs.",
     items: ["End-to-end encrypted", "Built for regulated retail", "Ready to use—no extra hardware, no downloads"],
   },
   {
-    icon: TrendingUpIcon,
+    icon: icons.BasketIcon,
     title: "Bigger Orders, Happier Customers",
     items: [
       "Repeat customers come back faster with easy checkout",
@@ -55,7 +43,7 @@ const features: { icon: Icon; title: string; text?: string; items: string[] }[] 
     ],
   },
   {
-    icon: ShieldCheckIcon,
+    icon: icons.DrawerIcon,
     title: "Ditch the Cash Drawer",
     items: [
       "Protect your team and your store—less cash means less risk",
@@ -64,20 +52,22 @@ const features: { icon: Icon; title: string; text?: string; items: string[] }[] 
     ],
   },
   {
-    icon: ZapIcon,
+    icon: icons.TapIcon,
     title: "One-Tap Setup for Shoppers",
     text: "After a quick one-time setup, your customers can pay with a single tap—online or in-store. No cards, no PINs, no confusion.",
     items: ["Quick one-time customer setup", "Single tap payments in-store and online", "No cards, no PINs, no confusion"],
   },
 ]
 
-const safe: { label: string; text: string }[] = [
-  { label: "Security First", text: "End-to-end encrypted payments, built for regulated retail" },
+const safe: { icon: Icon; label: string; text: string }[] = [
+  { icon: icons.LockIcon, label: "Security First", text: "End-to-end encrypted payments, built for regulated retail" },
   {
+    icon: icons.LightningIcon,
     label: "Efficiency Built-In",
     text: "Linked directly to your POS and Bleaum Ecommerce—no data entry, no syncing headaches",
   },
   {
+    icon: icons.OneSystemIcon,
     label: "Completely Integrated",
     text: "Manage everything in one place: inventory, orders, payments, and customers",
   },
@@ -85,35 +75,35 @@ const safe: { label: string; text: string }[] = [
 
 const solutions: { icon: Icon; title: string; use: string; how: string; best: string }[] = [
   {
-    icon: CreditCardIcon,
+    icon: icons.TerminalIcon,
     title: "Credit Card Terminals",
     use: "In-store swipe, chip, tap payments",
     how: "Accept all 4 card types via secure hardware",
     best: "Retail, Wellness, Regulated Retail",
   },
   {
-    icon: BanknoteIcon,
+    icon: icons.BankIcon,
     title: "Virtual ACH / Pay-by-Bank",
     use: "Cardless, cashless, direct-from-bank transactions",
     how: "One-time setup, QR or link-based checkout, fast funding",
     best: "Delivery, Subscriptions, eComm, Repeat Buyers",
   },
   {
-    icon: QrCodeIcon,
+    icon: icons.QrIcon,
     title: "QR Code Wallet",
     use: "App-based, tap-to-pay solution",
     how: "Customer scans QR code, confirms bank-linked payment",
     best: "Retail, Wellness, Loyalty Programs",
   },
   {
-    icon: LinkIcon,
+    icon: icons.DevicesIcon,
     title: "eComm + POS Integration",
     use: "Unified payments across online and in-store",
     how: "Orders, payments, and inventory synced in real time",
     best: "Businesses using Bleaum POS or eComm",
   },
   {
-    icon: WalletIcon,
+    icon: icons.PaymentsIcon,
     title: "Standard Payment Processing",
     use: "Traditional payments for non-regulated businesses",
     how: "Swipe, tap, and online checkout through standard rails",
@@ -122,19 +112,19 @@ const solutions: { icon: Icon; title: string; use: string; how: string; best: st
 ]
 
 const why: { icon: Icon; title: string; text: string }[] = [
-  { icon: SettingsIcon, title: "Modular Setup", text: "Choose the solutions that match your business model" },
-  { icon: ShieldCheckIcon, title: "Compliance-Ready", text: "Built for complex industries, but flexible for all" },
-  { icon: LinkIcon, title: "Integrated Platform", text: "Syncs with Bleaum POS & eCommerce — no double entry" },
-  { icon: DollarSignIcon, title: "Clear Pricing", text: "Pricing explained up front" },
-  { icon: BarChart2Icon, title: "Real-Time Reporting", text: "Live sales, funding, and performance insights" },
-  { icon: UserIcon, title: "Customer-Centric UX", text: "ACH, Wallet, Cards — however they want to pay" },
+  { icon: icons.WorkflowIcon, title: "Modular Setup", text: "Choose the solutions that match your business model" },
+  { icon: icons.RegulatedIcon, title: "Compliance-Ready", text: "Built for complex industries, but flexible for all" },
+  { icon: icons.IntegrationsIcon, title: "Integrated Platform", text: "Syncs with Bleaum POS & eCommerce — no double entry" },
+  { icon: icons.PricingIcon, title: "Clear Pricing", text: "Pricing explained up front" },
+  { icon: icons.ReportingIcon, title: "Real-Time Reporting", text: "Live sales, funding, and performance insights" },
+  { icon: icons.PeopleIcon, title: "Customer-Centric UX", text: "ACH, Wallet, Cards — however they want to pay" },
 ]
 
 const industries: { icon: Icon; name: string }[] = [
-  { icon: ShoppingCartIcon, name: "Retail" },
-  { icon: HeartIcon, name: "Wellness" },
-  { icon: CalendarIcon, name: "Events" },
-  { icon: BriefcaseIcon, name: "Professional Services" },
+  { icon: icons.ConvenienceIcon, name: "Retail" },
+  { icon: icons.WellnessIcon, name: "Wellness" },
+  { icon: icons.EventsIcon, name: "Events" },
+  { icon: icons.CareersIcon, name: "Professional Services" },
 ]
 
 // Each stack is the old "A + B" line split into its parts, so the words are unchanged.
@@ -148,52 +138,23 @@ const method: Record<string, Icon> = {
 }
 
 const workflows: { icon: Icon; name: string; stack: string[] }[] = [
-  { icon: ShoppingCartIcon, name: "Retail Shop", stack: ["Credit Terminal", "Virtual ACH"] },
-  { icon: TruckIcon, name: "Delivery-Only Retail", stack: ["Virtual ACH", "QR Wallet"] },
-  { icon: HeartIcon, name: "Wellness Studio", stack: ["Credit Terminal", "eCommerce"] },
-  { icon: ShoppingBagIcon, name: "Retail Boutique", stack: ["Credit Terminal", "Standard Processing"] },
-  { icon: BriefcaseIcon, name: "High-Ticket B2B", stack: ["Virtual ACH", "Card Processing"] },
+  { icon: icons.ConvenienceIcon, name: "Retail Shop", stack: ["Credit Terminal", "Virtual ACH"] },
+  { icon: icons.DeliveryIcon, name: "Delivery-Only Retail", stack: ["Virtual ACH", "QR Wallet"] },
+  { icon: icons.WellnessIcon, name: "Wellness Studio", stack: ["Credit Terminal", "eCommerce"] },
+  { icon: icons.ApparelIcon, name: "Retail Boutique", stack: ["Credit Terminal", "Standard Processing"] },
+  { icon: icons.CareersIcon, name: "High-Ticket B2B", stack: ["Virtual ACH", "Card Processing"] },
 ]
 
+// The hero's selling lines are the page's own, from further down: no new copy. Each one speaks for Bleaum Pay as a
+// whole, so none turns a single feature's promise into a platform-wide one.
+const pitch = "No matter your vertical, Bleaum Pay offers a frictionless, secure, and fully scalable way to get paid."
+const heroPoints = [safe[0].text, why[2].text, why[3].text]
+
 const tick = <CheckIcon className="mt-1 size-4 shrink-0 text-h-accent" aria-hidden="true" />
+const tickDk = <CheckIcon className="mt-1 size-4 shrink-0 text-copper-400" aria-hidden="true" />
 
-// Icon chip: navy with a copper icon and a faint copper ring.
-const chip = "grid shrink-0 place-items-center rounded-ctl bg-navy-800 text-copper-400 shadow-[inset_0_0_0_1px_rgba(223,151,112,.28)]"
-
-// Decorative QR code. The three corner finders and a scatter of cells, no text.
-const qr = ["1110111", "1010101", "1110111", "0101010", "1110011", "1010110", "1110101"]
-
-// Decorative checkout: a card terminal with a keypad, and a QR wallet card over it. No text, so it adds no copy.
-function Preview() {
-  return (
-    <div className="relative hidden h-[27rem] lg:block" aria-hidden="true">
-      <div className="absolute right-6 top-0 w-56 animate-rise rounded-[1.75rem] border-2 border-white/25 bg-navy-950 p-4 shadow-[0_32px_64px_-24px_rgba(0,0,0,.8)] [animation-delay:200ms]">
-        <div className="flex h-20 items-end rounded-xl bg-[linear-gradient(100deg,rgba(223,151,112,.38),rgba(223,151,112,.04))] p-3">
-          <div className="h-2.5 w-1/2 rounded-full bg-white/40" />
-        </div>
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {Array.from({ length: 12 }, (_, i) => (
-            <div key={i} className="h-8 rounded-md bg-white/[.07]" />
-          ))}
-        </div>
-        <div className="mt-3 h-8 rounded-md bg-copper-400/80" />
-      </div>
-      <div className="absolute bottom-6 left-0 w-44 animate-rise rounded-2xl border border-white/15 bg-navy-900/90 p-3 shadow-[0_24px_48px_-16px_rgba(0,0,0,.7)] backdrop-blur [animation-delay:380ms]">
-        <div className="grid grid-cols-7 gap-1 rounded-lg bg-white/90 p-2">
-          {qr.flatMap((row, r) =>
-            [...row].map((c, i) => <span key={`${r}${i}`} className={`aspect-square rounded-[2px] ${c === "1" ? "bg-navy-950" : ""}`} />),
-          )}
-        </div>
-        <div className="mt-3 flex items-center gap-2">
-          <span className={`${chip} size-7`}>
-            <CheckIcon className="size-4" />
-          </span>
-          <div className="h-1.5 flex-1 rounded-full bg-white/20" />
-        </div>
-      </div>
-    </div>
-  )
-}
+const dot = <span className={ui.dotmark} aria-hidden="true" />
+const card = `${ui.lift} group flex h-full rounded-card border border-h-line bg-h-surface`
 
 export default function PaymentsPage() {
   return (
@@ -202,14 +163,15 @@ export default function PaymentsPage() {
 
       {/* Hero */}
       <section className={`relative overflow-hidden text-white ${ui.heroBg}`} aria-labelledby="pay-h">
-        <Bloom />
-        <div className={`${ui.wrap} relative grid items-center gap-12 py-hero lg:grid-cols-[7fr_5fr]`}>
+        {/* No Bloom here: its dots would swallow the dotted trails, and the art has the mark on its floor */}
+        <div className={`${ui.wrap} relative grid items-center gap-10 py-band lg:grid-cols-[1fr_1fr] lg:gap-14`}>
           <div>
             <h1 id="pay-h" className={`${ui.h1} max-w-[16ch] animate-rise`}>
               Bleaum Pay
             </h1>
-            <p className={`${ui.h3} mt-4 max-w-[28ch] animate-rise text-copper-400 [animation-delay:90ms]`}>
-              One Payment Platform. Every Business. Fully Covered
+            <p className={`${ui.heading} mt-5 animate-rise text-[clamp(1.625rem,1.2rem+1.5vw,2.25rem)] font-medium [animation-delay:90ms]`}>
+              <span className="block">One Payment Platform.</span> <span className="block">Every Business.</span>{" "}
+              <span className="block text-copper-400">Fully Covered</span>
             </p>
             {/* REVIEWS HIDDEN (website-updates/all-pages.md #15)
             <figure className="mt-6 max-w-[52ch] animate-rise border-l-2 border-copper-400 pl-4 [animation-delay:180ms]">
@@ -220,6 +182,15 @@ export default function PaymentsPage() {
               </blockquote>
               <figcaption className="mt-2 text-[.9375rem] text-fog-200/70">— Collin, Park Social</figcaption>
             </figure> */}
+            <p className="mt-5 max-w-[50ch] animate-rise text-[1.125rem] text-fog-200 [animation-delay:150ms]">{pitch}</p>
+            <ul className="mt-6 grid animate-rise gap-2.5 border-t border-white/15 pt-6 [animation-delay:210ms]">
+              {heroPoints.map((t) => (
+                <li key={t} className="flex gap-3 font-medium">
+                  {tickDk}
+                  {t}
+                </li>
+              ))}
+            </ul>
             <div className={`${ui.actions} mt-8 animate-rise [animation-delay:270ms]`}>
               <DemoLink className={`${ui.btnCopper} ${ui.stack} gap-2`}>
                 Get a Demo of Bleaum Pay
@@ -227,7 +198,10 @@ export default function PaymentsPage() {
               </DemoLink>
             </div>
           </div>
-          <Preview />
+          {/* The terminal taking a payment and passing it to the bank, the checkout and the wallet */}
+          <div className="mx-auto w-full max-w-[33rem]">
+            <PaymentsHeroArt />
+          </div>
         </div>
       </section>
 
@@ -237,11 +211,9 @@ export default function PaymentsPage() {
           {features.map((f, i) => (
             <li key={f.title} {...ui.rv(i % 2)}>
               {/* The reveal and the hover lift both set `transition`, so they sit on separate elements. */}
-              <div className={`${ui.lift} group relative flex h-full flex-col overflow-hidden rounded-card border border-h-line bg-h-surface p-6 sm:p-8`}>
+              <div className={`${card} relative flex-col overflow-hidden p-6 sm:p-8`}>
                 <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#DF9770,transparent)] opacity-0 transition-opacity duration-250 group-hover:opacity-100" />
-                <span className={`${chip} mb-5 size-12`}>
-                  <f.icon className="size-6" />
-                </span>
+                <f.icon className="mb-5 size-14 text-h-text" delay={0.2 + (i % 2) * 0.12} />
                 <h2 className={ui.h3}>{f.title}</h2>
                 {f.text && <p className="mt-2 text-[.9375rem] text-h-muted">{f.text}</p>}
                 <ul className="mt-5 grid gap-3 border-t border-h-line pt-5 text-[.9375rem]">
@@ -262,16 +234,14 @@ export default function PaymentsPage() {
       <section className={`home-dk py-pad ${ui.heroBg}`} aria-labelledby="safe-h">
         <div className={ui.wrap}>
           <div {...ui.rv(0, "max-w-[60ch]")}>
-            <span className={ui.dotmark} aria-hidden="true" />
+            {dot}
             <h2 id="safe-h" className={ui.h2}>Safe, Streamlined &amp; Smart</h2>
           </div>
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {safe.map((s, i) => (
               <li key={s.label} {...ui.rv(i)}>
-                <div className={`${ui.lift} flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
-                  <span className={`${chip} size-11`}>
-                    <LockIcon className="size-5" />
-                  </span>
+                <div className={`${card} flex-col gap-4 p-6`}>
+                  <s.icon className="size-14 text-h-text" delay={0.2 + i * 0.12} />
                   <p className="text-[.9375rem] text-h-muted">
                     <strong className="font-semibold text-h-text">{s.label}:</strong> {s.text}
                   </p>
@@ -286,7 +256,7 @@ export default function PaymentsPage() {
       <section className="py-pad" aria-labelledby="sol-h">
         <div className={ui.wrap}>
           <div {...ui.rv(0, "max-w-[60ch]")}>
-            <span className={ui.dotmark} aria-hidden="true" />
+            {dot}
             <h2 id="sol-h" className={ui.h2}>A Payment Solution for Every Type of Business</h2>
           </div>
           <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
@@ -295,10 +265,8 @@ export default function PaymentsPage() {
                 key={s.title}
                 {...ui.rv(i % 3, i < 3 ? "lg:col-span-2" : i === 4 ? "md:col-span-2 lg:col-span-3" : "lg:col-span-3")}
               >
-                <div className={`${ui.lift} flex h-full flex-col rounded-card border border-h-line bg-h-surface p-6 sm:p-8`}>
-                  <span className={`${chip} mb-5 size-12`}>
-                    <s.icon className="size-6" />
-                  </span>
+                <div className={`${card} flex-col p-6 sm:p-8`}>
+                  <s.icon className="mb-5 size-14 text-h-text" delay={0.2 + (i % 3) * 0.12} />
                   <h3 className={ui.h3}>{s.title}</h3>
                   <dl className="mt-4 grid gap-4 text-[.9375rem]">
                     <div>
@@ -324,16 +292,14 @@ export default function PaymentsPage() {
       <section className="bg-h-surface2 py-pad" aria-labelledby="why-h">
         <div className={ui.wrap}>
           <div {...ui.rv(0, "max-w-[60ch]")}>
-            <span className={ui.dotmark} aria-hidden="true" />
+            {dot}
             <h2 id="why-h" className={ui.h2}>Why Businesses Choose Bleaum Pay</h2>
           </div>
           <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {why.map((w, i) => (
               <li key={w.title} {...ui.rv(i % 3)}>
-                <div className={`${ui.lift} flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
-                  <span className={`${chip} size-11`}>
-                    <w.icon className="size-5" />
-                  </span>
+                <div className={`${card} flex-col gap-4 p-6`}>
+                  <w.icon className="size-14 text-h-text" delay={0.2 + (i % 3) * 0.12} />
                   <h3 className={ui.h3}>{w.title}</h3>
                   <p className="text-[.9375rem] text-h-muted">{w.text}</p>
                 </div>
@@ -347,7 +313,7 @@ export default function PaymentsPage() {
       <section className="py-pad" aria-labelledby="ind-h">
         <div className={`${ui.wrap} grid items-start gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20`}>
           <div {...ui.rv()}>
-            <span className={ui.dotmark} aria-hidden="true" />
+            {dot}
             <h2 id="ind-h" className={ui.h2}>Industries We Serve</h2>
             <p className="mt-4 text-h-muted">
               Whether you&apos;re navigating compliance or scaling fast, Bleaum Pay has the tech, rails, and experience
@@ -357,10 +323,8 @@ export default function PaymentsPage() {
           <ul className="grid gap-4 sm:grid-cols-2">
             {industries.map((n, i) => (
               <li key={n.name} {...ui.rv(i % 2)}>
-                <div className={`${ui.lift} flex items-center gap-4 rounded-card border border-h-line bg-h-surface p-5`}>
-                  <span className={`${chip} size-11`}>
-                    <n.icon className="size-5" />
-                  </span>
+                <div className={`${card} items-center gap-4 p-5`}>
+                  <n.icon className="size-14 text-h-text" delay={0.2 + (i % 2) * 0.12} />
                   <span className={ui.h3}>{n.name}</span>
                 </div>
               </li>
@@ -374,7 +338,7 @@ export default function PaymentsPage() {
       <section className="bg-h-surface2 py-pad" aria-labelledby="wf-h">
         <WorkflowsFx className={`${ui.wrap} grid items-start gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20`}>
           <div {...ui.rv(0, "lg:sticky lg:top-28")}>
-            <span className={ui.dotmark} aria-hidden="true" />
+            {dot}
             <h2 id="wf-h" className={ui.h2}>Workflows</h2>
             {/* Copy from website-updates/payments.md #130 */}
             <p data-fx="words" className={`${ui.heading} mt-6 text-[2.5rem] font-medium sm:text-[3rem]`}>
@@ -398,12 +362,10 @@ export default function PaymentsPage() {
                     className="absolute -left-[2.375rem] top-8 size-3 rounded-full bg-h-line ring-4 ring-h-surface2 transition-colors duration-300 [.is-active_&]:bg-copper-400"
                   />
                   <div
-                    className={`${ui.lift} flex flex-col gap-4 rounded-card border border-h-line bg-h-surface p-5 sm:p-6 [.is-active_&]:border-copper-400`}
+                    className={`${ui.lift} group flex flex-col gap-4 rounded-card border border-h-line bg-h-surface p-5 sm:p-6 [.is-active_&]:border-copper-400`}
                   >
                     <div className="flex items-center gap-4">
-                      <span className={`${chip} size-11`}>
-                        <w.icon className="size-5" />
-                      </span>
+                      <w.icon className="size-12 text-h-text" delay={0.35} />
                       <h3 className={ui.h3}>{w.name}</h3>
                       <span aria-hidden="true" className="ml-auto font-display text-[1.5rem] text-h-muted opacity-40">
                         0{i + 1}
@@ -444,10 +406,9 @@ export default function PaymentsPage() {
         <Bloom cta />
         <div className={ui.wrap}>
           <div {...ui.rv(0, "relative max-w-[60ch]")}>
+            <icons.TapIcon className="mb-4 size-16 text-white" delay={0.2} />
             <h2 id="cta-h" className={`${ui.heading} text-h2 font-normal`}>One Platform. All Payments.</h2>
-            <p className="mt-3 text-[1.25rem] text-fog-200">
-              No matter your vertical, Bleaum Pay offers a frictionless, secure, and fully scalable way to get paid.
-            </p>
+            <p className="mt-3 text-[1.25rem] text-fog-200">{pitch}</p>
             <p className="mt-3 text-fog-200">
               From POS and eCommerce to loyalty and reporting — it&apos;s all in one platform, built for you.
             </p>

@@ -853,3 +853,116 @@ export const BoostIcon = (p: Props) => (
     </Pop>
   </AnimatedIcon>
 )
+
+// ── Payments page icons (grow/payments/page.tsx) ──
+
+// No cash: a banknote struck through; the strike swells on hover.
+export const CashOffIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${rr(4, 12, 40, 24, 4)}${ring(24, 24, 6)}M10 20v8M38 20v8`} />
+    {[[5, 5, 1.2], [12, 6.5, 1], [36, 42, 1], [43, 43.5, 1.3]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <g className={`${hov} origin-center group-hover:scale-110`}>
+        <path d="M9 42L39 6" strokeWidth={7} className="stroke-navy-900" />
+        <path d="M9 42L39 6" strokeWidth={3.5} className={acc} />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Bigger orders: a full bag with a plus; the plus pops on hover.
+export const BasketIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d="M7 16h26l2.5 28h-31zM14 21v-8a6 6 0 0 1 12 0v8" />
+    {[14, 20, 26].map((x) => <Dot key={x} x={x} y={33} r={1.6} />)}
+    {[[40, 6, 1.4], [44.5, 12, 1]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <g className={`${hov} origin-center group-hover:-translate-y-1 group-hover:scale-110`}>
+        <circle cx="36" cy="26" r="9" className={solid} />
+        <path d="M36 22v8M32 26h8" strokeWidth={2.25} className="stroke-navy-900" />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// The cash drawer, ditched: a note lifting out of an open till; it floats further on hover.
+export const DrawerIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${rr(5, 29, 38, 14, 3)}M10 29v-5h28v5M19 36h10`} />
+    {[[7, 18, 1.1], [10.5, 12, 1.4], [41, 21, 1.2]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <g className={`${hov} origin-center group-hover:-translate-y-1.5 group-hover:rotate-6`}>
+        <g transform="rotate(-14 25 12)">
+          <rect x="14" y="5" width="23" height="14" rx="2.5" className={solid} />
+          <circle cx="25.5" cy="12" r="3.2" className={cut} />
+        </g>
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// One tap: a finger on a button, with rings going out; they pulse on hover.
+export const TapIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d="M20 33V17a4 4 0 0 1 8 0v10l9 2.2c2.3.6 3.4 2.4 3 4.800l-1.8 10H22l-8.5-10.500c-1.6-2.4 1-5 3.5-3.500l3 2.200" />
+    <path {...D} d="M13.500 23.500a12 12 0 1 1 21 0" className={`${acc} motion-safe:group-hover:animate-pulse`} />
+    {[[5, 12, 1.2], [43, 12, 1.2], [24, 1.500, 1.2]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <circle cx="24" cy="17" r="4" className={`${solid} ${hov} origin-center group-hover:scale-125`} />
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Security: a padlock; the shackle lifts on hover.
+export const LockIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d="M15 21v-7a9 9 0 0 1 18 0v7" className={`${hov} group-hover:-translate-y-1`} />
+    <path {...D} d={rr(9, 21, 30, 23, 5)} />
+    <Pop>
+      <path d="M24 27a4 4 0 0 1 2 7.500V38h-4v-3.500a4 4 0 0 1 2-7.500z" className={`${solid} ${hov} origin-center group-hover:scale-110`} />
+    </Pop>
+    {[[5, 13, 1.3], [43, 13, 1.3], [4, 21, 1], [44, 21, 1]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+  </AnimatedIcon>
+)
+
+// Card terminals: a reader printing its receipt; the paper feeds further on hover.
+export const TerminalIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <Pop>
+      <g className={`${hov} origin-bottom group-hover:scale-y-[1.25]`}>
+        <path d="M17 13V4l3.500 2 3.500-2 3.500 2L31 4v9z" strokeWidth={1.5} className="fill-copper-400 stroke-copper-400" />
+      </g>
+    </Pop>
+    <path {...D} d={`${rr(10, 13, 28, 31, 5)}${rr(15, 18, 18, 9, 2)}`} />
+    {[[17.5, 33], [24, 33], [30.5, 33], [17.5, 38.5], [24, 38.5], [30.5, 38.5]].map(([x, y], i) => <Dot key={i} x={x} y={y} r={1.6} />)}
+  </AnimatedIcon>
+)
+
+// Pay-by-bank: a bank front; the roof lifts on hover.
+export const BankIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d="M11 23v13M19.500 23v13M28.500 23v13M37 23v13M7 36h34M4 43h40" />
+    {[11, 19.5, 28.5, 37].map((x) => <Dot key={x} x={x} y={23} r={1.3} />)}
+    <Pop>
+      <g className={`${hov} group-hover:-translate-y-1`}>
+        <path d="M24 4l21 13.500H3z" strokeWidth={1.5} className="fill-copper-400 stroke-copper-400" />
+        <circle cx="24" cy="12.500" r="2.500" className={cut} />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Events: a calendar with a star day; the star turns on hover.
+export const EventsIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${rr(5, 9, 38, 34, 4)}M5 19h38M15 4v10M33 4v10`} />
+    {[[12, 27], [12, 35], [36, 27], [36, 35]].map(([x, y], i) => <Dot key={i} x={x} y={y} r={1.6} />)}
+    <Pop>
+      <path
+        d="M24 23.500l2.300 4.900 5.200.600-3.900 3.600 1.100 5.200-4.700-2.700-4.700 2.700 1.100-5.200-3.9-3.600 5.200-.6z"
+        strokeWidth={1}
+        className="fill-copper-400 stroke-copper-400 transition-transform duration-700 ease-soft [transform-origin:24px_31px] group-hover:rotate-[144deg]"
+      />
+    </Pop>
+  </AnimatedIcon>
+)
