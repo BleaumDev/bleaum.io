@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { AnimatedIcon } from "./animated-icon"
 
 // Line-art icons. Use anywhere: <PosIcon />, <DeliveryIcon className="size-10 text-white" delay={0.2} />.
-// Each one assembles itself whenever it comes into view (see animated-icon.tsx).
+// Each one assembles itself when you scroll down to it (see animated-icon.tsx).
 
 type Props = { className?: string; delay?: number }
 
