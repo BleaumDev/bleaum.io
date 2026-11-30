@@ -173,7 +173,7 @@ function Donut() {
 
 // A corner shop on its own plinth, in isometric like the other heroes. (x, y) is the middle of its floor, and the
 // translate moves hero-iso.ts's origin (330, 262) there.
-function Store({ x, y }: { x: number; y: number }) {
+export function Store({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x - 330} ${y - 262})`}>
       <g data-s="store">
