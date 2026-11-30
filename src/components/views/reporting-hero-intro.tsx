@@ -33,7 +33,7 @@ const build: Build = (root, q) => {
       .from(q("flag"), { opacity: 0, duration: 0.4 }, 3.2)
       // The donut report flips up and fills
       .from(q("donut"), { ...mid, y: 110, scaleX: 0.1, rotation: -22, opacity: 0, duration: 0.9, ease: "back.out(1.6)" }, 1.9)
-      .from(q("slice"), { attr: { "stroke-dasharray": "0 100" }, duration: 0.6, stagger: 0.2, ease: "power2.inOut" }, 2.4)
+      .from(q("slice"), { attr: { "stroke-dasharray": "0 100" }, duration: 0.6, stagger: (_: number, el: SVGElement) => +el.dataset.i! * 0.2, ease: "power2.inOut" }, 2.4)
       .from(q("legend"), { x: -20, opacity: 0, duration: 0.4, stagger: 0.12 }, 2.6)
       // The four tiles pop, tied on
       .from(q("tile"), { ...mid, scale: 0.2, rotation: -30, opacity: 0, duration: 0.7, ease: "back.out(2.6)", stagger: 0.12 }, 2.5)
