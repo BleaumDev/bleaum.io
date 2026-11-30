@@ -697,3 +697,51 @@ export const LightningIcon = (p: Props) => (
     </Pop>
   </AnimatedIcon>
 )
+
+// ── Ecommerce page icons (grow/ecommerce/page.tsx) ──
+
+// Search visibility: a magnifier finding the top result; the glass leans in on hover.
+export const SearchIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${ring(20, 20, 15)}M31 31l12 12`} />
+    <path {...D} d="M13 22h14M13 27h8" />
+    <Pop>
+      <rect x="12" y="12" width="16" height="5.5" rx="2" className={`${solid} ${hov} origin-center group-hover:scale-110`} />
+    </Pop>
+    {[[40, 8, 1.4], [43.5, 15, 1], [7, 42, 1.2]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+  </AnimatedIcon>
+)
+
+// Banners & upsell: a screen with a campaign banner; the add-on badge hops on hover.
+export const BannerIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${rr(4, 6, 36, 32, 4)}M10 25h12M10 31h8`} />
+    <Pop>
+      <rect x="9" y="12" width="26" height="8" rx="2.5" className={solid} />
+    </Pop>
+    {[13, 17, 21].map((x) => <Dot key={x} x={x} y={43} r={1.1} />)}
+    <Pop>
+      <g className={`${hov} origin-center group-hover:-translate-y-1 group-hover:scale-110`}>
+        <circle cx="37" cy="35" r="8" className={solid} />
+        <path d="M37 39v-8M33.5 34.5L37 31l3.5 3.5" strokeWidth={2} className="stroke-navy-900" />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Abandoned carts: a cart with a follow-up badge; it rolls back on hover.
+export const CartIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <g className={`${hov} group-hover:-translate-x-1`}>
+      <path {...D} d="M3 7h6l5 24h22l5-17H11" />
+      <path {...D} d={ring(17, 40, 3) + ring(33, 40, 3)} />
+      {[20, 26, 32].map((x) => <Dot key={x} x={x} y={22.5} r={1.5} />)}
+    </g>
+    <Pop>
+      <g className={`${hov} origin-center group-hover:scale-125`}>
+        <circle cx="39" cy="9" r="7" className={solid} />
+        <path d="M39 5.5V9l2.5 2" strokeWidth={1.75} className="stroke-navy-900" />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)

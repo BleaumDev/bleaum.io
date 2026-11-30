@@ -110,6 +110,11 @@ const config = {
         // Integrations hero: a packet fades in, rides its road (pathLength=100) and fades out; logo tiles bob.
         packet: { "0%": { strokeDashoffset: "100", opacity: "0" }, "12%, 88%": { opacity: "1" }, "100%": { strokeDashoffset: "0", opacity: "0" } },
         float: { "0%, 100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-6px)" } },
+        // Ecommerce hero, one 4.5s loop: a + is tapped, the item flies to the cart (--tx, --ty), the cart bumps. The search types.
+        tap: { "0%, 6%": { transform: "scale(.5)", opacity: "0" }, "9%": { opacity: "1" }, "26%, 100%": { transform: "scale(2)", opacity: "0" } },
+        "to-cart": { "0%, 14%": { transform: "translate(0, 0)", opacity: "0" }, "18%": { opacity: "1" }, "46%": { transform: "translate(var(--tx), var(--ty))", opacity: "1" }, "50%, 100%": { transform: "translate(var(--tx), var(--ty))", opacity: "0" } },
+        bump: { "0%, 46%, 66%, 100%": { transform: "scale(1)" }, "54%": { transform: "scale(1.4)" } },
+        typing: { "0%": { transform: "scaleX(0)" }, "45%, 90%": { transform: "scaleX(1)" }, "100%": { transform: "scaleX(0)" } },
       },
       animation: {
         rise: "rise .7s cubic-bezier(.2, .7, .2, 1) both",
@@ -123,6 +128,10 @@ const config = {
         halo: "halo 3.2s cubic-bezier(.2, .7, .2, 1) infinite",
         packet: "packet 2.7s linear infinite",
         float: "float 4s ease-in-out infinite",
+        tap: "tap 4.5s ease-out infinite",
+        "to-cart": "to-cart 4.5s cubic-bezier(.5, 0, .3, 1) infinite",
+        bump: "bump 4.5s ease-in-out infinite",
+        typing: "typing 4.5s steps(14) infinite",
       },
     },
   },
