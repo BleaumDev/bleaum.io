@@ -639,3 +639,61 @@ export const WorkflowIcon = (p: Props) => (
     </Pop>
   </AnimatedIcon>
 )
+
+// ── Point of Sale page icons (grow/point-of-sale/page.tsx) ──
+
+// Fast transactions: a stopwatch; the hand sweeps on hover.
+export const StopwatchIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${ring(27, 27, 16)}M23 5h8M27 5v6M39 15l3-3`} />
+    {[[6, 20, 1.3], [3.5, 27, 1], [6, 34, 1.3]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <g className="transition-transform duration-700 ease-soft [transform-origin:27px_27px] group-hover:rotate-[120deg]">
+        <path d="M27 27l7-8" strokeWidth={2.5} className={acc} />
+        <circle cx="27" cy="27" r="3.5" className={solid} />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// One-shift learning: a graduation cap; the tassel swings on hover.
+export const TrainingIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d="M13 23v10c0 3.3 4.9 6 11 6s11-2.7 11-6V23" />
+    <Pop>
+      <path d="M24 7l21 9.5L24 26 3 16.5z" className={solid} />
+    </Pop>
+    <g className={`${hov} origin-top-right group-hover:rotate-12`}>
+      <path {...D} d="M24 16l17 3v13" />
+      <Pop>
+        <rect x="38.75" y="31.5" width="4.5" height="7" rx="1.5" className={solid} />
+      </Pop>
+    </g>
+    {[16, 24, 32].map((x) => <Dot key={x} x={x} y={44} r={1.2} />)}
+  </AnimatedIcon>
+)
+
+// State reporting sync: a report with a sync badge that turns on hover.
+export const StateSyncIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${rr(5, 4, 28, 38, 3)}M11 13h16M11 20h12M11 27h7`} />
+    {[[39, 8, 1.4], [43.5, 13, 1], [40, 18.5, 1.2]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <g className="transition-transform duration-700 ease-soft [transform-origin:34px_34px] group-hover:rotate-180">
+        <circle cx="34" cy="34" r="10" className={solid} />
+        <path d="M29 33a5 5 0 0 1 8.5-2.5L39 32M39 28.5V32h-3.5M39 35a5 5 0 0 1-8.5 2.5L29 36M29 39.5V36h3.5" className="stroke-navy-900" />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Lightning-fast checkout: a bolt with speed lines; it darts forward on hover.
+export const LightningIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d="M4 16h11M3 24h9M6 32h10" />
+    {[[43, 9, 1.3], [43, 31, 1.5], [39, 38, 1.1]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <path d="M30 3L15 27h11l-4 18 19-26H29z" className={`${solid} ${hov} origin-center group-hover:translate-x-1 group-hover:scale-105`} />
+    </Pop>
+  </AnimatedIcon>
+)

@@ -8,11 +8,109 @@ const along = (d: number) => ({ x: d * 0.866, y: d * 0.5 })
 
 const AWAY = 900 // px below its place: past the section's bottom edge at every width
 
+const query = (root: Element) => <T extends Element = SVGElement>(name: string) => [...root.querySelectorAll<T>(`[data-s=${name}]`)]
+
+// A jump in the scene, from one offset to another.
+const hopper = (story: gsap.core.Timeline) => (el: Element | Element[], [x0, y0]: number[], [x1, y1]: number[], rise: number, duration: number, at: number) =>
+  story
+    .fromTo(el, { x: x0 }, { x: x1, duration, ease: "none" }, at)
+    .fromTo(el, { y: y0 }, { y: Math.min(y0, y1) - rise, duration: duration * 0.42, ease: "power2.out" }, at)
+    .to(el, { y: y1, duration: duration * 0.58, ease: "power2.in" }, at + duration * 0.42)
+
+// The tablet takes one order, from an empty cart to the paid check mark: tweens from 0 to 5.35 s on `story`.
+// Shared by the Home scene and the tablet on its own.
+function takeOrder(root: HTMLElement, story: gsap.core.Timeline) {
+  const q = query(root)
+  const hop = hopper(story)
+  const screen = q<HTMLElement>("screen")[0]
+  // A spot on an element, in screen pixels. Offsets ignore transforms, so the tablet's scale and tilt do not matter.
+  const spot = (el: HTMLElement, u = 0.5, v = 0.5) => {
+    let [x, y] = [el.offsetWidth * u, el.offsetHeight * v]
+    for (let e = el; e !== screen; e = e.offsetParent as HTMLElement) [x, y] = [x + e.offsetLeft, y + e.offsetTop]
+    return [x, y]
+  }
+  // The touch point glides to `el` and presses: the element gives, a ripple fills it, a ring spreads, the tablet rocks a little.
+  const tap = (el: HTMLElement, at: number) => {
+    const [x, y] = spot(el)
+    story
+      .to(q("touch"), { x, y, duration: 0.5, ease: "power2.inOut" }, at)
+      .to(q("finger"), { scale: 0.68, backgroundColor: "rgba(255,255,255,.75)", duration: 0.12, repeat: 1, yoyo: true, ease: "power2.out" }, at + 0.5)
+      .fromTo(q("ring"), { scale: 0.7, opacity: 0.95 }, { scale: 2.5, opacity: 0, duration: 0.65, ease: "power2.out" }, at + 0.58)
+      .to(el, { scale: 0.93, duration: 0.12, repeat: 1, yoyo: true, ease: "power1.inOut" }, at + 0.5)
+      .fromTo(el.querySelector("[data-s=ripple]"), { scale: 0, opacity: 0.75 }, { scale: 1, opacity: 0, duration: 0.7, ease: "power2.out" }, at + 0.56)
+      .to(q("tablet"), { rotationY: (x / screen.offsetWidth - 0.5) * 7, rotationX: (0.5 - y / screen.offsetHeight) * 6, duration: 0.14, repeat: 1, yoyo: true, ease: "sine.inOut" }, at + 0.5)
+  }
+
+  const tiles = q<HTMLElement>("tile")
+  const [cart] = q<HTMLElement>("cart")
+  const [confirm] = q<HTMLElement>("confirm")
+  const burst = q("burst").flatMap((g) => [...g.children])
+
+  const bill = ({ label, total }: { label: string; total: string }, at: number) =>
+    story.set(q("count"), { textContent: label }, at).set(q("sum"), { textContent: total }, at)
+  const [endX, endY] = spot(confirm)
+
+  bill(hero.pos.filling[0], 0)
+  story
+    .set([q("spin"), q("fly")].flat(), { opacity: 0 }, 0)
+    .set(q("done"), { autoAlpha: 0 }, 0)
+    .set(q("label"), { opacity: 1 }, 0)
+    .set(confirm, { y: 70, opacity: 0 }, 0)
+    .set(q("touch"), { x: 300, y: 330, opacity: 0 }, 0)
+    .set([q("seal-ring"), burst].flat(), { scale: 0, transformOrigin: "50% 50%" }, 0)
+    .set(q("check"), { strokeDashoffset: 1.05 }, 0)
+    .to(q("touch"), { opacity: 1, duration: 0.25 }, 1)
+  // Tap a product and it flies into the cart.
+  const add = (i: number, at: number) => {
+    tap(tiles[i], at)
+    const [from, to] = [spot(tiles[i], 0.5, 0.36), spot(cart, 0.1)]
+    const fly = q("fly")[i]
+    story.set(fly, { opacity: 1, scale: 1, transformOrigin: "50% 50%" }, at + 0.66)
+    hop(fly, from, to, 34, 0.6, at + 0.66)
+    story
+      .to(fly, { scale: 0.25, duration: 0.6, ease: "power2.in" }, at + 0.66)
+      .set(fly, { opacity: 0 }, at + 1.26)
+      .fromTo(cart, { scale: 1.06, backgroundColor: "#5CC4FF" }, { scale: 1, backgroundColor: "#0190DD", duration: 0.45, ease: "power2.out" }, at + 1.26)
+  }
+  add(0, 1.05)
+  bill(hero.pos.filling[1], 2.31)
+  story.fromTo(confirm, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 2.31)
+  add(1, 1.95)
+  bill(hero.pos.cart, 3.21)
+  tap(confirm, 3.15)
+  story
+    .to(q("label"), { opacity: 0, duration: 0.15 }, 3.85)
+    .to(q("spin"), { opacity: 1, duration: 0.15 }, 3.85)
+    .fromTo(q("spin"), { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 540, duration: 0.8, ease: "none" }, 3.85)
+    .to(q("touch"), { opacity: 0, duration: 0.2 }, 3.82)
+    .fromTo(q("done"), { clipPath: `circle(0px at ${endX}px ${endY}px)`, autoAlpha: 1 }, { clipPath: `circle(640px at ${endX}px ${endY}px)`, autoAlpha: 1, duration: 0.55, ease: "power2.inOut" }, 4.5)
+    .fromTo(burst, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "back.out(2)", stagger: { amount: 0.5, from: "center" } }, 4.7)
+    .fromTo(q("seal-ring"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "back.out(2.2)" }, 4.75)
+    .fromTo(q("check"), { strokeDashoffset: 1.05 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 4.95)
+}
+
+// The tablet alone (pos-screen.tsx): it takes the same order once, then rests on the full order. Waits while off screen.
+// Run inside a gsap.matchMedia, which reverts every tween made here.
+export function posScreen(root: HTMLElement) {
+  const q = query(root)
+  gsap.set(q("tablet"), { transformPerspective: 1500 })
+  const story = gsap.timeline({ defaults: { immediateRender: false } })
+  takeOrder(root, story)
+  // The check mark holds, the button comes back behind it, and it fades to the screen the order started from, now full.
+  story
+    .set(q("spin"), { opacity: 0 }, 6.8)
+    .set(q("label"), { opacity: 1 }, 6.8)
+    .to(q("done"), { autoAlpha: 0, duration: 0.5 }, 6.9)
+  // It starts once half the tablet is on screen, so the single run is not missed.
+  const run = ({ isActive }: { isActive: boolean }) => story.paused(!isActive)
+  run(ScrollTrigger.create({ trigger: root, start: "center bottom", end: "center top", onToggle: run }))
+}
+
 // Brings the Home hero art (hero-scene.tsx) to life: the box drops in and unfolds once, then one sale plays on repeat.
 // Tablet rises -> two products tapped into the cart -> Complete Order -> tablet leaves -> order reaches the counter -> bag packed -> loaded -> van leaves -> restock -> van returns.
 // Runs inside home-fx's reduced-motion gsap.matchMedia, which reverts every tween made here.
 export function heroScene(root: HTMLElement, bloom: Element) {
-  const q = <T extends Element = SVGElement>(name: string) => [...root.querySelectorAll<T>(`[data-s=${name}]`)]
+  const q = query(root)
   const svg = root.querySelector("svg")!
   const panels = [...root.querySelectorAll("[data-panel]")]
 
@@ -69,30 +167,7 @@ export function heroScene(root: HTMLElement, bloom: Element) {
 
   const story = gsap.timeline({ repeat: -1, repeatDelay: 1, delay: intro.duration() + 0.3, defaults: { immediateRender: false } })
 
-  const screen = q<HTMLElement>("screen")[0]
-  // A spot on an element, in screen pixels. Offsets ignore transforms, so the tablet's scale and tilt do not matter.
-  const spot = (el: HTMLElement, u = 0.5, v = 0.5) => {
-    let [x, y] = [el.offsetWidth * u, el.offsetHeight * v]
-    for (let e = el; e !== screen; e = e.offsetParent as HTMLElement) [x, y] = [x + e.offsetLeft, y + e.offsetTop]
-    return [x, y]
-  }
-  // The touch point glides to `el` and presses: the element gives, a ripple fills it, a ring spreads, the tablet rocks a little.
-  const tap = (el: HTMLElement, at: number) => {
-    const [x, y] = spot(el)
-    story
-      .to(q("touch"), { x, y, duration: 0.5, ease: "power2.inOut" }, at)
-      .to(q("finger"), { scale: 0.68, backgroundColor: "rgba(255,255,255,.75)", duration: 0.12, repeat: 1, yoyo: true, ease: "power2.out" }, at + 0.5)
-      .fromTo(q("ring"), { scale: 0.7, opacity: 0.95 }, { scale: 2.5, opacity: 0, duration: 0.65, ease: "power2.out" }, at + 0.58)
-      .to(el, { scale: 0.93, duration: 0.12, repeat: 1, yoyo: true, ease: "power1.inOut" }, at + 0.5)
-      .fromTo(el.querySelector("[data-s=ripple]"), { scale: 0, opacity: 0.75 }, { scale: 1, opacity: 0, duration: 0.7, ease: "power2.out" }, at + 0.56)
-      .to(q("tablet"), { rotationY: (x / screen.offsetWidth - 0.5) * 7, rotationX: (0.5 - y / screen.offsetHeight) * 6, duration: 0.14, repeat: 1, yoyo: true, ease: "sine.inOut" }, at + 0.5)
-  }
-  // A jump in the scene, from one offset to another.
-  const hop = (el: Element | Element[], [x0, y0]: number[], [x1, y1]: number[], rise: number, duration: number, at: number) =>
-    story
-      .fromTo(el, { x: x0 }, { x: x1, duration, ease: "none" }, at)
-      .fromTo(el, { y: y0 }, { y: Math.min(y0, y1) - rise, duration: duration * 0.42, ease: "power2.out" }, at)
-      .to(el, { y: y1, duration: duration * 0.58, ease: "power2.in" }, at + duration * 0.42)
+  const hop = hopper(story)
 
   const mouth = { open: 0 }
   const drawBag = () => bag(mouth.open).forEach((p, i) => q("side")[i].setAttribute("points", p))
@@ -102,58 +177,16 @@ export function heroScene(root: HTMLElement, bloom: Element) {
   const ground = { svgOrigin: P(...mid).join(" ") }
   // From a shelf spot down into the open bag.
   const into = ([x, y, z]: readonly [number, number, number]) => [P(...mid)[0] - P(x, y)[0], P(...mid, BAG.h)[1] + 18 - P(x, y, z)[1]]
-  const tiles = q<HTMLElement>("tile")
-  const [cart] = q<HTMLElement>("cart")
-  const [confirm] = q<HTMLElement>("confirm")
-  const burst = q("burst").flatMap((g) => [...g.children])
   const [vialDrop, tubDrop] = q("drop")
   const [vialStock, tubStock] = q("stock")
 
   // Every fromTo names the same properties on both sides: GSAP applies from-only ones on the first loop and then not again.
 
   // 1. The tablet comes up in front of the shop and takes an order
-  const bill = ({ label, total }: { label: string; total: string }, at: number) =>
-    story.set(q("count"), { textContent: label }, at).set(q("sum"), { textContent: total }, at)
-  const [endX, endY] = spot(confirm)
   story
-    .set([q("parcel"), q("receipt"), q("seal"), q("token"), q("ticket"), q("spin"), q("fly")].flat(), { opacity: 0 }, 0)
-    .set(q("done"), { autoAlpha: 0 }, 0)
-    .set(q("label"), { opacity: 1 }, 0)
-    .set(confirm, { y: 70, opacity: 0 }, 0)
-    .set(q("touch"), { x: 300, y: 330, opacity: 0 }, 0)
-    .set([q("seal-ring"), burst].flat(), { scale: 0, transformOrigin: "50% 50%" }, 0)
-    .set(q("check"), { strokeDashoffset: 1.05 }, 0)
-  bill(hero.pos.filling[0], 0)
-  story
+    .set([q("parcel"), q("receipt"), q("seal"), q("token"), q("ticket")].flat(), { opacity: 0 }, 0)
     .fromTo(q("tablet"), { y: AWAY, rotation: 5, rotationX: -32, rotationY: 0 }, { y: 0, rotation: 0, rotationX: 0, rotationY: 0, duration: 1.3, ease: "power3.out" }, 0)
-    .to(q("touch"), { opacity: 1, duration: 0.25 }, 1)
-  // Tap a product and it flies into the cart.
-  const add = (i: number, at: number) => {
-    tap(tiles[i], at)
-    const [from, to] = [spot(tiles[i], 0.5, 0.36), spot(cart, 0.1)]
-    const fly = q("fly")[i]
-    story.set(fly, { opacity: 1, scale: 1, transformOrigin: "50% 50%" }, at + 0.66)
-    hop(fly, from, to, 34, 0.6, at + 0.66)
-    story
-      .to(fly, { scale: 0.25, duration: 0.6, ease: "power2.in" }, at + 0.66)
-      .set(fly, { opacity: 0 }, at + 1.26)
-      .fromTo(cart, { scale: 1.06, backgroundColor: "#5CC4FF" }, { scale: 1, backgroundColor: "#0190DD", duration: 0.45, ease: "power2.out" }, at + 1.26)
-  }
-  add(0, 1.05)
-  bill(hero.pos.filling[1], 2.31)
-  story.fromTo(confirm, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 2.31)
-  add(1, 1.95)
-  bill(hero.pos.cart, 3.21)
-  tap(confirm, 3.15)
-  story
-    .to(q("label"), { opacity: 0, duration: 0.15 }, 3.85)
-    .to(q("spin"), { opacity: 1, duration: 0.15 }, 3.85)
-    .fromTo(q("spin"), { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 540, duration: 0.8, ease: "none" }, 3.85)
-    .to(q("touch"), { opacity: 0, duration: 0.2 }, 3.82)
-    .fromTo(q("done"), { clipPath: `circle(0px at ${endX}px ${endY}px)`, autoAlpha: 1 }, { clipPath: `circle(640px at ${endX}px ${endY}px)`, autoAlpha: 1, duration: 0.55, ease: "power2.inOut" }, 4.5)
-    .fromTo(burst, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "back.out(2)", stagger: { amount: 0.5, from: "center" } }, 4.7)
-    .fromTo(q("seal-ring"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "back.out(2.2)" }, 4.75)
-    .fromTo(q("check"), { strokeDashoffset: 1.05 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 4.95)
+  takeOrder(root, story)
 
   // 2. The tablet leaves; the check mark stays behind and drops into the counter screen
   story

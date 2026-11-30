@@ -2,26 +2,14 @@ import type { ComponentType } from "react"
 import type { Metadata } from "next"
 import {
   ArrowRightIcon,
-  BarChart2Icon,
-  BrainIcon,
-  BuildingIcon,
   CheckIcon,
-  ClockIcon,
-  CreditCardIcon,
-  HeadphonesIcon,
-  HeartIcon,
-  PackageIcon,
   // QuoteIcon, REVIEWS HIDDEN (website-updates/all-pages.md #15)
-  ShieldCheckIcon,
-  ShieldIcon,
-  TargetIcon,
-  TimerIcon,
-  UsersIcon,
-  WifiIcon,
-  ZapIcon,
 } from "lucide-react"
+import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
+import { Tablet } from "@/components/views/hero-animation/hero-scene"
+import { PosScreen } from "@/components/views/hero-animation/pos-screen"
 import * as ui from "@/components/views/home-ui"
 
 export const metadata: Metadata = {
@@ -30,16 +18,16 @@ export const metadata: Metadata = {
     "Fast checkout, easy training and built-in compliance tools. Bleaum POS runs your counter and back office on one real-time system.",
 }
 
-type Icon = ComponentType<{ className?: string }>
+type Icon = ComponentType<{ className?: string; delay?: number }>
 
 // Copy is unchanged from the old page. website-updates/point-of-sale.md #31 to #35 and #39 are already applied there,
 // and the numbers block (#36) and the audit quote (#37) are already gone, so they stay out. The 24/7 line (#38)
 // and the named testimonials with their business names (#15) wait on the business.
 const painPoints: { icon: Icon; problem: string; solution: string; impact: string }[] = [
-  { icon: TimerIcon, problem: "Slow, clunky checkout", solution: "Fast transactions", impact: "Happy customers, faster turnover" },
-  { icon: UsersIcon, problem: "Training nightmares", solution: "Intuitive, one-shift learning", impact: "New staff selling in minutes" },
-  { icon: ShieldIcon, problem: "Compliance anxiety", solution: "Automatic state reporting sync", impact: "Audit-ready tools built in" },
-  { icon: HeadphonesIcon, problem: "Support black holes", solution: "Real humans, real answers", impact: "Problems solved, not escalated" },
+  { icon: icons.StopwatchIcon, problem: "Slow, clunky checkout", solution: "Fast transactions", impact: "Happy customers, faster turnover" },
+  { icon: icons.TrainingIcon, problem: "Training nightmares", solution: "Intuitive, one-shift learning", impact: "New staff selling in minutes" },
+  { icon: icons.StateSyncIcon, problem: "Compliance anxiety", solution: "Automatic state reporting sync", impact: "Audit-ready tools built in" },
+  { icon: icons.PeopleIcon, problem: "Support black holes", solution: "Real humans, real answers", impact: "Problems solved, not escalated" },
 ]
 
 const features: {
@@ -53,7 +41,7 @@ const features: {
   side: "Front of House" | "Back of House"
 }[] = [
   {
-    icon: ZapIcon,
+    icon: icons.LightningIcon,
     title: "Lightning-Fast Checkout",
     text: "Fast transactions, even during peak hours. Your team will thank you, and so will your customers.",
     items: ["Fast average checkout", "One-tap item selection", "Smart suggested add-ons", "Instant receipt options"],
@@ -63,7 +51,7 @@ const features: {
     side: "Front of House",
   },
   {
-    icon: BrainIcon,
+    icon: icons.CustomerAssistantIcon,
     title: "Smart Customer Intelligence",
     text: "Know your customers before they speak. See purchase history, preferences, and loyalty status instantly.",
     items: ["Purchase history at a glance", "Preference tracking", "Loyalty status display", "Smart upsell suggestions"],
@@ -73,7 +61,7 @@ const features: {
     side: "Front of House",
   },
   {
-    icon: BarChart2Icon,
+    icon: icons.ReportingIcon,
     title: "Real-Time Business Intelligence",
     text: "See what's happening as it happens. No more waiting till close to know your numbers.",
     items: ["Live sales dashboards", "Real-time inventory levels", "Performance metrics", "Instant reporting"],
@@ -83,7 +71,7 @@ const features: {
     side: "Back of House",
   },
   {
-    icon: ShieldCheckIcon,
+    icon: icons.ComplianceIcon,
     title: "Built-In Compliance",
     text: "State reporting sync, audit trails, and compliance alerts happen automatically—so you can sleep easy during inspections.",
     items: ["Automatic state reporting sync", "Complete audit trails", "Compliance alerts", "Error prevention"],
@@ -95,23 +83,24 @@ const features: {
 ]
 
 const support: { icon: Icon; title: string; text: string }[] = [
-  { icon: UsersIcon, title: "Real Retail Experience", text: "Our support team has actually worked in retail" },
-  { icon: ClockIcon, title: "24/7 Human Support", text: "No bots, no scripts, just real help when you need it" },
-  { icon: WifiIcon, title: "Proactive Problem Solving", text: "We spot issues before they become your problems" },
+  { icon: icons.ConvenienceIcon, title: "Real Retail Experience", text: "Our support team has actually worked in retail" },
+  { icon: icons.SupportIcon, title: "24/7 Human Support", text: "No bots, no scripts, just real help when you need it" },
+  { icon: icons.NotificationsIcon, title: "Proactive Problem Solving", text: "We spot issues before they become your problems" },
 ]
 
 const connected: { icon: Icon; name: string }[] = [
-  { icon: ShieldCheckIcon, name: "State Reporting Sync" },
-  { icon: PackageIcon, name: "Delivery Tracking" },
-  { icon: HeartIcon, name: "Loyalty Programs" },
-  { icon: BarChart2Icon, name: "Live Analytics" },
-  { icon: CreditCardIcon, name: "Payment Processing" },
-  { icon: PackageIcon, name: "Inventory Management" },
-  { icon: TargetIcon, name: "Marketing Tools" },
-  { icon: BuildingIcon, name: "Multi-Location" },
+  { icon: icons.StateSyncIcon, name: "State Reporting Sync" },
+  { icon: icons.DeliveryIcon, name: "Delivery Tracking" },
+  { icon: icons.GiftIcon, name: "Loyalty Programs" },
+  { icon: icons.InsightsAssistantIcon, name: "Live Analytics" },
+  { icon: icons.PaymentsIcon, name: "Payment Processing" },
+  { icon: icons.InventoryIcon, name: "Inventory Management" },
+  { icon: icons.MarketingIcon, name: "Marketing Tools" },
+  { icon: icons.OneSystemIcon, name: "Multi-Location" },
 ]
 
 /* REVIEWS HIDDEN (website-updates/all-pages.md #15)
+const chip = "grid shrink-0 place-items-center rounded-ctl bg-navy-800 text-copper-400 shadow-[inset_0_0_0_1px_rgba(223,151,112,.28)]"
 const stories: { quote: string; author: string; company: string; metric: string }[] = [
   {
     quote: "Training went from days to hours. New staff are confident on day one.",
@@ -135,58 +124,6 @@ const stories: { quote: string; author: string; company: string; metric: string 
  */
 const tick = <CheckIcon className="mt-1 size-4 shrink-0 text-h-accent" aria-hidden="true" />
 
-// Icon chip: navy with a copper icon and a faint copper ring.
-const chip = "grid shrink-0 place-items-center rounded-ctl bg-navy-800 text-copper-400 shadow-[inset_0_0_0_1px_rgba(223,151,112,.28)]"
-
-// Decorative register: product tiles beside a ticket, and a receipt card over it. No text, so it adds no copy.
-function Preview() {
-  return (
-    <div className="relative hidden h-[27rem] lg:block" aria-hidden="true">
-      <div className="absolute right-0 top-0 w-[22rem] animate-rise rounded-2xl border-2 border-white/25 bg-navy-950 p-3 shadow-[0_32px_64px_-24px_rgba(0,0,0,.8)] [animation-delay:200ms]">
-        <div className="mb-3 flex items-center gap-2">
-          <div className="h-6 flex-1 rounded-md bg-white/[.07]" />
-          <div className="size-6 rounded-md bg-copper-400/60" />
-        </div>
-        <div className="grid grid-cols-[3fr_2fr] gap-3">
-          <div className="grid grid-cols-3 gap-2">
-            {Array.from({ length: 9 }, (_, i) => (
-              <div key={i} className="rounded-md bg-white/[.07] p-1.5">
-                <div className="h-12 rounded bg-white/[.07]" />
-                <div className="mt-1.5 h-1 w-3/4 rounded-full bg-copper-400/60" />
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-col rounded-lg bg-white/[.06] p-2.5">
-            {["w-4/5", "w-3/5", "w-full", "w-2/3"].map((w) => (
-              <div key={w} className="mb-3 flex items-center justify-between gap-2">
-                <div className={`h-1.5 rounded-full bg-white/30 ${w}`} />
-                <div className="h-1.5 w-3 shrink-0 rounded-full bg-white/15" />
-              </div>
-            ))}
-            <div className="mt-auto border-t border-white/10 pt-2.5">
-              <div className="h-2 w-1/2 rounded-full bg-white/40" />
-              <div className="mt-2.5 h-7 rounded-md bg-copper-400/80" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="absolute bottom-6 left-0 w-48 animate-rise rounded-2xl border border-white/15 bg-navy-900/90 p-3 shadow-[0_24px_48px_-16px_rgba(0,0,0,.7)] backdrop-blur [animation-delay:380ms]">
-        <div className="flex items-center gap-2">
-          <span className={`${chip} size-8`}>
-            <CheckIcon className="size-4" />
-          </span>
-          <div className="h-1.5 flex-1 rounded-full bg-white/25" />
-        </div>
-        <div className="mt-3 grid gap-2 rounded-lg bg-white/90 p-2.5">
-          {["w-full", "w-4/5", "w-2/3"].map((w) => (
-            <div key={w} className={`h-1.5 rounded-full bg-navy-950/30 ${w}`} />
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export default function PointOfSalePage() {
   return (
     <div data-page="point-of-sale" className={ui.root}>
@@ -195,7 +132,7 @@ export default function PointOfSalePage() {
       {/* Hero */}
       <section className={`relative overflow-hidden text-white ${ui.heroBg}`} aria-labelledby="pos-h">
         <Bloom />
-        <div className={`${ui.wrap} relative grid items-center gap-12 py-hero lg:grid-cols-[7fr_5fr]`}>
+        <div className={`${ui.wrap} relative grid items-center gap-12 py-hero lg:grid-cols-2`}>
           <div>
             <h1 id="pos-h" className={`${ui.h1} max-w-[16ch] animate-rise`}>
               The POS that actually gets it
@@ -222,7 +159,12 @@ export default function PointOfSalePage() {
               </DemoLink>
             </div>
           </div>
-          <Preview />
+          {/* The POS screen from the Home hero animation, taking one order */}
+          <div className="min-w-0 animate-rise [animation-delay:200ms]">
+            <PosScreen>
+              <Tablet />
+            </PosScreen>
+          </div>
         </div>
       </section>
 
@@ -231,10 +173,8 @@ export default function PointOfSalePage() {
         <ul className={`${ui.wrap} grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
           {painPoints.map((p, i) => (
             <li key={p.problem} {...ui.rv(i)}>
-              <div className={`${ui.lift} flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
-                <span className={`${chip} size-11`}>
-                  <p.icon className="size-5" />
-                </span>
+              <div className={`${ui.lift} group flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
+                <p.icon className="size-14 text-h-text" delay={0.2 + i * 0.12} />
                 <s className="text-[.9375rem] text-h-muted">{p.problem}</s>
                 <h2 className={ui.h3}>{p.solution}</h2>
                 <p className="mt-auto border-t border-h-line pt-3 text-[.9375rem] font-semibold text-h-accent">{p.impact}</p>
@@ -261,9 +201,7 @@ export default function PointOfSalePage() {
                 <div className={`${ui.lift} group relative flex h-full flex-col overflow-hidden rounded-card border border-h-line bg-h-surface p-6 sm:p-8`}>
                   <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#DF9770,transparent)] opacity-0 transition-opacity duration-250 group-hover:opacity-100" />
                   <div className="mb-5 flex items-start justify-between gap-4">
-                    <span className={`${chip} size-12`}>
-                      <f.icon className="size-6" />
-                    </span>
+                    <f.icon className="size-14 text-h-text" delay={0.2 + (i % 2) * 0.12} />
                     <span className="rounded-full bg-copper-400/[.16] px-3 py-1 text-[.8125rem] font-semibold text-h-accent">
                       {f.side}
                     </span>
@@ -308,10 +246,8 @@ export default function PointOfSalePage() {
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {support.map((s, i) => (
               <li key={s.title} {...ui.rv(i)}>
-                <div className={`${ui.lift} flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
-                  <span className={`${chip} size-11`}>
-                    <s.icon className="size-5" />
-                  </span>
+                <div className={`${ui.lift} group flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
+                  <s.icon className="size-14 text-h-text" delay={0.2 + i * 0.12} />
                   <h3 className={ui.h3}>{s.title}</h3>
                   <p className="text-[.9375rem] text-h-muted">{s.text}</p>
                 </div>
@@ -335,10 +271,8 @@ export default function PointOfSalePage() {
           <ul className="grid gap-4 sm:grid-cols-2">
             {connected.map((c, i) => (
               <li key={c.name} {...ui.rv(i % 2)}>
-                <div className={`${ui.lift} flex items-center gap-4 rounded-card border border-h-line bg-h-surface p-5`}>
-                  <span className={`${chip} size-11`}>
-                    <c.icon className="size-5" />
-                  </span>
+                <div className={`${ui.lift} group flex items-center gap-4 rounded-card border border-h-line bg-h-surface p-5`}>
+                  <c.icon className="size-12 text-h-text" delay={0.2 + (i % 2) * 0.12} />
                   <span className={ui.h3}>{c.name}</span>
                 </div>
               </li>

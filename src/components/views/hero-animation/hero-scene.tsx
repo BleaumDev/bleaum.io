@@ -9,7 +9,7 @@ import { hero } from "../home-content"
 // The scene itself is wordless; the only text is the POS copy on the tablet (home-content hero.pos).
 // Server-rendered in its finished, open state. hero-scene-fx.ts finds the data-s hooks and brings it to life.
 // `Scene` (the box alone, at rest) is also the centre of the integrations hero art (integrations-hero-art.tsx).
-// The industries hero art reuses Box, Parcel and Mark.
+// The industries hero art reuses Box, Parcel and Mark; the Point of Sale hero reuses Tablet (pos-screen.tsx).
 
 const s = (name: string) => ({ "data-s": name })
 // Parts the story brings in later: hidden from the first paint, shown only when there is no motion or no script.
@@ -647,7 +647,7 @@ function Screen() {
 }
 
 // The tablet itself: metal rim, black bezel, camera, buttons on the top edge, a streak of light on the glass.
-function Tablet() {
+export function Tablet() {
   return (
     <div
       className="relative h-[412px] w-[572px] rounded-[30px] bg-[linear-gradient(165deg,#E4EAF0,#97A4B2_30%,#5C6977_70%,#8593A2)] p-[3px] shadow-[0_2px_0_#78868F,0_5px_0_#39434E,0_44px_70px_-18px_rgba(3,10,19,.95)]"
