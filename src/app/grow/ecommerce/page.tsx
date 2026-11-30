@@ -136,7 +136,7 @@ export default function EcommercePage() {
             </div>
           </div>
           {/* The web store and the branded app, wired to POS, payments and delivery */}
-          <div className="animate-rise [animation-delay:200ms] mx-auto w-full max-w-[33rem]">
+          <div className="mx-auto w-full max-w-[33rem]">
             <EcommerceHeroArt />
           </div>
         </div>
