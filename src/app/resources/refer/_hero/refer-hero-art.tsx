@@ -1,8 +1,8 @@
 import * as icons from "@/components/icons/product-icons"
-import { Box, Mark } from "./hero-animation/hero-scene"
-import { IconTiles, layers } from "./hero-parts"
+import { Box, Mark } from "@/components/views/hero-animation/hero-scene"
+import { IconTiles, layers } from "@/components/views/hero-animation/hero-parts"
 import { ReferHeroIntro } from "./refer-hero-intro"
-import { Store } from "./reporting-hero-art"
+import { Store } from "@/components/views/hero-animation/hero-parts"
 
 // Refer hero art: "spread the word, get paid". A big thick coin over the referral going round: the invitation leaves you
 // for a friend's shop, the shop rings its first sale, and the reward flies back. A "$" is the only mark on it: no amount

@@ -1,7 +1,7 @@
 import * as icons from "@/components/icons/product-icons"
-import { P, floorM, pts, rightM } from "./hero-animation/hero-iso"
-import { Box, Mark, Parcel } from "./hero-animation/hero-scene"
-import { IconTiles, Slab } from "./hero-parts"
+import { P, floorM, pts, rightM } from "@/components/views/hero-animation/hero-iso"
+import { Box, Mark, Parcel } from "@/components/views/hero-animation/hero-scene"
+import { IconTiles, Slab } from "@/components/views/hero-animation/hero-parts"
 import { InventoryHeroIntro } from "./inventory-hero-intro"
 
 // Inventory hero art: "count during the day, catch problems early". A tall stock rack. A scan frame runs along the

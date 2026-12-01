@@ -1,5 +1,5 @@
 import * as icons from "@/components/icons/product-icons"
-import { Mark } from "./hero-animation/hero-scene"
+import { Mark } from "@/components/views/hero-animation/hero-scene"
 import { MarketingHeroIntro } from "./marketing-hero-intro"
 
 // Marketing hero art: "the right message, to the right people". A megaphone sends messages along dotted trails to the

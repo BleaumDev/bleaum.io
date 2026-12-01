@@ -1,6 +1,6 @@
 import * as icons from "@/components/icons/product-icons"
-import { Box, Mark } from "./hero-animation/hero-scene"
-import { pts } from "./hero-animation/hero-iso"
+import { Box, Mark } from "@/components/views/hero-animation/hero-scene"
+import { pts } from "@/components/views/hero-animation/hero-iso"
 import { PaymentsHeroIntro } from "./payments-hero-intro"
 
 // Payments hero art: "one platform, every way to pay". A big card terminal in the middle: a card taps it, the screen

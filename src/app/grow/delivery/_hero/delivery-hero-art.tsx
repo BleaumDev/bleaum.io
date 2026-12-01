@@ -1,6 +1,6 @@
 import * as icons from "@/components/icons/product-icons"
-import { Box, Mark, Parcel } from "./hero-animation/hero-scene"
-import { P, leftM, pts, rightM } from "./hero-animation/hero-iso"
+import { Box, Mark, Parcel } from "@/components/views/hero-animation/hero-scene"
+import { P, leftM, pts, rightM } from "@/components/views/hero-animation/hero-iso"
 import { DeliveryCtaIntro, DeliveryHeroIntro } from "./delivery-hero-intro"
 
 // Delivery hero art: "from order to door". A slab of city: the order leaves the store for the driver's phone, a van

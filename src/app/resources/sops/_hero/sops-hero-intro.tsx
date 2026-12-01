@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react"
 import gsap from "gsap"
-import { HeroIntro, type Build } from "./hero-intro"
+import { HeroIntro, type Build } from "@/components/views/hero-animation/hero-intro"
 
 const mid = { transformOrigin: "50% 50%" }
 const left = { transformOrigin: "0% 50%" }

@@ -8,7 +8,7 @@ import {
 import * as icons from "@/components/icons/product-icons"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
-import { ReportingCtaArt, ReportingHeroArt } from "@/components/views/reporting-hero-art"
+import { ReportingCtaArt, ReportingHeroArt } from "./_hero/reporting-hero-art"
 
 export const metadata: Metadata = {
   title: "Reporting & Analytics",

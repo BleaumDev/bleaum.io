@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react"
 import gsap from "gsap"
-import { HeroIntro, type Build } from "./hero-intro"
+import { HeroIntro, type Build } from "@/components/views/hero-animation/hero-intro"
 
 // The entrance of the reporting hero art: the spreadsheet cells scatter in, the stores drop, the magnifying glass sweeps
 // over and the dashboard inside it builds. Then the bars keep moving, like live data. It animates the data-s hooks in

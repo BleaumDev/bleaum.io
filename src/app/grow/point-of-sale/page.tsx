@@ -9,7 +9,7 @@ import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import { Tablet } from "@/components/views/hero-animation/hero-scene"
-import { PosScreen } from "@/components/views/hero-animation/pos-screen"
+import { PosScreen } from "./_hero/pos-screen"
 import * as ui from "@/components/views/home-ui"
 
 export const metadata: Metadata = {

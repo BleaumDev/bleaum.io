@@ -4,7 +4,7 @@ import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
 import { RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
-import { IndustriesHeroArt } from "@/components/views/industries-hero-art"
+import { IndustriesHeroArt } from "./_hero/industries-hero-art"
 
 export const metadata: Metadata = {
   title: "Industries",

@@ -1,7 +1,7 @@
 import * as icons from "@/components/icons/product-icons"
-import { Mark } from "./hero-animation/hero-scene"
-import { IconTiles, layers } from "./hero-parts"
-import { Store } from "./reporting-hero-art"
+import { Mark } from "@/components/views/hero-animation/hero-scene"
+import { IconTiles, layers } from "@/components/views/hero-animation/hero-parts"
+import { Store } from "@/components/views/hero-animation/hero-parts"
 import { SopsHeroIntro } from "./sops-hero-intro"
 
 // SOPs hero art: "built for clarity, scalability, and success". A thick clipboard whose checklist a pencil ticks off,

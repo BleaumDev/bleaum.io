@@ -2,9 +2,9 @@ import type { ReactNode } from "react"
 import * as icons from "@/components/icons/product-icons"
 import { BlogHeroIntro } from "./blog-hero-intro"
 import { SPINE, leaf } from "./blog-hero-leaf"
-import { Mark, Parcel } from "./hero-animation/hero-scene"
-import { IconTiles, layers } from "./hero-parts"
-import { Store } from "./reporting-hero-art"
+import { Mark, Parcel } from "@/components/views/hero-animation/hero-scene"
+import { IconTiles, layers } from "@/components/views/hero-animation/hero-parts"
+import { Store } from "@/components/views/hero-animation/hero-parts"
 
 // Blog hero art: "Latest from Bleaum". A thick open magazine whose pages keep turning, each picturing what a post is
 // about (delivery, online store, inventory, point of sale), and a paper plane carrying the news out. Wordless: the

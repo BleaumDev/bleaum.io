@@ -1,5 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { BlogHeroArt } from "@/components/views/blog-hero-art";
+import { BlogHeroArt } from "./_hero/blog-hero-art";
 import * as ui from "@/components/views/home-ui";
 import {
   Author,

@@ -1,7 +1,7 @@
 import * as icons from "@/components/icons/product-icons"
-import { Box, Mark } from "./hero-animation/hero-scene"
-import { floorM, pts } from "./hero-animation/hero-iso"
-import { Road, type Pt } from "./integrations-hero-art"
+import { Box, Mark } from "@/components/views/hero-animation/hero-scene"
+import { floorM, pts } from "@/components/views/hero-animation/hero-iso"
+import { Road, Store, type Pt } from "@/components/views/hero-animation/hero-parts"
 import { ReportingCtaIntro, ReportingHeroIntro } from "./reporting-hero-intro"
 
 // Reporting hero art: "see your business clearly". A big magnifying glass over a dim spreadsheet: outside it the data is
@@ -173,32 +173,6 @@ function Donut() {
 
 // A corner shop on its own plinth, in isometric like the other heroes. (x, y) is the middle of its floor, and the
 // translate moves hero-iso.ts's origin (330, 262) there.
-export function Store({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x - 330} ${y - 262})`}>
-      <g data-s="store">
-        <Box x={-32} y={-32} z={-9} w={64} d={64} h={9} f={["#5E7690", "#3A5069", "#2A3F58"]} />
-        <Box x={-21} y={-21} w={42} d={42} h={38} f={["#F8FAFC", "#F1F5F9", "#AFC0D0"]} />
-        {/* Window and door on the shop front, a long window down the side */}
-        <polygon points={pts([-16, 21, 5], [-3, 21, 5], [-3, 21, 19], [-16, 21, 19])} fill="#2C6391" />
-        <polygon points={pts([4, 21, 0], [15, 21, 0], [15, 21, 20], [4, 21, 20])} fill={ink} />
-        <polygon points={pts([21, -13, 9], [21, 11, 9], [21, 11, 23], [21, -13, 23])} fill="#2C6391" />
-        <Box x={-24} y={-24} z={38} w={48} d={48} h={8} f={["#3A79A9", "#1D4A70", "#0F2F4C"]} />
-        {/* Striped awning, sloping out over the front */}
-        {[0, 1, 2, 3, 4].map((i) => {
-          const [a, b] = [-21 + i * 8.4, -12.6 + i * 8.4]
-          return (
-            <g key={i}>
-              <polygon points={pts([a, 21, 34], [b, 21, 34], [b, 32, 26], [a, 32, 26])} fill={i % 2 ? peach : copper} />
-              <polygon points={pts([a, 32, 26], [b, 32, 26], [b, 32, 21], [a, 32, 21])} fill={i % 2 ? "#E8BE9C" : "#B9714A"} />
-            </g>
-          )
-        })}
-      </g>
-    </g>
-  )
-}
-
 const STORES = [
   { x: 322, y: 562 },
   { x: 440, y: 590 },

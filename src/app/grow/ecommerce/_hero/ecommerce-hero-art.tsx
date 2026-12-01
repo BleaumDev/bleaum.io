@@ -1,9 +1,9 @@
 import type { ComponentType, ReactNode } from "react"
 import * as icons from "@/components/icons/product-icons"
-import { Box, Mark, Parcel } from "./hero-animation/hero-scene"
-import { P, floorM, pts, rightM } from "./hero-animation/hero-iso"
+import { Box, Mark, Parcel } from "@/components/views/hero-animation/hero-scene"
+import { P, floorM, pts, rightM } from "@/components/views/hero-animation/hero-iso"
 import { EcommerceHeroIntro } from "./ecommerce-hero-intro"
-import { Road } from "./integrations-hero-art"
+import { Road } from "@/components/views/hero-animation/hero-parts"
 
 // Ecommerce hero art: "your brand, web and app". An upright web storefront under a striped awning, with the branded
 // phone app standing in front of it. On the phone an item is tapped and flies into the cart, over and over. Copper

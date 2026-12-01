@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SopsView from "@/components/views/sops";
-import { SopsHeroArt } from "@/components/views/sops-hero-art";
+import { SopsHeroArt } from "./_hero/sops-hero-art";
 
 export const metadata: Metadata = {
   title: "SOPs",

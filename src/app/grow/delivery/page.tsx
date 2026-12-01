@@ -4,7 +4,7 @@ import { ArrowRightIcon, CheckIcon } from "lucide-react"
 import * as icons from "@/components/icons/product-icons"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
-import { DeliveryCtaArt, DeliveryHeroArt } from "@/components/views/delivery-hero-art"
+import { DeliveryCtaArt, DeliveryHeroArt } from "./_hero/delivery-hero-art"
 
 export const metadata: Metadata = {
   title: "Delivery",

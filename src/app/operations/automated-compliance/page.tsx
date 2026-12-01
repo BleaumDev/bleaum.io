@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { ArrowRightIcon } from "lucide-react"
 import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
-import { ComplianceHeroArt } from "@/components/views/compliance-hero-art"
+import { ComplianceHeroArt } from "./_hero/compliance-hero-art"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
 

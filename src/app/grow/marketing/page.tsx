@@ -5,8 +5,8 @@ import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
-import { Road } from "@/components/views/integrations-hero-art"
-import { MarketingHeroArt } from "@/components/views/marketing-hero-art"
+import { Road } from "@/components/views/hero-animation/hero-parts"
+import { MarketingHeroArt } from "./_hero/marketing-hero-art"
 
 export const metadata: Metadata = {
   title: "Marketing & Loyalty",

@@ -8,7 +8,7 @@ import {
 } from "lucide-react"
 import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
-import { EcommerceHeroArt } from "@/components/views/ecommerce-hero-art"
+import { EcommerceHeroArt } from "./_hero/ecommerce-hero-art"
 import EcommerceForm from "@/components/views/ecommerce-form"
 import { RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"

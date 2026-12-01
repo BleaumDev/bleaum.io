@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react"
 import gsap from "gsap"
-import { HeroIntro, type Build } from "./hero-intro"
+import { HeroIntro, type Build } from "@/components/views/hero-animation/hero-intro"
 
 const SPEED = 1 // raise to play the entrance faster (the CSS and SMIL delays in marketing-hero-art.tsx assume 1)
 

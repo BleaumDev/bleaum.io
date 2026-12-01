@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react"
 import gsap from "gsap"
-import { HeroIntro, type Build } from "./hero-intro"
+import { HeroIntro, type Build } from "@/components/views/hero-animation/hero-intro"
 
 const PITCH = 104 // the gap between records on the belt, as in compliance-hero-art.tsx
 

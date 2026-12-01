@@ -1,6 +1,6 @@
 import * as icons from "@/components/icons/product-icons"
-import { Box, Mark } from "./hero-animation/hero-scene"
-import { IconTiles, TILE, layers } from "./hero-parts"
+import { Box, Mark } from "@/components/views/hero-animation/hero-scene"
+import { IconTiles, Road, TILE, layers, p, type Pt } from "@/components/views/hero-animation/hero-parts"
 import { IntegrationsHeroIntro } from "./integrations-hero-intro"
 
 // Integrations hero art: "One platform. Total sync." A thick jigsaw seen at an angle. The parts of the business the
@@ -11,39 +11,6 @@ import { IntegrationsHeroIntro } from "./integrations-hero-intro"
 // Crisp, with solid sides and no soft shadows or glows, like the other heroes.
 // On load the scene builds itself: integrations-hero-intro.tsx animates the data-s hooks (keep them off elements that
 // have their own transform attribute or CSS animation).
-
-export type Pt = readonly [number, number]
-const GAP = 18 // road dot spacing
-const p = (...v: Pt[]) => v.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ")
-
-// A dotted road with a copper packet riding it, away from `from` (toward it when `inbound`). `i` staggers the packets.
-// The Marketing, Industries, Reporting and Ecommerce heroes use it too.
-export function Road({ from, to, inbound, i, glow = true }: { from: Pt; to: Pt; inbound?: boolean; i: number; glow?: boolean }) {
-  const d = `M${p(from)}L${p(to)}`
-  return (
-    <>
-      <path d={d} stroke="#DF9770" strokeWidth={6} strokeLinecap="round" strokeDasharray={`0 ${GAP}`} strokeOpacity={0.9} />
-      {/* Packet: a soft glow and a bright core, riding the road */}
-      {[
-        { w: 22, c: "#DF9770", o: 0.3 },
-        { w: 10, c: "#FFE2C6", o: 1 },
-      ].slice(glow ? 0 : 1).map((s) => (
-        <path
-          key={s.w}
-          d={d}
-          pathLength={100}
-          stroke={s.c}
-          strokeOpacity={s.o}
-          strokeWidth={s.w}
-          strokeLinecap="round"
-          strokeDasharray="0 100"
-          className={`animate-packet motion-reduce:hidden ${inbound ? "[animation-direction:reverse]" : ""}`}
-          style={{ animationDelay: `${-i * 0.9}s` }}
-        />
-      ))}
-    </>
-  )
-}
 
 const FW = 612
 const FH = 440

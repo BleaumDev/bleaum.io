@@ -1,8 +1,8 @@
 import type { ComponentType } from "react"
 import * as icons from "@/components/icons/product-icons"
-import { Box, Mark, Parcel } from "./hero-animation/hero-scene"
-import { P, floorM, leftM, pts, rightM } from "./hero-animation/hero-iso"
-import { Road } from "./integrations-hero-art"
+import { Box, Mark, Parcel } from "@/components/views/hero-animation/hero-scene"
+import { P, floorM, leftM, pts, rightM } from "@/components/views/hero-animation/hero-iso"
+import { Road } from "@/components/views/hero-animation/hero-parts"
 
 // Industries hero art: "one platform, many verticals". A round platform with the Bleaum mark lit in the middle and six
 // kinds of business around it. Copper packets run between the mark and every store, and round the ring that joins them.

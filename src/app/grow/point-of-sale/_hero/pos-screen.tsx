@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { posScreen } from "./hero-scene-fx"
+import { posScreen } from "@/components/views/hero-animation/hero-scene-fx"
 
 gsap.registerPlugin(ScrollTrigger)
 

@@ -5,8 +5,8 @@ import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
-import { WorkflowsFx } from "@/components/views/workflows-fx"
-import { PaymentsHeroArt } from "@/components/views/payments-hero-art"
+import { WorkflowsFx } from "./workflows-fx"
+import { PaymentsHeroArt } from "./_hero/payments-hero-art"
 
 export const metadata: Metadata = {
   title: "Payments",

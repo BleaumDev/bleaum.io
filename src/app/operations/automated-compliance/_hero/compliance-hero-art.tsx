@@ -1,8 +1,8 @@
 import * as icons from "@/components/icons/product-icons"
 import { ComplianceHeroIntro } from "./compliance-hero-intro"
-import { IconTiles, Slab, layers } from "./hero-parts"
-import { Mark } from "./hero-animation/hero-scene"
-import { Store } from "./reporting-hero-art"
+import { IconTiles, Slab, layers } from "@/components/views/hero-animation/hero-parts"
+import { Mark } from "@/components/views/hero-animation/hero-scene"
+import { Store } from "@/components/views/hero-animation/hero-parts"
 
 // Compliance hero art: "compliance that runs in the background". Gears turn behind a big shield. Under it a conveyor
 // carries each record out of the store, through the checkpoint (grey going in, ticked coming out) and into the state's

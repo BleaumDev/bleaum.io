@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 import gsap from "gsap"
 import { MotionPathPlugin } from "gsap/MotionPathPlugin"
 import { leaf, printed } from "./blog-hero-leaf"
-import { HeroIntro, type Build } from "./hero-intro"
+import { HeroIntro, type Build } from "@/components/views/hero-animation/hero-intro"
 
 gsap.registerPlugin(MotionPathPlugin)
 

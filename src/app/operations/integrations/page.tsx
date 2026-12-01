@@ -8,7 +8,7 @@ import { Bloom } from "@/components/views/bloom"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
 import { IntegrationsCatalog, type Partner, type PartnerGroup } from "@/components/views/integrations-catalog"
-import { IntegrationsHeroArt } from "@/components/views/integrations-hero-art"
+import { IntegrationsHeroArt } from "./_hero/integrations-hero-art"
 
 export const metadata: Metadata = {
   title: "Integrations",
