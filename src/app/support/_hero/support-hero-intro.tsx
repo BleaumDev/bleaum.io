@@ -10,6 +10,8 @@ const mid = { transformOrigin: "50% 50%" }
 // ticked off. Then the same for an email, and both clear for the next round.
 function answering(q: Parameters<Build>[1]) {
   const [packets, ticks, flashes] = ["packet", "tick", "flash"].map((n) => q(n)) // call first, then email
+  // Pivots set before the loop: when it restarts, GSAP puts each part back the way it was first found
+  gsap.set([q("beat"), q("pulse"), q("shake"), q("ring")], mid)
   // The markup shows both answered, so the round starts by clearing that
   gsap.set(ticks, { ...mid, scale: 0 })
   gsap.set([q("voice"), q("ring")], { opacity: 0 })

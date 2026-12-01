@@ -12,6 +12,8 @@ function climb(q: Parameters<Build>[1]) {
   const climber = q("climber")[0]
   const lands = Array.from(q("land")).reverse() // drawn top step first
   const spots = lands.map((l) => ({ x: +l.dataset.x!, y: +l.dataset.y! }))
+  // Pivot set before the loop: when it restarts, GSAP puts each part back the way it was first found
+  gsap.set(q("burst"), mid)
   // The markup shows the climb finished, so the first round starts out of sight at the bottom
   gsap.set(climber, { x: spots[0].x, y: spots[0].y, opacity: 0 })
 
