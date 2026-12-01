@@ -282,6 +282,32 @@ export const SupportIcon = (p: Props) => (
   </AnimatedIcon>
 )
 
+// Call: a handset with the ring going out; it shakes on hover.
+export const CallIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <g className={`${hov} origin-center group-hover:-rotate-12`}>
+      <path {...D} d="M12 7h6.500l4 10.500-5.500 4a24 24 0 0 0 9.500 9.500l4-5.500L41 29.500V36a5 5 0 0 1-5 5C20 40 8 28 7 12a5 5 0 0 1 5-5z" />
+    </g>
+    <path {...D} d="M28 13a8 8 0 0 1 7 7M29 5a16 16 0 0 1 14 14" className={acc} />
+    {[[42, 6], [6, 42], [13, 44]].map(([x, y]) => <Dot key={x} x={x} y={y} r={1.4} />)}
+    <Pop>
+      <circle cx="28" cy="20" r="3.500" className={`${solid} ${hov} origin-center group-hover:scale-125`} />
+    </Pop>
+  </AnimatedIcon>
+)
+
+// Email: an envelope with a new message; the copper badge hops on hover.
+export const EmailIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d={`${rr(4, 12, 36, 28, 4.5)}M5.500 35l11-10M38.500 35l-11-10`} />
+    <path {...D} d="M5 15.500L22 29l17-13.500" className={acc} />
+    {[[44, 22], [45, 29], [44, 36]].map(([x, y]) => <Dot key={y} x={x} y={y} r={1.3} />)}
+    <Pop>
+      <circle cx="39" cy="12" r="6.500" className={`${solid} ${hov} origin-center group-hover:-translate-y-1 group-hover:scale-110`} />
+    </Pop>
+  </AnimatedIcon>
+)
+
 // ── "Why teams choose Bleaum" icons (home.tsx), in the order of why.items ──
 
 // Quick to set up: a checklist whose last step just got ticked; it springs on hover.

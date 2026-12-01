@@ -1,15 +1,15 @@
 import type { Metadata } from "next"
+import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
+import { AboutHeroArt } from "./_hero/about-hero-art"
 
 export const metadata: Metadata = {
   title: "About",
   description:
     "Bleaum builds an all-in-one platform for retailers, from point of sale and inventory to delivery and payments.",
 }
-
-const dot = <span className={ui.dotmark} aria-hidden="true" />
 
 const stats = [
   { big: "300+", label: "Trusted Retailers" },
@@ -19,6 +19,7 @@ const stats = [
 const story = [
   {
     title: "Our Story",
+    icon: icons.BoostIcon,
     text: [
       "Bleaum started in 2021 with a simple goal: make running a retail shop or specialty retail shop less stressful and more profitable. Our founders spent years in the trenches—managing inventory, dealing with compliance headaches, and trying to keep customers happy.",
       "We knew there had to be a better way.",
@@ -26,6 +27,7 @@ const story = [
   },
   {
     title: "Today",
+    icon: icons.PeopleIcon,
     text: [
       "Today, Bleaum is trusted by over 300 retailers across the US. We help teams save hours every week, reduce costly mistakes, and focus on what matters: growing their business and serving their communities.",
     ],
@@ -35,14 +37,17 @@ const story = [
 const values = [
   {
     title: "Why We Built Bleaum",
+    icon: icons.OneSystemIcon,
     text: "We saw friends and colleagues struggle with clunky POS systems, endless spreadsheets, and confusing regulations. We built Bleaum to give operators a single, easy-to-use platform that actually helps.",
   },
   {
     title: "Our Mission",
+    icon: icons.MissionIcon,
     text: "We believe small businesses are the backbone of every community. Our mission is to help them thrive by making technology accessible, affordable, and genuinely helpful.",
   },
   {
     title: "Built for regulated retail",
+    icon: icons.RegulatedIcon,
     text: "We got our start in regulated retail, where compliance, efficiency, and precision are everything. Today our platform supports a wide range of regulated and fast-moving industries.",
   },
 ]
@@ -68,27 +73,32 @@ export default function AboutPage() {
 
       {/* Hero */}
       <section className={`relative overflow-hidden text-white ${ui.heroBg}`} aria-labelledby="about-h">
-        <Bloom />
-        <div className={`${ui.wrap} relative py-hero`}>
-          <p className={`${ui.kicker} animate-rise text-copper-400`}>Established 2021</p>
-          <h1 id="about-h" className={`${ui.h1} animate-rise [animation-delay:90ms]`}>
-            About Bleaum
-          </h1>
-          <p className="mt-5 max-w-[34ch] animate-rise font-display text-quote font-medium leading-[1.4] [animation-delay:180ms]">
-            Empowering retailers with intelligent solutions for compliance, inventory, and growth
-          </p>
-          <p className="mt-4 max-w-[52ch] animate-rise text-[1.125rem] text-fog-200 [animation-delay:270ms]">
-            Since 2021, we&apos;ve been the trusted technology partner for retailers and specialty retailers,
-            transforming complex operations into streamlined success stories.
-          </p>
-          <ul className="mt-12 grid max-w-md animate-rise grid-cols-2 gap-x-6 [animation-delay:360ms]">
-            {stats.map((s) => (
-              <li key={s.label} className="border-t border-white/20 py-4">
-                <b className="block font-display text-[2rem] font-medium leading-[1.1] text-copper-400">{s.big}</b>
-                <span className="text-[.9375rem] text-fog-300">{s.label}</span>
-              </li>
-            ))}
-          </ul>
+        <div className={`${ui.wrap} relative grid items-center gap-10 py-band lg:grid-cols-[1fr_1fr] lg:gap-14`}>
+          <div>
+            <p className={`${ui.kicker} animate-rise text-copper-400`}>Established 2021</p>
+            <h1 id="about-h" className={`${ui.h1} animate-rise [animation-delay:90ms]`}>
+              About Bleaum
+            </h1>
+            <p className="mt-5 max-w-[34ch] animate-rise font-display text-quote font-medium leading-[1.4] [animation-delay:180ms]">
+              Empowering retailers with intelligent solutions for compliance, inventory, and growth
+            </p>
+            <p className="mt-4 max-w-[52ch] animate-rise text-[1.125rem] text-fog-200 [animation-delay:270ms]">
+              Since 2021, we&apos;ve been the trusted technology partner for retailers and specialty retailers,
+              transforming complex operations into streamlined success stories.
+            </p>
+            <ul className="mt-12 grid max-w-md animate-rise grid-cols-2 gap-x-6 [animation-delay:360ms]">
+              {stats.map((s) => (
+                <li key={s.label} className="border-t border-white/20 py-4">
+                  <b className="block font-display text-[2rem] font-medium leading-[1.1] text-copper-400">{s.big}</b>
+                  <span className="text-[.9375rem] text-fog-300">{s.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {/* The story as a climb: the paperwork it started in, a first shop, many shops, the flag */}
+          <div className="mx-auto w-full max-w-[33rem]">
+            <AboutHeroArt />
+          </div>
         </div>
       </section>
 
@@ -96,8 +106,8 @@ export default function AboutPage() {
       <section className="py-pad" aria-label="Our story">
         <div className={`${ui.wrap} grid gap-12 lg:grid-cols-2 lg:gap-20`}>
           {story.map((s, i) => (
-            <div key={s.title} {...ui.rv(i)}>
-              {dot}
+            <div key={s.title} {...ui.rv(i, "group")}>
+              <s.icon className="mb-1 size-12 text-h-text" delay={0.2 + i * 0.12} />
               <h2 className={ui.h2}>{s.title}</h2>
               <div className="mt-4 grid gap-4 text-h-muted">
                 {s.text.map((p) => (
@@ -113,8 +123,8 @@ export default function AboutPage() {
       <section className="bg-h-surface2 py-pad" aria-label="Why we built Bleaum">
         <ul className={`${ui.wrap} grid gap-4 md:grid-cols-2 lg:grid-cols-3`}>
           {values.map((v, i) => (
-            <li key={v.title} {...ui.rv(i, "flex flex-col gap-2 rounded-card border border-h-line bg-h-surface p-6")}>
-              {dot}
+            <li key={v.title} {...ui.rv(i, "group flex flex-col gap-2 rounded-card border border-h-line bg-h-surface p-6")}>
+              <v.icon className="mb-1 size-12 text-h-text" delay={0.2 + i * 0.12} />
               <h2 className={ui.h3}>{v.title}</h2>
               <p className="text-[.9375rem] text-h-muted">{v.text}</p>
             </li>
