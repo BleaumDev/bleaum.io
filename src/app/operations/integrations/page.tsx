@@ -2,7 +2,8 @@ import type { ComponentType } from "react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRightIcon, CircleCheckIcon, LinkIcon, /* QuoteIcon, REVIEWS HIDDEN (website-updates/all-pages.md #15) */ ZapIcon } from "lucide-react"
+import { ArrowRightIcon /* , QuoteIcon, REVIEWS HIDDEN (website-updates/all-pages.md #15) */ } from "lucide-react"
+import * as icons from "@/components/icons/product-icons"
 import { Bloom } from "@/components/views/bloom"
 import { DemoLink, RevealOnScroll } from "@/components/views/home-client"
 import * as ui from "@/components/views/home-ui"
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 }
 
 type Tile = { name: string; logo: string; category: string }
-type Icon = ComponentType<{ className?: string }>
+type Icon = ComponentType<{ className?: string; delay?: number }>
 
 // Copy is unchanged from the old page; website-updates/integrations.md #89, #90, #91 and #94 are already applied.
 // #92, #93 and #96 (QuickBooks and AI Reporting "Coming Soon", the Diana quote) wait on the business.
@@ -234,35 +235,40 @@ const partners: Partner[] = [
 
 const native: { icon: Icon; title: string; text: string }[] = [
   {
-    icon: ZapIcon,
+    icon: icons.LightningIcon,
     title: "Built-In Power",
     text: "Everything you need in one platform—no setup, no sync issues, no extra fees.",
   },
   {
-    icon: LinkIcon,
+    icon: icons.DevicesIcon,
     title: "Seamless Connections",
     text: "Keep your favorite tools and connect them effortlessly with real-time data flow.",
   },
 ]
 
-const benefits: { title: string; text: string }[] = [
+const benefits: { icon: Icon; title: string; text: string }[] = [
   {
+    icon: icons.StateSyncIcon,
     title: "Full traceability",
     text: "We sync directly with state tracking and reporting systems, ensuring all inventory, sales, and delivery events are reported in real time.",
   },
   {
+    icon: icons.IntegrationsIcon,
     title: "Connected ecosystem",
     text: "We integrate with analytics, loyalty, ID verification, marketplace and payment tools, and others—so your data flows where it needs to.",
   },
   {
+    icon: icons.DeliveryIcon,
     title: "POS + Ecommerce + Delivery",
     text: "Unlike patchwork systems, Bleaum lets you connect all touchpoints:\nApp → Website → In-Store POS → Last Mile Delivery\n…without the painful handoffs.",
   },
   {
+    icon: icons.MarketingIcon,
     title: "Marketing, CRM & Reports",
     text: "Automatically feed sales and customer data into your preferred marketing platforms and CRM tools. Plus, export what you need—when you need it—with clean, real-time data.",
   },
   {
+    icon: icons.InsightsAssistantIcon,
     title: "AI-powered insights",
     text: "Built-in reporting and analytics help you understand margins, movement, and growth drivers without lifting a finger.",
   },
@@ -303,8 +309,8 @@ export default function IntegrationsPage() {
 
       {/* Hero */}
       <section className={`relative overflow-hidden text-white ${ui.heroBg}`} aria-labelledby="int-h">
-        <Bloom />
-        <div className={`${ui.wrap} relative grid items-center gap-10 py-hero lg:grid-cols-[1fr_1.15fr]`}>
+        {/* No Bloom here: the art prints the mark on its own centre piece */}
+        <div className={`${ui.wrap} relative grid items-center gap-10 py-band lg:grid-cols-[1fr_1.15fr]`}>
           <div>
             <h1 id="int-h" className={`${ui.h1} max-w-[18ch] animate-rise`}>
               <span className="lg:block">One Platform.</span> <span className="lg:block">Total Sync.</span>{" "}
@@ -329,8 +335,8 @@ export default function IntegrationsPage() {
             </blockquote>
             <figcaption className="mt-4 text-[.9375rem] font-semibold text-copper-400">— Diana, Doctor Greens</figcaption>
           </figure> */}
-          {/* The open box with roads out to partner systems (consepts/H-box-city) */}
-          <div className="animate-rise [animation-delay:200ms] max-lg:mx-auto max-lg:w-full max-lg:max-w-[40rem] lg:-mr-[8%]">
+          {/* The jigsaw: every part of the business locked into one, in sync with the partners around it */}
+          <div className="mx-auto w-full max-w-[38rem]">
             <IntegrationsHeroArt />
           </div>
         </div>
@@ -450,10 +456,8 @@ export default function IntegrationsPage() {
           <ul className="mt-8 grid gap-4 md:grid-cols-2 md:gap-6">
             {native.map((n, i) => (
               <li key={n.title} {...ui.rv(i)}>
-                <div className={`${ui.lift} h-full rounded-card border border-h-line bg-h-surface p-6 sm:p-8`}>
-                  <span className="mb-5 grid size-11 place-items-center rounded-ctl bg-h-surface2 text-h-accent">
-                    <n.icon className="size-5" />
-                  </span>
+                <div className={`${ui.lift} group h-full rounded-card border border-h-line bg-h-surface p-6 sm:p-8`}>
+                  <n.icon className="mb-5 size-11 text-h-text" delay={0.2 + i * 0.12} />
                   <h3 className={ui.h3}>{n.title}</h3>
                   <p className="mt-2 text-[.9375rem] text-h-muted">{n.text}</p>
                 </div>
@@ -475,8 +479,8 @@ export default function IntegrationsPage() {
           <ul className="mt-8 grid gap-4">
             {benefits.map((b, i) => (
               <li key={b.title} {...ui.rv(i)}>
-                <div className="flex gap-4 rounded-card border border-h-line bg-h-surface p-6">
-                  <CircleCheckIcon className="mt-0.5 size-6 shrink-0 text-h-accent" aria-hidden="true" />
+                <div className="group flex gap-4 rounded-card border border-h-line bg-h-surface p-6">
+                  <b.icon className="mt-0.5 size-6 text-h-text [stroke-width:3.25] [&_[data-dot]]:!opacity-100" delay={0.2} />
                   <div>
                     <h3 className="font-display text-[1.0625rem] font-medium leading-[1.3]">{b.title}</h3>
                     <p className="mt-1 whitespace-pre-line text-[.9375rem] text-h-muted">{b.text}</p>

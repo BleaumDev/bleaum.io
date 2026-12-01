@@ -1,7 +1,8 @@
 import type { ComponentType } from "react"
 import type { Metadata } from "next"
-import { ArrowDownIcon, CheckIcon, ClipboardListIcon, DollarSignIcon, UserPlusIcon } from "lucide-react"
-import { Bloom } from "@/components/views/bloom"
+import { ArrowDownIcon } from "lucide-react"
+import * as icons from "@/components/icons/product-icons"
+import { ReferHeroArt } from "@/components/views/refer-hero-art"
 import { RevealOnScroll } from "@/components/views/home-client"
 import ReferForm from "@/components/views/refer-form"
 import * as ui from "@/components/views/home-ui"
@@ -14,57 +15,23 @@ export const metadata: Metadata = {
 
 // Copy is unchanged from the old page. website-updates/refer.md #115 (one consistent offer) and #118 (legal review of
 // the terms) wait on the business, so the offer lines and the fine print stay as they were; #116 and #117 are applied.
-const steps: { icon: ComponentType<{ className?: string }>; title: string; text: string }[] = [
+const steps: { icon: ComponentType<{ className?: string; delay?: number }>; title: string; text: string }[] = [
   {
-    icon: ClipboardListIcon,
+    icon: icons.SopsIcon,
     title: "Complete the referral form",
     text: "We need a few basic details about the retail shop you refer to start the process.",
   },
   {
-    icon: UserPlusIcon,
+    icon: icons.PayoutIcon,
     title: "Get paid!",
     text: "If your referred account signs up for Bleaum within 90 days, we’ll deliver your payment when their shop rings in their first sale.",
   },
   {
-    icon: DollarSignIcon,
+    icon: icons.ReferIcon,
     title: "Keep spreading the word",
     text: "As long as you refer retailers that aren’t already in our system, you’ll continue to be eligible for more and more bonuses.",
   },
 ]
-
-// Icon chip: navy with a copper icon and a faint copper ring.
-const chip = "grid shrink-0 place-items-center rounded-ctl bg-navy-800 text-copper-400 shadow-[inset_0_0_0_1px_rgba(223,151,112,.28)]"
-
-// Decorative payout card: an amount bar and three referral rows. No text, so it adds no copy.
-function Preview() {
-  return (
-    <div className="relative hidden h-[18rem] lg:block" aria-hidden="true">
-      <div className="absolute right-0 top-0 w-80 animate-rise rounded-2xl border-2 border-white/25 bg-navy-950 p-4 shadow-[0_32px_64px_-24px_rgba(0,0,0,.8)] [animation-delay:200ms]">
-        <div className="mb-4 flex items-center gap-3 border-b border-white/10 pb-4">
-          <DollarSignIcon className="size-8 shrink-0 text-copper-400" />
-          <div className="flex-1">
-            <div className="h-2.5 w-2/3 rounded-full bg-white/40" />
-            <div className="mt-2 h-1.5 w-1/3 rounded-full bg-white/15" />
-          </div>
-        </div>
-        <div className="grid gap-3">
-          {["w-3/4", "w-2/3", "w-4/5"].map((w, i) => (
-            <div key={w} className="flex items-center gap-3 rounded-lg bg-white/[.06] p-3">
-              <UserPlusIcon className="size-6 shrink-0 text-copper-400" />
-              <div className="flex-1">
-                <div className={`h-2 rounded-full bg-white/35 ${w}`} />
-                <div className="mt-2 h-1.5 w-1/3 rounded-full bg-white/15" />
-              </div>
-              <span className={`grid size-5 shrink-0 place-items-center rounded-full ${i === 2 ? "bg-white/15" : "bg-copper-400 text-navy-900"}`}>
-                {i !== 2 && <CheckIcon className="size-3" strokeWidth={3} />}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
 
 export default function ReferPage() {
   return (
@@ -73,8 +40,8 @@ export default function ReferPage() {
 
       {/* Hero */}
       <section className={`relative overflow-hidden text-white ${ui.heroBg}`} aria-labelledby="ref-h">
-        <Bloom />
-        <div className={`${ui.wrap} relative grid items-center gap-10 py-hero lg:grid-cols-[7fr_5fr]`}>
+        {/* No Bloom here: the art prints the mark on its own floor */}
+        <div className={`${ui.wrap} relative grid items-center gap-10 py-band lg:grid-cols-[1fr_1fr] lg:gap-14`}>
           <div>
             <p className={`${ui.kicker} animate-rise text-copper-400`}>REFERRAL BONUS</p>
             <h1 id="ref-h" className={`${ui.h1} max-w-[20ch] animate-rise [animation-delay:60ms]`}>
@@ -90,7 +57,10 @@ export default function ReferPage() {
               </a>
             </div>
           </div>
-          <Preview />
+          {/* The referral going round: the invitation out to a friend's shop, the reward back */}
+          <div className="mx-auto w-full max-w-[33rem]">
+            <ReferHeroArt />
+          </div>
         </div>
       </section>
 
@@ -116,11 +86,9 @@ export default function ReferPage() {
           <ul className="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
             {steps.map(({ icon: I, title, text }, i) => (
               <li key={title} {...ui.rv(i)}>
-                <div className={`${ui.lift} flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
+                <div className={`${ui.lift} group flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
                   <div className="flex items-center gap-4">
-                    <span className={`${chip} size-12`}>
-                      <I className="size-6" />
-                    </span>
+                    <I className="size-12 text-h-text" delay={0.2 + i * 0.12} />
                     <div>
                       <p className="text-[.8125rem] font-bold text-h-muted">{String(i + 1).padStart(2, "0")}</p>
                       <h3 className={ui.h3}>{title}</h3>

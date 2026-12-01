@@ -1,51 +1,31 @@
 "use client";
 
-import { useState, type ComponentType } from "react";
+import { useState, type ComponentType, type ReactNode } from "react";
 import Link from "next/link";
-import {
-  AlertTriangleIcon,
-  ArrowRightIcon,
-  AwardIcon,
-  BarChart2Icon,
-  BoxIcon,
-  ClipboardCheckIcon,
-  CreditCardIcon,
-  GiftIcon,
-  LockIcon,
-  MegaphoneIcon,
-  MonitorIcon,
-  PlugIcon,
-  RocketIcon,
-  SearchIcon,
-  ShieldCheckIcon,
-  ShoppingCartIcon,
-  TrendingUpIcon,
-  TruckIcon,
-  UsersIcon,
-  WrenchIcon,
-} from "lucide-react";
+import { ArrowRightIcon, SearchIcon } from "lucide-react";
+import * as icons from "@/components/icons/product-icons";
 import { Bloom } from "./bloom";
 import { RevealOnScroll } from "./home-client";
 import TopicExplorer, { type Topic } from "./topic-explorer";
 import * as ui from "./home-ui";
 
-type Icon = ComponentType<{ className?: string }>;
+type Icon = ComponentType<{ className?: string; delay?: number }>;
 
 // Copy is unchanged from the old page; website-updates/sops.md #123 says the guides have not been reviewed yet.
 // The commented-out "stages" block is gone: it repeated the three Featured Guides below.
 const guides: { icon: Icon; title: string; description: string }[] = [
   {
-    icon: RocketIcon,
+    icon: icons.SetupIcon,
     title: "Getting Started",
     description: "Essential insights for launching your retail shop with confidence.",
   },
   {
-    icon: WrenchIcon,
+    icon: icons.WorkflowIcon,
     title: "Everyday Operations",
     description: "Streamline daily workflows and reduce errors with proven processes.",
   },
   {
-    icon: TrendingUpIcon,
+    icon: icons.BoostIcon,
     title: "Business Growth",
     description: "Strategies, automations, and features to take your business to the next level.",
   },
@@ -53,7 +33,8 @@ const guides: { icon: Icon; title: string; description: string }[] = [
 
 const topics: Record<string, Topic> = {
   Compliance: {
-    icon: ShieldCheckIcon,
+    icon: icons.ComplianceIcon,
+    mini: icons.MiniShieldIcon,
     description:
       "Stay audit-ready and compliant with all state and local regulations. Includes state reporting sync, audit prep, and daily/weekly checklists.",
     details: [
@@ -66,7 +47,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   Delivery: {
-    icon: TruckIcon,
+    icon: icons.DeliveryIcon,
+    mini: icons.MiniTruckIcon,
     description: "Best practices for compliant, efficient, and safe delivery operations.",
     details: [
       "Setting Up Delivery Zones: Configure regions, fees, and service limits.",
@@ -78,7 +60,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   Ecommerce: {
-    icon: ShoppingCartIcon,
+    icon: icons.CartIcon,
+    mini: icons.MiniCartIcon,
     description: "How to manage your online store, orders, and customer experience for maximum sales.",
     details: [
       "Catalog Syncing (POS to Online): Keeping product listings and stock accurate across platforms.",
@@ -90,7 +73,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   Emergency: {
-    icon: AlertTriangleIcon,
+    icon: icons.EmergencyIcon,
+    mini: icons.MiniWarningIcon,
     description: "Protocols for system downtime, security threats, and incident reporting.",
     details: [
       "System Downtime Playbook: What to do if the internet or POS goes down.",
@@ -102,7 +86,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   Events: {
-    icon: GiftIcon,
+    icon: icons.EventsIcon,
+    mini: icons.MiniGiftIcon,
     description: "Plan, execute, and wrap up successful retail events and promotions.",
     details: [
       "Event-Based Discount Planning: Setting up promotions for holidays, Black Friday, etc.",
@@ -114,7 +99,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   Integrations: {
-    icon: PlugIcon,
+    icon: icons.IntegrationsIcon,
+    mini: icons.MiniNodesIcon,
     description: "Connect Bleaum to compliance, marketing, and analytics platforms.",
     details: [
       "Connecting Bleaum to state tracking systems: Step-by-step for system sync and troubleshooting.",
@@ -127,7 +113,8 @@ const topics: Record<string, Topic> = {
     resources: [{ label: "Google Analytics Help", url: "https://support.google.com/analytics/" }],
   },
   Inventory: {
-    icon: BoxIcon,
+    icon: icons.InventoryIcon,
+    mini: icons.MiniBoxIcon,
     description: "Best practices for intake, reconciliation, and storage of retail inventory.",
     details: [
       "Receiving & Logging Packages: SOPs for intake, label printing, and QA.",
@@ -139,7 +126,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   Loyalty: {
-    icon: AwardIcon,
+    icon: icons.MarketingIcon,
+    mini: icons.MiniStarIcon,
     description: "Build and manage customer loyalty programs for increased retention.",
     details: [
       "Setting Up Reward Tiers & Types: Veterans, VIPs, employees, and more.",
@@ -152,7 +140,8 @@ const topics: Record<string, Topic> = {
     resources: [{ label: "Springbig Loyalty Solutions", url: "https://www.springbig.com/" }],
   },
   Marketing: {
-    icon: MegaphoneIcon,
+    icon: icons.CampaignIcon,
+    mini: icons.MiniMegaphoneIcon,
     description: "Automate, track, and optimize your marketing campaigns.",
     details: [
       "Automated Campaign Builder: Setting up winbacks, flash sales, and birthdays.",
@@ -164,7 +153,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   Operational: {
-    icon: ClipboardCheckIcon,
+    icon: icons.SopsIcon,
+    mini: icons.MiniClipboardIcon,
     description: "Daily, weekly, and shift-based routines for smooth store operations.",
     details: [
       "Open & Close Checklists (Daily/Weekly): SOPs for managers and associates.",
@@ -176,7 +166,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   Payments: {
-    icon: CreditCardIcon,
+    icon: icons.PaymentsIcon,
+    mini: icons.MiniWalletIcon,
     description: "Secure, compliant, and efficient payment handling for retail.",
     details: [
       "Cash Handling SOPs: Secure drops, drawer balances, and vault activity.",
@@ -188,7 +179,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   "Point of Sale": {
-    icon: MonitorIcon,
+    icon: icons.PosIcon,
+    mini: icons.MiniTerminalIcon,
     description: "Fast, compliant, and user-friendly POS operations for retail.",
     details: [
       "Creating, Holding & Drafting Orders: Using the POS efficiently under pressure.",
@@ -200,7 +192,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   Sales: {
-    icon: BarChart2Icon,
+    icon: icons.ReportingIcon,
+    mini: icons.MiniChartIcon,
     description: "Drive growth with upselling, segmentation, and real-time sales metrics.",
     details: [
       "Upsell Scripts & Product Recommendations: Empowering your team to drive revenue.",
@@ -212,7 +205,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   Security: {
-    icon: LockIcon,
+    icon: icons.LockIcon,
+    mini: icons.MiniLockIcon,
     description: "Protect your store, staff, and data with robust security protocols.",
     details: [
       "PIN Permissions & Access Groups: Lock down sensitive functions.",
@@ -224,7 +218,8 @@ const topics: Record<string, Topic> = {
     ],
   },
   Staffing: {
-    icon: UsersIcon,
+    icon: icons.TrainingIcon,
+    mini: icons.MiniTeamIcon,
     description: "Hire, train, and retain a high-performing retail team.",
     details: [
       "Hiring & Onboarding Templates: From associate to GM, what to teach and when.",
@@ -239,10 +234,8 @@ const topics: Record<string, Topic> = {
 
 const names = Object.keys(topics);
 
-// Icon chip: navy with a copper icon and a faint copper ring.
-const chip = "grid shrink-0 place-items-center rounded-ctl bg-navy-800 text-copper-400 shadow-[inset_0_0_0_1px_rgba(223,151,112,.28)]";
-
-export default function SopsView() {
+// `art` is the hero illustration, handed in by the page so it stays a server component.
+export default function SopsView({ art }: { art: ReactNode }) {
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(names[0]);
 
@@ -253,57 +246,59 @@ export default function SopsView() {
     <div data-page="sops" className={ui.root}>
       <RevealOnScroll />
 
-      {/* Hero. The Bloom clips in its own box so the search suggestions can hang below the hero. */}
+      {/* Hero. It does not clip, so the search suggestions can hang below it. */}
       <section className={`relative z-10 text-white ${ui.heroBg}`} aria-labelledby="sop-h">
-        <div className="absolute inset-0 overflow-hidden">
-          <Bloom />
-        </div>
-        <div className={`${ui.wrap} relative py-hero`}>
-          <h1 id="sop-h" className={`${ui.h1} max-w-[22ch] animate-rise`}>
-            Bleaum Guides &amp; Standard Operating Procedures (SOPs)
-          </h1>
-          <p className="mt-5 max-w-[34ch] animate-rise font-display text-quote font-medium leading-[1.4] [animation-delay:90ms]">
-            Built for clarity, scalability, and success.
-          </p>
-          <p className="mt-4 max-w-[56ch] animate-rise text-[1.125rem] text-fog-200 [animation-delay:180ms]">
-            Whether you&apos;re opening your first location or scaling operations across multiple states, Bleaum&apos;s
-            SOPs and guides are here to support your every step—from compliance to growth strategy.
-          </p>
+        {/* No Bloom here: the art prints the mark on its own floor */}
+        <div className={`${ui.wrap} relative grid items-center gap-10 py-band lg:grid-cols-[1.15fr_1fr] lg:gap-12`}>
+          <div>
+            <h1 id="sop-h" className={`${ui.h1} max-w-[26ch] animate-rise lg:!text-[2.75rem]`}>
+              Bleaum Guides &amp; Standard Operating Procedures (SOPs)
+            </h1>
+            <p className="mt-5 max-w-[34ch] animate-rise font-display text-quote font-medium leading-[1.4] [animation-delay:90ms]">
+              Built for clarity, scalability, and success.
+            </p>
+            <p className="mt-4 max-w-[56ch] animate-rise text-[1.125rem] text-fog-200 [animation-delay:180ms]">
+              Whether you&apos;re opening your first location or scaling operations across multiple states, Bleaum&apos;s
+              SOPs and guides are here to support your every step—from compliance to growth strategy.
+            </p>
 
-          {/* Search */}
-          <div className="relative mt-8 max-w-2xl animate-rise [animation-delay:270ms]">
-            <SearchIcon className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-fog-200" aria-hidden="true" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search guides…"
-              aria-label="Search guides"
-              className="h-14 w-full rounded-full border border-white/25 bg-white/10 pl-12 pr-5 text-[1.0625rem] text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-fog-200 focus:border-copper-400 focus:shadow-[0_0_0_3px_rgba(223,151,112,.28)]"
-            />
-            {search && suggestions.length > 0 && (
-              <ul className="absolute inset-x-0 top-full z-20 mt-2 max-h-72 overflow-y-auto rounded-card border border-white/15 bg-navy-950 p-2 shadow-[0_24px_48px_-24px_rgba(0,0,0,.8)]">
-                {suggestions.map((n) => {
-                  const I = topics[n].icon;
-                  return (
-                    <li key={n}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelected(n);
-                          setSearch("");
-                        }}
-                        className="flex w-full items-center gap-3 rounded-ctl px-3 py-2.5 text-left transition-colors duration-200 hover:bg-white/10 focus-visible:bg-white/10"
-                      >
-                        <I className="size-5 shrink-0 text-copper-400" />
-                        <span>{n}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+            {/* Search */}
+            <div className="relative mt-8 max-w-2xl animate-rise [animation-delay:270ms]">
+              <SearchIcon className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-fog-200" aria-hidden="true" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search guides…"
+                aria-label="Search guides"
+                className="h-14 w-full rounded-full border border-white/25 bg-white/10 pl-12 pr-5 text-[1.0625rem] text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-fog-200 focus:border-copper-400 focus:shadow-[0_0_0_3px_rgba(223,151,112,.28)]"
+              />
+              {search && suggestions.length > 0 && (
+                <ul className="absolute inset-x-0 top-full z-20 mt-2 max-h-72 overflow-y-auto rounded-card border border-white/15 bg-navy-950 p-2 shadow-[0_24px_48px_-24px_rgba(0,0,0,.8)]">
+                  {suggestions.map((n) => {
+                    const I = topics[n].mini;
+                    return (
+                      <li key={n}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelected(n);
+                            setSearch("");
+                          }}
+                          className="flex w-full items-center gap-3 rounded-ctl px-3 py-2.5 text-left transition-colors duration-200 hover:bg-white/10 focus-visible:bg-white/10"
+                        >
+                          <I className="size-5 text-white [--h-accent:#DF9770]" />
+                          <span>{n}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
           </div>
+          {/* The checklist ticking itself off, from the first shop to many */}
+          <div className="mx-auto w-full max-w-[33rem]">{art}</div>
         </div>
       </section>
 
@@ -316,10 +311,8 @@ export default function SopsView() {
           <ul className="mt-8 grid gap-4 md:grid-cols-3 md:gap-6">
             {filteredGuides.map(({ icon: I, title, description }, i) => (
               <li key={title} {...ui.rv(i)}>
-                <div className={`${ui.lift} flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
-                  <span className={`${chip} size-12`}>
-                    <I className="size-6" />
-                  </span>
+                <div className={`${ui.lift} group flex h-full flex-col gap-3 rounded-card border border-h-line bg-h-surface p-6`}>
+                  <I className="size-12 text-h-text" delay={0.2 + i * 0.12} />
                   <h3 className={ui.h3}>{title}</h3>
                   <p className="text-[.9375rem] text-h-muted">{description}</p>
                 </div>

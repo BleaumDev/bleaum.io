@@ -8,8 +8,9 @@ import * as ui from "./home-ui"
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
 
-type Icon = ComponentType<{ className?: string }>
-export type Topic = { icon: Icon; description: string; details: string[]; resources?: { label: string; url: string }[] }
+type Icon = ComponentType<{ className?: string; delay?: number }>
+// `icon` heads the panel; `mini` is its simplified drawing for the 18px wheel rows and chips.
+export type Topic = { icon: Icon; mini: Icon; description: string; details: string[]; resources?: { label: string; url: string }[] }
 
 // Topics for the SOPs page. On wide screens the section pins and scrolling steps through the topics: a wheel of
 // names turns, and the panel redraws with a staggered entrance. Clicking a name, or picking one in the search,
@@ -132,7 +133,7 @@ export default function TopicExplorer({
           {/* Narrow screens: a row of chips */}
           <ul className="-mx-gutter flex snap-x gap-2 overflow-x-auto px-gutter pb-2 [scrollbar-width:none] lg:hidden">
             {names.map((n) => {
-              const I = topics[n].icon
+              const I = topics[n].mini
               const on = n === selected
               return (
                 <li key={n} className="shrink-0 snap-start">
@@ -145,7 +146,7 @@ export default function TopicExplorer({
                     }`}
                   >
                     <span className={`${chip} size-9`}>
-                      <I className="size-[1.125rem]" />
+                      <I className="size-[1.125rem] text-white [--h-accent:#DF9770]" />
                     </span>
                     <span className={`whitespace-nowrap font-display font-medium ${on ? "text-h-text" : "text-h-muted"}`}>{n}</span>
                   </button>
@@ -162,7 +163,7 @@ export default function TopicExplorer({
             />
             <ul ref={wheel} className="absolute inset-x-0 top-1/2" style={{ transform: `translateY(${-0.5 * ROW}px)` }}>
               {names.map((n, j) => {
-                const I = topics[n].icon
+                const I = topics[n].mini
                 const on = n === selected
                 return (
                   <li key={n} className="h-[52px] origin-left" style={{ opacity: look(j, 0).opacity, transform: `scale(${look(j, 0).scale})` }}>
@@ -173,7 +174,7 @@ export default function TopicExplorer({
                       className="relative flex h-full w-full items-center gap-3 rounded-ctl px-2 text-left"
                     >
                       <span className={`${chip} size-9`}>
-                        <I className="size-[1.125rem]" />
+                        <I className="size-[1.125rem] text-white [--h-accent:#DF9770]" />
                       </span>
                       <span className={`font-display font-medium transition-colors duration-300 ${on ? "text-h-text" : "text-h-muted"}`}>{n}</span>
                     </button>
@@ -189,8 +190,9 @@ export default function TopicExplorer({
             </div>
             <div className="h-full overflow-y-auto p-6 sm:p-8">
               <div className="flex items-center gap-4">
-                <span data-fx="chip" className={`${chip} size-14`}>
-                  <topic.icon className="size-7" />
+                <span data-fx="chip" className="block size-14 shrink-0">
+                  {/* The key redraws the icon for each topic */}
+                  <topic.icon key={selected} className="size-14 text-h-text" delay={0.1} />
                 </span>
                 <h3 data-fx="head" className={`${ui.heading} text-[1.5rem] font-medium`}>{selected}</h3>
               </div>

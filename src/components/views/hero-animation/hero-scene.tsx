@@ -8,7 +8,6 @@ import { hero } from "../home-content"
 // Pharmacy only: cannabis products, leaves and signage stay out (website-updates/home.md #20, #24, #138).
 // The scene itself is wordless; the only text is the POS copy on the tablet (home-content hero.pos).
 // Server-rendered in its finished, open state. hero-scene-fx.ts finds the data-s hooks and brings it to life.
-// `Scene` (the box alone, at rest) is also the centre of the integrations hero art (integrations-hero-art.tsx).
 // The industries hero art reuses Box, Parcel and Mark; the Point of Sale hero reuses Tablet (pos-screen.tsx).
 
 const s = (name: string) => ({ "data-s": name })

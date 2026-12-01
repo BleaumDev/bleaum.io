@@ -1,5 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Bloom } from "@/components/views/bloom";
+import { BlogHeroArt } from "@/components/views/blog-hero-art";
 import * as ui from "@/components/views/home-ui";
 import {
   Author,
@@ -25,14 +25,20 @@ export default async function BlogIndexPage() {
         className={`relative overflow-hidden text-white ${ui.heroBg}`}
         aria-labelledby="blog-h"
       >
-        <Bloom />
-        <div className={`${ui.wrap} relative py-band`}>
-          <h1 id="blog-h" className={`${ui.h1} animate-rise`}>
-            Latest from Bleaum
-          </h1>
-          <p className="mt-4 max-w-[44ch] animate-rise text-[1.25rem] leading-[1.5] text-fog-200 [animation-delay:90ms]">
-            All the latest blogs and news, straight from the team.
-          </p>
+        {/* No Bloom here: the art prints the mark on its own floor */}
+        <div className={`${ui.wrap} relative grid items-center gap-10 py-band lg:grid-cols-[1fr_1fr] lg:gap-14`}>
+          <div>
+            <h1 id="blog-h" className={`${ui.h1} animate-rise`}>
+              Latest from Bleaum
+            </h1>
+            <p className="mt-4 max-w-[44ch] animate-rise text-[1.25rem] leading-[1.5] text-fog-200 [animation-delay:90ms]">
+              All the latest blogs and news, straight from the team.
+            </p>
+          </div>
+          {/* The magazine, its pages turning through what the posts are about */}
+          <div className="mx-auto w-full max-w-[33rem]">
+            <BlogHeroArt />
+          </div>
         </div>
       </section>
       <section className="py-pad">

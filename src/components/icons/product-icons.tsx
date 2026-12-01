@@ -153,6 +153,39 @@ export const IntegrationsIcon = (p: Props) => (
   </AnimatedIcon>
 )
 
+// ── Refer page icons (resources/refer/page.tsx) ──
+
+// Get paid: a new coin dropping onto the stack; it hops and tips on hover.
+export const PayoutIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d="M5 31c0-2.800 5.400-5 12-5s12 2.200 12 5-5.400 5-12 5-12-2.200-12-5z" />
+    <path {...D} d="M5 31v10c0 2.800 5.400 5 12 5s12-2.200 12-5V31M5 36c0 2.800 5.400 5 12 5s12-2.200 12-5" />
+    {[[7, 18, 1.2], [11.5, 10, 1.6], [43, 34, 1.3], [38, 42, 1]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <g className={`${hov} origin-center group-hover:-translate-y-1.5 group-hover:rotate-12`}>
+        <circle cx="33" cy="16" r="12" className={solid} />
+        <path d="M36.500 12.500c-.8-2.500-7-2.800-7 .5 0 3.500 7 2.500 7 6 0 3.300-6.200 3-7 .5M33 8.500v15" className="stroke-navy-900" />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
+// ── SOPs page icons (sops.tsx) ──
+
+// Emergency: a warning sign; its mark jolts on hover.
+export const EmergencyIcon = (p: Props) => (
+  <AnimatedIcon {...p}>
+    <path {...D} d="M21.400 8.500a3 3 0 0 1 5.200 0L43 37a3 3 0 0 1-2.600 4.500H7.600A3 3 0 0 1 5 37z" />
+    {[[6, 15, 1.3], [42, 15, 1.3], [3, 24, 1], [45, 24, 1]].map(([x, y, r], i) => <Dot key={i} x={x} y={y} r={r} />)}
+    <Pop>
+      <g className={`${hov} origin-center group-hover:-rotate-12 group-hover:scale-110`}>
+        <path d="M24 18v11" strokeWidth={4.5} className="stroke-copper-400" />
+        <circle cx="24" cy="35.500" r="2.600" className={solid} />
+      </g>
+    </Pop>
+  </AnimatedIcon>
+)
+
 // ── Header menu icons (site-chrome.tsx) ──
 
 // A hover-only stroke: hidden at rest, draws itself while the parent "group" is hovered.
@@ -1109,5 +1142,172 @@ export const MiniSwipeIcon = (p: Props) => (
         <rect x="17" y="26.500" width="11" height="5.500" rx="1.8" className={solid} />
       </Pop>
     </g>
+  </Mini>
+)
+
+// ── Integrations catalog filter chips (integrations-catalog.tsx) ──
+
+// All: every category; the copper tile hops.
+export const MiniAllIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d={rr(5, 5, 16, 16, 4) + rr(27, 5, 16, 16, 4) + rr(5, 27, 16, 16, 4)} />
+    <Loop motion="motion-safe:animate-mi-hop">
+      <rect x="27" y="27" width="16" height="16" rx="4" className={solid} />
+    </Loop>
+  </Mini>
+)
+
+// Traceability: a shield whose check hops.
+export const MiniShieldIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d="M24 4l17 6v12c0 11-7 18-17 22C14 40 7 33 7 22V10z" />
+    <Loop motion="motion-safe:animate-mi-hop">
+      <path d="M15.500 24.500l6 6 11-12" strokeWidth={5} className={acc} />
+    </Loop>
+  </Mini>
+)
+
+// ID verification: an ID card with a line scanning it.
+export const MiniIdIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d={`${rr(3, 8, 42, 32, 5)}M28 19h9M28 29h6M10 33c1-4 3.5-6 6.500-6s5.500 2 6.500 6`} />
+    <Dot x={16.5} y={19} r={4.5} />
+    <Loop motion="motion-safe:animate-mi-scan">
+      <rect x="1" y="22" width="46" height="4" rx="2" className={solid} />
+    </Loop>
+  </Mini>
+)
+
+// Accounting: a briefcase whose handle pops up.
+export const MiniBriefcaseIcon = (p: Props) => (
+  <Mini {...p}>
+    <Loop motion="origin-bottom motion-safe:animate-mi-peek">
+      <path d="M17 15V6h14v9" className={acc} />
+    </Loop>
+    <path {...D} d={`${rr(4, 15, 40, 28, 5)}M4 27h40`} />
+    <rect x="19" y="22" width="10" height="10" rx="3" className={solid} />
+  </Mini>
+)
+
+// Loyalty: a star that hops.
+export const MiniStarIcon = (p: Props) => (
+  <Mini {...p}>
+    <Loop motion="motion-safe:animate-mi-hop">
+      <path d="M24 7l5.500 11.500 12.500 1.700-9.200 8.800 2.400 12.500L24 35.500l-11.200 6 2.400-12.500L6 20.200l12.500-1.700z" strokeWidth={3} className="fill-copper-400 stroke-copper-400" />
+    </Loop>
+    <Dot x={6} y={8} r={3} />
+    <Dot x={42} y={8} r={3} />
+  </Mini>
+)
+
+// Marketing: a megaphone calling out.
+export const MiniMegaphoneIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d="M4 18h9l19-11v32L13 28H4zM13 28l4 15h8l-4-12" />
+    <Loop motion="motion-safe:animate-mi-streak">
+      <path d="M39 15l6-4M40 23h7M39 31l6 4" className={acc} />
+    </Loop>
+  </Mini>
+)
+
+// Analytics: bars on an axis; the copper one grows.
+export const MiniChartIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d="M5 5v38h39M15 35v-8M25 35V19" />
+    <Loop motion="origin-bottom motion-safe:animate-mi-peek">
+      <rect x="32" y="9" width="8" height="27" rx="2" className={solid} />
+    </Loop>
+  </Mini>
+)
+
+// ── SOPs topic wheel, chips and search (sops.tsx, topic-explorer.tsx) ──
+
+// Delivery: a truck on the move.
+export const MiniTruckIcon = (p: Props) => (
+  <Mini {...p}>
+    <g className="motion-safe:animate-mi-swipe">
+      <path {...D} d="M13 36H4V10h24v26h-6M28 19h9l8 9v8h-4" />
+      <Dot x={17} y={37} r={4.5} />
+      <Dot x={36} y={37} r={4.5} />
+      <Pop>
+        <rect x="10" y="17" width="12" height="9" rx="2.5" className={solid} />
+      </Pop>
+    </g>
+  </Mini>
+)
+
+// Emergency: a warning sign whose mark hops.
+export const MiniWarningIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d="M24 5l21 37H3z" />
+    <Loop motion="motion-safe:animate-mi-hop">
+      <path d="M24 20v9M24 35.500v.5" strokeWidth={5.5} className={acc} />
+    </Loop>
+  </Mini>
+)
+
+// Events: a present whose lid pops up.
+export const MiniGiftIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d="M8 24v19h32V24M24 24v19" />
+    <Loop motion="motion-safe:animate-mi-hop">
+      <path d="M4 15h40v9H4z" className="fill-copper-400 stroke-copper-400" strokeWidth={2} />
+      <path d="M24 15c-2-12-17-11-11 0M24 15c2-12 17-11 11 0" className={acc} />
+    </Loop>
+  </Mini>
+)
+
+// Integrations: four systems wired to a hub that hops.
+export const MiniNodesIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d="M11 11l8 8M37 11l-8 8M11 37l8-8M37 37l-8-8" />
+    {[[9, 9], [39, 9], [9, 39], [39, 39]].map(([x, y]) => <Dot key={`${x},${y}`} x={x} y={y} r={5} />)}
+    <Loop motion="motion-safe:animate-mi-hop">
+      <circle cx="24" cy="24" r="8" className={solid} />
+    </Loop>
+  </Mini>
+)
+
+// Inventory: another box dropping onto the stack.
+export const MiniBoxIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d={rr(4, 26, 18, 17, 3) + rr(26, 26, 18, 17, 3)} />
+    <Loop motion="motion-safe:animate-mi-drop">
+      <rect x="15" y="7" width="18" height="16" rx="3" className={solid} />
+    </Loop>
+  </Mini>
+)
+
+// Operational routines: a clipboard whose tick hops.
+export const MiniClipboardIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d={`${rr(8, 9, 32, 35, 5)}M16 22h16`} />
+    <rect x="16" y="4" width="16" height="9" rx="3" className={solid} />
+    <Loop motion="motion-safe:animate-mi-hop">
+      <path d="M17 33l5 5 10-10" strokeWidth={5} className={acc} />
+    </Loop>
+  </Mini>
+)
+
+// Security: a padlock whose shackle lifts.
+export const MiniLockIcon = (p: Props) => (
+  <Mini {...p}>
+    <Loop motion="motion-safe:animate-mi-hop">
+      <path d="M15 24v-9a9 9 0 0 1 18 0v9" className={acc} />
+    </Loop>
+    <path {...D} d={rr(8, 22, 32, 22, 5)} />
+    <circle cx="24" cy="33" r="4.5" className={solid} />
+  </Mini>
+)
+
+// Staffing: a team, with someone new hopping in.
+export const MiniTeamIcon = (p: Props) => (
+  <Mini {...p}>
+    <path {...D} d="M3 42c1-8 6-12 13-12s12 4 13 12" />
+    <Dot x={16} y={16} r={7.5} />
+    <Loop motion="motion-safe:animate-mi-hop">
+      <circle cx="35" cy="19" r="6" className={solid} />
+      <path d="M32 31c7-1 12 3 13 10" className={acc} />
+    </Loop>
   </Mini>
 )

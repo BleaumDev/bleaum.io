@@ -4,23 +4,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactN
 import Image from "next/image"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import {
-  ArrowRightIcon,
-  BarChart2Icon,
-  BriefcaseIcon,
-  CreditCardIcon,
-  LeafIcon,
-  MegaphoneIcon,
-  MessageSquareIcon,
-  PauseIcon,
-  PlayIcon,
-  ShieldCheckIcon,
-  ShoppingCartIcon,
-  SparklesIcon,
-  StoreIcon,
-  UserIcon,
-  UsersIcon,
-} from "lucide-react"
+import { ArrowRightIcon, PauseIcon, PlayIcon } from "lucide-react"
+import * as mini from "@/components/icons/product-icons"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -36,19 +21,20 @@ export type Partner = {
 }
 export type PartnerGroup = { id: string; title: string }
 
+// The three without a partner today keep the nearest drawing, for when their partners come back.
 const icons: Record<string, ReactNode> = {
-  TRACEABILITY: <ShieldCheckIcon className="size-5" />,
-  "ID VERIFICATION": <UserIcon className="size-5" />,
-  ACCOUNTING: <BriefcaseIcon className="size-5" />,
-  PAYMENTS: <CreditCardIcon className="size-5" />,
-  INVENTORY: <LeafIcon className="size-5" />,
-  "POINT OF SALE": <StoreIcon className="size-5" />,
-  "CUSTOMER MANAGEMENT": <UsersIcon className="size-5" />,
-  MARKETPLACE: <ShoppingCartIcon className="size-5" />,
-  LOYALTY: <SparklesIcon className="size-5" />,
-  MARKETING: <MegaphoneIcon className="size-5" />,
-  ANALYTICS: <BarChart2Icon className="size-5" />,
-  ALL: <MessageSquareIcon className="size-5" />,
+  TRACEABILITY: <mini.MiniShieldIcon className="size-5" />,
+  "ID VERIFICATION": <mini.MiniIdIcon className="size-5" />,
+  ACCOUNTING: <mini.MiniBriefcaseIcon className="size-5" />,
+  PAYMENTS: <mini.MiniWalletIcon className="size-5" />,
+  INVENTORY: <mini.MiniAllIcon className="size-5" />,
+  "POINT OF SALE": <mini.MiniTerminalIcon className="size-5" />,
+  "CUSTOMER MANAGEMENT": <mini.MiniIdIcon className="size-5" />,
+  MARKETPLACE: <mini.MiniCartIcon className="size-5" />,
+  LOYALTY: <mini.MiniStarIcon className="size-5" />,
+  MARKETING: <mini.MiniMegaphoneIcon className="size-5" />,
+  ANALYTICS: <mini.MiniChartIcon className="size-5" />,
+  ALL: <mini.MiniAllIcon className="size-5" />,
 }
 
 const DWELL = 2.6 // seconds the tour rests on each category
@@ -277,7 +263,10 @@ export function IntegrationsCatalog({ partners, groups }: { partners: Partner[];
                 onClick={() => pick(c)}
                 className={`${chip} ${on ? "border-transparent bg-copper-400 text-navy-900 group-data-[pill=on]:bg-transparent" : "border-h-line hover:border-copper-400"}`}
               >
-                <span className={on ? "" : "text-h-accent"}>{icons[c ?? "ALL"]}</span>
+                {/* Two-tone at rest; all navy on the copper pill, where copper details would vanish */}
+                <span className={on ? "[--h-accent:#0B1E31] [&_.fill-copper-400]:fill-navy-900 [&_.stroke-copper-400]:stroke-navy-900" : "text-h-text"}>
+                  {icons[c ?? "ALL"]}
+                </span>
                 {c ?? "All"}
               </button>
             )
