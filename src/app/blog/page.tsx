@@ -13,6 +13,8 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Blog",
+  description: "All the latest blogs and news, straight from the team.",
+  keywords: ["Bleaum blog", "retail operations", "point of sale", "inventory management", "delivery", "ecommerce"],
 };
 
 export default async function BlogIndexPage() {

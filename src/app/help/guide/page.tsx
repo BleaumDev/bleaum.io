@@ -8,6 +8,7 @@ import * as ui from "@/components/views/home-ui"
 export const metadata: Metadata = {
   title: "Help Guide",
   description: "Step-by-step help for using the Bleaum POS.",
+  keywords: ["POS help guide", "Bleaum POS help", "step-by-step help"],
 }
 
 // Help Guide copy and data, carried over unchanged from the old page.

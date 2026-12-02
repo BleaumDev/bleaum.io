@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Marketing & Loyalty",
   description:
     "Loyalty programs, campaigns and customer segments that bring shoppers back, all connected to your POS.",
+  keywords: ["loyalty program software", "retail marketing", "customer segments", "marketing campaigns", "customer retention"],
 }
 
 type Icon = ComponentType<{ className?: string; delay?: number }>

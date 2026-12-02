@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Industries",
   description:
     "Bleaum serves retail, wholesale and distribution, and regulated markets with one flexible platform.",
+  keywords: ["retail", "wholesale", "distribution", "regulated markets", "retail software by industry"],
 }
 
 type Icon = ComponentType<{ className?: string; delay?: number }>

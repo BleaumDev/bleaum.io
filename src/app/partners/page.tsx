@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Partners",
   description:
     "Partner with Bleaum. Learn how to become an integration or technology partner.",
+  keywords: ["Bleaum partners", "integration partner", "technology partner", "partner program"],
 }
 
 // Copy is unchanged from the old page, and no file in website-updates/ covers it. The three "Partner .." entries are

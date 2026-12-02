@@ -9,8 +9,9 @@ import { List, type Item } from "@/components/views/guide-list"
 import * as ui from "@/components/views/home-ui"
 
 export const metadata: Metadata = {
-  title: "Help Guide",
+  title: "POS Help Guide",
   description: "Step-by-step help for using the Bleaum POS.",
+  keywords: ["POS help guide", "side settings panel", "Bleaum POS help"],
 }
 
 type Icon = ComponentType<{ className?: string }>

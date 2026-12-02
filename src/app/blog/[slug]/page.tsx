@@ -24,10 +24,11 @@ export async function generateMetadata(props: PageProps) {
   const { slug } = params;
   const res = await getBlogFrontmatter(slug);
   if (!res) return {};
-  const { title, description, date, cover } = res;
+  const { title, description, date, cover, keywords } = res;
   return {
     title,
     description,
+    keywords,
     // A page's openGraph replaces the layout's whole object, so the site fields are repeated.
     openGraph: { type: "article", siteName: "Bleaum", locale: "en_US", publishedTime: toISODate(date), images: [cover] },
     twitter: { card: "summary_large_image", images: [cover] },

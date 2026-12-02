@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Support",
   description:
     "Contact the Bleaum support team by phone or email, and see support hours.",
+  keywords: ["Bleaum support", "customer support", "support hours", "contact Bleaum"],
 }
 
 type Option = { icon: typeof icons.CallIcon; title: string; description: string; href: string }

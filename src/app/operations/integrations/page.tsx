@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "Integrations",
   description:
     "Connect Bleaum to accounting, analytics, payments, ID verification and state reporting systems.",
+  keywords: ["Bleaum integrations", "accounting integrations", "analytics integrations", "payments integrations", "ID verification", "state reporting systems"],
 }
 
 type Tile = { name: string; logo: string; category: string }

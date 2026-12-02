@@ -110,8 +110,9 @@ function Preview() {
 }
 
 export const metadata: Metadata = {
-  title: "Help Guide",
-  description: "Step-by-step help for using the Bleaum POS.",
+  title: "Help Guide: Dashboard Overview",
+  description: "The Dashboard gives you a full snapshot of store performance, tasks, sales, and system activity — all in one interactive place.",
+  keywords: ["dashboard overview", "POS help guide", "Bleaum POS help"],
 }
 
 export default function DashboardOverviewPage() {

@@ -28,6 +28,12 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL(SITE_URL),
   description,
+  keywords: ["Bleaum", "business in a box", "point of sale", "POS system", "invoicing", "inventory management", "ordering", "delivery", "AI"],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   // "./" makes every page its own canonical URL, so ?utm_ and other query variants fold into one.
   alternates: { canonical: "./" },
   // Each page's own title and description fill the share card; the image is app/opengraph-image.jpg.

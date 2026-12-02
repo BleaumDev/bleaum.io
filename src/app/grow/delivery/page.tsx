@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Delivery",
   description:
     "Route planning, a connected driver app, live tracking and ID and signature checks for retail delivery.",
+  keywords: ["retail delivery software", "route planning", "driver app", "live delivery tracking", "ID and signature checks"],
 }
 
 type Feature = { icon: ComponentType<{ className?: string; delay?: number }>; title: string; text: string; items: string[] }

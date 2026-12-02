@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: "Point of Sale",
   description:
     "Fast checkout, easy training and built-in compliance tools. Bleaum POS runs your counter and back office on one real-time system.",
+  keywords: ["point of sale", "retail POS system", "fast checkout", "POS compliance tools", "Bleaum POS"],
 }
 
 type Icon = ComponentType<{ className?: string; delay?: number }>

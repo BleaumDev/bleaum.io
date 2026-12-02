@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description:
     "The terms that apply to your use of Bleaum products and services.",
+  keywords: ["Bleaum terms of service", "terms of use"],
 }
 
 // The agreement text is unchanged from the old page, word for word. Legal pages need counsel review before any wording

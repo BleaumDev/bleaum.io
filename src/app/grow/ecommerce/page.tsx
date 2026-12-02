@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   title: "Ecommerce",
   description:
     "Branded web storefronts and mobile apps that sync with your POS, inventory and delivery in real time.",
+  keywords: ["retail ecommerce", "branded web storefront", "mobile app", "POS-synced online store"],
 }
 
 type Icon = ComponentType<{ className?: string; delay?: number }>

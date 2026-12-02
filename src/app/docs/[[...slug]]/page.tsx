@@ -82,6 +82,7 @@ export async function generateMetadata(props: PageProps) {
   return {
     title,
     description,
+    keywords: [title, "Bleaum POS", "POS help guide"],
   };
 }
 

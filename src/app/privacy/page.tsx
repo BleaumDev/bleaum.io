@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How Bleaum collects, uses and protects your information.",
+  keywords: ["Bleaum privacy policy", "data privacy"],
 }
 
 // The policy text is unchanged from the old page, word for word. Legal pages need counsel review before any wording

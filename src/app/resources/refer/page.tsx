@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Refer a Business",
   description:
     "Refer a retailer to Bleaum and earn a referral bonus when they become a customer.",
+  keywords: ["refer a business", "Bleaum referral bonus", "referral program"],
 }
 
 // Copy is unchanged from the old page. website-updates/refer.md #115 (one consistent offer) and #118 (legal review of

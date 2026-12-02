@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "Reporting & Analytics",
   description:
     "Live dashboards and customizable reports across every location, sales, inventory and customers.",
+  keywords: ["retail reporting", "analytics dashboards", "custom reports", "multi-location reporting", "sales reports"],
 }
 
 type Icon = ComponentType<{ className?: string; delay?: number }>

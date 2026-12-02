@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Bleaum builds an all-in-one platform for retailers, from point of sale and inventory to delivery and payments.",
+  keywords: ["about Bleaum", "all-in-one retail platform", "point of sale", "inventory", "delivery", "payments"],
 }
 
 const stats = [

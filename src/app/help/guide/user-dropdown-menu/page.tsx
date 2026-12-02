@@ -6,8 +6,9 @@ import { List, type Item } from "@/components/views/guide-list"
 import * as ui from "@/components/views/home-ui"
 
 export const metadata: Metadata = {
-  title: "Help Guide",
-  description: "Step-by-step help for using the Bleaum POS.",
+  title: "Help Guide: User Dropdown Menu",
+  description: "Learn about the User Dropdown Menu features and functionality",
+  keywords: ["user dropdown menu", "POS help guide", "Bleaum POS help"],
 }
 
 // Copy is unchanged from the old page.

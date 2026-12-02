@@ -200,6 +200,7 @@ export type BlogMdxFrontmatter = BaseMdxFrontmatter & {
   date: string;
   authors: Author[];
   cover: string;
+  keywords?: string[];
 };
 
 export async function getAllBlogStaticPaths() {

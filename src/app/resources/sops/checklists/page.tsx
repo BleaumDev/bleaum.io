@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "SOP Checklists",
   description:
     "Downloadable standard operating procedure checklists for your store operations.",
+  keywords: ["SOP checklists", "standard operating procedure checklists", "store operations checklist"],
 }
 
 // Copy and file links are unchanged from the old page. website-updates/sops.md #123 says this page has not been

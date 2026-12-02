@@ -39,8 +39,9 @@ function Preview() {
 }
 
 export const metadata: Metadata = {
-  title: "Help Guide",
-  description: "Step-by-step help for using the Bleaum POS.",
+  title: "Help Guide: Activity Tab",
+  description: "Track every action happening in your shop.",
+  keywords: ["activity tab", "POS help guide", "Bleaum POS help"],
 }
 
 export default function ActivityTabPage() {

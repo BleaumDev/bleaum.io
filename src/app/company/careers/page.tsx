@@ -5,6 +5,7 @@ import * as ui from "@/components/views/home-ui"
 export const metadata: Metadata = {
   title: "Careers",
   description: "Join the Bleaum team. Roles will be posted here.",
+  keywords: ["Bleaum careers", "jobs at Bleaum", "join the Bleaum team"],
 }
 
 // Copy is unchanged on purpose: publishing roles or pulling the links is an open decision (website-updates/careers.md #110).

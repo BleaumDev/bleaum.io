@@ -68,8 +68,9 @@ const icons: { id: string; icon: Icon; title: string; purpose: string; items: It
 const chip = "grid shrink-0 place-items-center rounded-ctl bg-navy-800 text-copper-400 shadow-[inset_0_0_0_1px_rgba(223,151,112,.28)]"
 
 export const metadata: Metadata = {
-  title: "Help Guide",
-  description: "Step-by-step help for using the Bleaum POS.",
+  title: "Help Guide: Action Icons",
+  description: "Directly below the user's name, you'll see three action icons. Each one gives quick access to important real-time tools.",
+  keywords: ["action icons", "POS help guide", "Bleaum POS help"],
 }
 
 export default function ActionIconsPage() {

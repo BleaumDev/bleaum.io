@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Payments",
   description:
     "Bleaum Pay brings card terminals, pay-by-bank, QR wallet and online payments into your POS and ecommerce.",
+  keywords: ["Bleaum Pay", "card terminals", "pay by bank", "QR wallet", "online payments", "POS payments"],
 }
 
 type Icon = ComponentType<{ className?: string; delay?: number }>

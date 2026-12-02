@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Automated Compliance",
   description:
     "Compliance tools that run in the background: state reporting integrations, audit trails, purchase limits and pre-audit checks.",
+  keywords: ["automated compliance", "state reporting integrations", "audit trails", "purchase limits", "pre-audit checks"],
 }
 
 type Feature = { icon: ComponentType<{ className?: string; delay?: number }>; title: string; text?: string; items?: string[] }

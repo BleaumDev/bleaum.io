@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "Inventory Management",
   description:
     "Real-time stock levels, live audits, transfers and bulk operations across all your locations.",
+  keywords: ["inventory management software", "real-time stock levels", "inventory audits", "stock transfers", "multi-location inventory"],
 }
 
 type Icon = ComponentType<{ className?: string; delay?: number }>
