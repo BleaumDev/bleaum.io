@@ -10,7 +10,9 @@ import { ArrowLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { formatDate } from "@/lib/utils";
+import { formatDate, toISODate } from "@/lib/utils";
+import { JsonLd } from "@/components/json-ld";
+import { SITE_URL } from "@/lib/site";
 import Image from "next/image";
 
 type PageProps = {
@@ -22,10 +24,13 @@ export async function generateMetadata(props: PageProps) {
   const { slug } = params;
   const res = await getBlogFrontmatter(slug);
   if (!res) return {};
-  const { title, description } = res;
+  const { title, description, date, cover } = res;
   return {
     title,
     description,
+    // A page's openGraph replaces the layout's whole object, so the site fields are repeated.
+    openGraph: { type: "article", siteName: "Bleaum", locale: "en_US", publishedTime: toISODate(date), images: [cover] },
+    twitter: { card: "summary_large_image", images: [cover] },
   };
 }
 
@@ -40,9 +45,22 @@ export default async function BlogPage(props: PageProps) {
   const { slug } = params;
   const res = await getCompiledBlogForSlug(slug);
   if (!res) notFound();
-  const { title, date, cover, authors } = res.frontmatter;
+  const { title, description, date, cover, authors } = res.frontmatter;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished: toISODate(date),
+    image: SITE_URL + cover,
+    mainEntityOfPage: `${SITE_URL}/blog/${slug}`,
+    author: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
   return (
     <div data-page="blog-post" className={ui.root}>
+      <JsonLd data={jsonLd} />
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" precedence="default" />
       <section className={`relative overflow-hidden text-white ${ui.heroBg}`} aria-labelledby="post-h">
         <Bloom />
         <div className={`${ui.wrap} relative pb-28 pt-band`}>

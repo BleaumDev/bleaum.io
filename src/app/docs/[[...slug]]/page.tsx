@@ -33,6 +33,7 @@ export default async function DocsPage(props: PageProps) {
 
   return (
     <div data-page="docs" className={ui.root}>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" precedence="default" />
       <section className={`relative overflow-hidden text-white ${ui.heroBg}`} aria-labelledby="doc-h">
         <Bloom />
         <div className={`${ui.wrap} relative pb-band pt-8`}>

@@ -48,6 +48,14 @@ export function advanceSearch(query: string) {
 }
 
 // Thursday, May 23, 2024
+// Post dates are written DD-MM-YYYY or MM-DD-YYYY ("03-14-2024"): a first part over 12 can't be a month, so it
+// can only be the other order. Returns YYYY-MM-DD for sitemaps and structured data.
+export function toISODate(dateStr: string): string {
+  const [a, b, year] = dateStr.split("-").map(Number)
+  const [day, month] = b > 12 ? [b, a] : [a, b]
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`
+}
+
 export function formatDate(dateStr: string): string {
   const [day, month, year] = dateStr.split("-").map(Number);
   const date = new Date(year, month - 1, day);
