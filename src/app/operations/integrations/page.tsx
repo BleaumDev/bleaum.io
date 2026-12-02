@@ -43,9 +43,10 @@ const tileGroups: { title: string; items: Tile[] }[] = [
       // { name: "Weave", logo: "/integrations/weave.png", category: "CRM" },
       { name: "Leafly", logo: "/integrations/leafly.png", category: "Marketplace" },
       { name: "Weedmaps", logo: "/integrations/weedmaps.png", category: "Marketplace" },
-      { name: "Springbig", logo: "/integrations/springbig.png", category: "Loyalty" },
+      // Springbig: not a partner right now, on pause
+      // { name: "Springbig", logo: "/integrations/springbig.png", category: "Loyalty" },
       { name: "Blackleaf", logo: "/integrations/blackleaf.png", category: "Marketing" },
-      { name: "Aeropay", logo: "/integrations/aeropay.png", category: "Payments" },
+      { name: "Bleaum Pay", logo: "/integrations/bleaumpay.png", category: "Payments" },
       { name: "IDScan", logo: "/integrations/idscan.png", category: "Verification" },
       { name: "GREEN Dispensary Marketing", logo: "/integrations/greendispensary.jpg", category: "Marketing" },
     ],
@@ -101,11 +102,11 @@ const partners: Partner[] = [
     group: "general",
   },
   {
-    name: "Aeropay",
+    name: "Bleaum Pay",
     category: "PAYMENTS",
-    description: "Aeropay offers digital payment solutions that help retailers accept secure, bank-based transactions.",
-    logo: "/integrations/aeropay.png",
-    logoAlt: "Aeropay Logo",
+    description: "Bleaum Pay brings card terminals, pay-by-bank, QR wallet and online payments into your POS and ecommerce.",
+    logo: "/integrations/bleaumpay.png",
+    logoAlt: "Bleaum Pay Logo",
     status: "Active",
     group: "regulated",
   },
@@ -183,6 +184,7 @@ const partners: Partner[] = [
     status: "Active",
     group: "regulated",
   },
+  /* Springbig: not a partner right now, on pause
   {
     name: "Springbig",
     category: "LOYALTY",
@@ -192,6 +194,7 @@ const partners: Partner[] = [
     status: "Active",
     group: "regulated",
   },
+  */
   {
     name: "Blackleaf",
     category: "MARKETING",
