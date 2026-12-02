@@ -46,7 +46,7 @@ const tileGroups: { title: string; items: Tile[] }[] = [
       // Springbig: not a partner right now, on pause
       // { name: "Springbig", logo: "/integrations/springbig.png", category: "Loyalty" },
       { name: "Blackleaf", logo: "/integrations/blackleaf.png", category: "Marketing" },
-      { name: "Bleaum Pay", logo: "/integrations/bleaumpay.png", category: "Payments" },
+      { name: "Bleaum Pay", logo: "/integrations/bleaumpay-logo.png", category: "Payments" },
       { name: "IDScan", logo: "/integrations/idscan.png", category: "Verification" },
       { name: "GREEN Dispensary Marketing", logo: "/integrations/greendispensary.jpg", category: "Marketing" },
     ],
@@ -105,7 +105,7 @@ const partners: Partner[] = [
     name: "Bleaum Pay",
     category: "PAYMENTS",
     description: "Bleaum Pay brings card terminals, pay-by-bank, QR wallet and online payments into your POS and ecommerce.",
-    logo: "/integrations/bleaumpay.png",
+    logo: "/integrations/bleaumpay-logo.png",
     logoAlt: "Bleaum Pay Logo",
     status: "Active",
     group: "regulated",

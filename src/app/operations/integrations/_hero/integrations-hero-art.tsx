@@ -129,7 +129,7 @@ const ROADS = [road(0, MID, -1, -1), road(MID, 0, 1, -1), road(MID, 2 * MID, -1,
 
 const FLOAT = 66 // a tile's middle above its plinth
 // Live integrations only (QuickBooks is still Coming Soon). The fourth road is state reporting, which has no logo.
-const LOGOS = ["/integrations/googleanalytics.png", "/integrations/bleaumpay.png", "/integrations/idscan.png"]
+const LOGOS = ["/integrations/googleanalytics.png", "/integrations/bleaumpay-logo.png", "/integrations/idscan.png"]
 const STATE = { Icon: icons.StateSyncIcon, cx: ROADS[3].to[0], cy: ROADS[3].to[1] - FLOAT }
 
 // A partner's plinth at the end of its road. hero-iso.ts puts its origin at (330, 262).
