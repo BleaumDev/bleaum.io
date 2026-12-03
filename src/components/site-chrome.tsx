@@ -4,7 +4,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
-import { InstagramIcon, LinkedinIcon, MenuIcon, TwitterIcon, XIcon } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { BookOpenIcon, ChevronDownIcon, HomeIcon, InstagramIcon, LayoutGridIcon, LifeBuoyIcon, LinkedinIcon, MenuIcon, TwitterIcon, XIcon } from "lucide-react"
 import { DemoLink } from "@/components/views/home-client"
 import { footer, nav } from "@/components/views/home-content"
 import * as ui from "@/components/views/home-ui"
@@ -32,12 +33,6 @@ const menuIcons: Record<string, typeof icons.PosIcon> = {
   "/support": icons.SupportIcon,
 }
 
-// Nav links and menu buttons share one look.
-const navLink =
-  "whitespace-nowrap border-b-2 border-transparent py-1.5 text-[.9375rem] font-medium text-fog-300 transition-[color,border-color] duration-200 hover:border-copper-400 hover:text-white"
-const summary = `${navLink} flex cursor-pointer list-none items-center gap-2 group-open/m:border-copper-400 group-open/m:text-white [&::-webkit-details-marker]:hidden after:size-1.5 after:-translate-y-0.5 after:rotate-45 after:border-current after:[border-width:0_1.5px_1.5px_0] after:transition-transform after:duration-200 after:ease-soft group-open/m:after:translate-y-px group-open/m:after:rotate-[225deg]`
-// Same trigger inside the mobile panel: full-width row with the chevron on the right.
-const mobileSummary = `${summary} justify-between border-b border-b-white/10 py-3.5 text-base`
 const footLink ="text-fog-300 transition-colors duration-200 hover:text-white hover:underline hover:decoration-copper-400 hover:underline-offset-4"
 
 // Each row's icon assembles every time its menu opens, one after another down the list;
@@ -279,12 +274,160 @@ function DesktopNav() {
   )
 }
 
+// Phone and tablet navigation: a drawer that slides in from the left, plus a tab bar along the bottom on phones.
+// Both sit outside the sticky header (its hide-on-scroll transform would otherwise become their containing block).
+const row =
+  "group/s flex w-full items-center justify-between border-b border-b-white/10 py-3.5 text-left text-base font-medium text-fog-300 transition-colors duration-200 hover:text-white aria-expanded:text-white"
+
+function Section({ id, label, open, onToggle, children }: { id: string; label: string; open: boolean; onToggle: () => void; children: React.ReactNode }) {
+  return (
+    <div>
+      <button type="button" className={row} aria-expanded={open} aria-controls={`drawer-${id}`} onClick={onToggle}>
+        {label}
+        <ChevronDownIcon size={18} aria-hidden="true" className="transition-transform duration-200 ease-soft group-aria-expanded/s:rotate-180" />
+      </button>
+      {/* Height animates 0fr to 1fr; `inert` keeps a folded section's links out of the tab order. */}
+      <div
+        id={`drawer-${id}`}
+        inert={!open}
+        className={`grid transition-[grid-template-rows] duration-300 ease-soft motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="py-3">{children}</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Drawer({ open, section, setSection, onClose, closeBtn }: { open: boolean; section: Menu | null; setSection: (m: Menu | null) => void; onClose: () => void; closeBtn: React.RefObject<HTMLButtonElement | null> }) {
+  const panel = useRef<HTMLDivElement>(null)
+  const toggle = (m: Menu) => () => setSection(section === m ? null : m)
+
+  // Focus stays inside the open drawer: Tab wraps from the last control to the first and back.
+  const trap = (e: React.KeyboardEvent) => {
+    if (e.key !== "Tab") return
+    const f = Array.from(panel.current!.querySelectorAll<HTMLElement>("a[href], button")).filter((n) => !n.closest("[inert]"))
+    const [first, last] = [f[0], f[f.length - 1]]
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault()
+      first.focus()
+    }
+  }
+
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className={`fixed inset-0 z-[70] bg-navy-950/70 backdrop-blur-[2px] transition-opacity duration-300 motion-reduce:transition-none lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      />
+      <div
+        ref={panel}
+        id="mobile-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        inert={!open}
+        onKeyDown={trap}
+        onClick={(e) => (e.target as Element).closest("a") && onClose()}
+        className={`fixed inset-y-0 left-0 z-[71] flex w-[min(88vw,22rem)] flex-col border-r border-r-copper-400/40 bg-navy-950 text-white shadow-[40px_0_60px_-30px_rgba(0,0,0,.7)] transition-[transform,visibility] duration-300 ease-soft motion-reduce:transition-none lg:hidden ${open ? "visible translate-x-0" : "invisible -translate-x-full"}`}
+      >
+        <div className="flex min-h-16 shrink-0 items-center justify-between border-b border-b-white/10 px-5">
+          <Brand />
+          <button
+            ref={closeBtn}
+            type="button"
+            aria-label="Close menu"
+            onClick={onClose}
+            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-ctl text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.3)] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1.5px_#fff]"
+          >
+            <XIcon size={20} aria-hidden="true" />
+          </button>
+        </div>
+        <nav aria-label="Main (mobile)" className="flex-1 overflow-y-auto overscroll-contain px-5 py-1">
+          <Link href="/operations/integrations" className={row}>Integrations</Link>
+          <Link href={nav.industries.href} className={row}>{nav.industries.text}</Link>
+          <Section id="product" label="Product" open={section === "product"} onToggle={toggle("product")}>
+            <div className="grid gap-4">
+              {nav.product.map((g) => (
+                <div key={g.heading}>
+                  <h3 className="mb-2 px-2.5 font-body text-[.75rem] font-semibold uppercase leading-[normal] tracking-[.08em] text-copper-400">{g.heading}</h3>
+                  <div className="grid gap-1">
+                    <MenuLinks links={g.links} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Section>
+          <Section id="resources" label="Resources" open={section === "resources"} onToggle={toggle("resources")}>
+            <div className="grid gap-1"><MenuLinks links={nav.resources} /></div>
+          </Section>
+          <Section id="company" label="Company" open={section === "company"} onToggle={toggle("company")}>
+            <div className="grid gap-1"><MenuLinks links={nav.company} /></div>
+          </Section>
+        </nav>
+        <div className="shrink-0 border-t border-t-white/10 p-5">
+          <DemoLink className={`${ui.btnCopper} w-full`}>{nav.demo}</DemoLink>
+        </div>
+      </div>
+    </>
+  )
+}
+
+const tab =
+  "relative flex min-h-16 w-full cursor-pointer flex-col items-center justify-center gap-1 text-[.6875rem] font-medium text-fog-300 transition-colors duration-200 hover:text-white data-[on]:text-copper-400 before:absolute before:top-0 before:h-0.5 before:w-8 before:rounded-b-full before:bg-copper-400 before:opacity-0 before:transition-opacity data-[on]:before:opacity-100"
+
+// Phones only. Home and Support are links; Product, Resources and Menu open the drawer (Product and Resources
+// already unfolded). A tab lights up when you are on one of its pages.
+function TabBar({ show }: { show: (s: Menu | null) => void }) {
+  const path = usePathname()
+  const at = (...p: string[]) => p.some((x) => path === x || path.startsWith(x + "/"))
+  const link = (href: string, label: string, Icon: typeof HomeIcon, on: boolean) => (
+    <Link href={href} className={tab} data-on={on ? "" : undefined} aria-current={on ? "page" : undefined}>
+      <Icon size={22} aria-hidden="true" />
+      {label}
+    </Link>
+  )
+  const opener = (label: string, Icon: typeof HomeIcon, menu: Menu | null, on = false) => (
+    <button type="button" className={tab} data-on={on ? "" : undefined} aria-haspopup="dialog" aria-controls="mobile-drawer" onClick={() => show(menu)}>
+      <Icon size={22} aria-hidden="true" />
+      {label}
+    </button>
+  )
+  return (
+    <nav
+      aria-label="Mobile"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-t-white/10 bg-navy-950/95 pb-[env(safe-area-inset-bottom)] text-white backdrop-blur md:hidden"
+    >
+      <ul className="grid grid-cols-5">
+        <li>{link("/", "Home", HomeIcon, path === "/")}</li>
+        <li>{opener("Product", LayoutGridIcon, "product", at("/grow", "/operations"))}</li>
+        <li>{opener("Resources", BookOpenIcon, "resources", at("/resources", "/blog", "/docs"))}</li>
+        <li>{link(nav.utility[0].href, nav.utility[0].text, LifeBuoyIcon, at(nav.utility[0].href))}</li>
+        <li>{opener("Menu", MenuIcon, null)}</li>
+      </ul>
+    </nav>
+  )
+}
+
 export function SiteHeader() {
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [section, setSection] = useState<Menu | null>(null)
   const bar = useRef<HTMLDivElement>(null)
+  const closeBtn = useRef<HTMLButtonElement>(null)
+  const opener = useRef<HTMLElement | null>(null)
+  const show = (s: Menu | null = null) => {
+    setSection(s)
+    setOpen(true)
+  }
+  const close = () => setOpen(false)
 
   // Slides away on scroll down, returns on any scroll up so the nav is always one flick away.
-  // Stays put near the top, while the mobile menu is open or while keyboard focus is inside it
+  // Stays put near the top or while keyboard focus is inside it
   // (:focus-visible, not :focus-within, because a mouse click leaves focus on the link/button for good).
   useEffect(() => {
     const el = bar.current!
@@ -293,127 +436,106 @@ export function SiteHeader() {
       const dy = scrollY - last
       if (Math.abs(dy) < 6) return
       last = scrollY
-      const keep = scrollY < el.offsetHeight || el.querySelector(":focus-visible, #mobile-menu")
+      const keep = scrollY < el.offsetHeight || el.querySelector(":focus-visible")
       el.toggleAttribute("data-hidden", dy > 0 && !keep)
     }
     addEventListener("scroll", onScroll, { passive: true })
     return () => removeEventListener("scroll", onScroll)
   }, [])
 
-  // Mobile panel: close on outside click, link click or Escape.
+  // Open drawer: Escape closes it and the page behind stops scrolling.
   useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      // composedPath, not closest(): React swaps the button icon on toggle, so e.target is already detached here.
-      const inMobile = e.composedPath().some((n) => n instanceof Element && n.matches("#mobile-menu, [aria-controls=mobile-menu]"))
-      if (!inMobile) setMobileOpen(false)
-    }
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false)
-    // Growing past the mobile breakpoint puts the desktop nav back; drop the panel state with it.
-    const desktop = matchMedia("(min-width: 1024px)")
-    const onResize = () => desktop.matches && setMobileOpen(false)
-    document.addEventListener("click", onClick)
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
     document.addEventListener("keydown", onKey)
-    desktop.addEventListener("change", onResize)
+    document.body.style.overflow = "hidden"
     return () => {
-      document.removeEventListener("click", onClick)
       document.removeEventListener("keydown", onKey)
-      desktop.removeEventListener("change", onResize)
+      document.body.style.overflow = ""
     }
+  }, [open])
+
+  // Focus moves into the drawer when it opens and back to whatever opened it when it closes.
+  useEffect(() => {
+    if (open) {
+      opener.current = document.activeElement as HTMLElement
+      closeBtn.current?.focus()
+    } else opener.current?.focus()
+  }, [open])
+
+  // Growing past the mobile breakpoint puts the desktop nav back; drop the drawer with it.
+  useEffect(() => {
+    const desktop = matchMedia("(min-width: 1024px)")
+    const onResize = () => desktop.matches && setOpen(false)
+    desktop.addEventListener("change", onResize)
+    return () => desktop.removeEventListener("change", onResize)
   }, [])
 
   return (
-    <div
-      ref={bar}
-      onFocus={() => bar.current?.removeAttribute("data-hidden")}
-      className={`${ui.root} sticky top-0 z-50 transition-transform duration-300 ease-soft data-[hidden]:-translate-y-full motion-reduce:transition-none`}
-    >
-      <a className="absolute left-4 top-[-60px] z-[60] rounded-chip bg-copper-400 px-3.5 py-2 text-navy-900 focus:top-3" href="#main">
-        Skip to content
-      </a>
-      <header className="relative z-30 bg-navy-900 text-white">
-        <div className="bg-navy-950 text-[.8125rem] text-fog-300">
-          <div className={`${ui.wrap} flex min-h-10 items-center justify-between gap-4 max-md:justify-end`}>
-            <span className="max-md:hidden">{nav.tagline}</span>
-            <nav className="flex gap-1" aria-label="Utility">
-              {nav.utility.map((u) => (
-                <Link
-                  key={u.text}
-                  href={u.href}
-                  className="inline-flex min-h-8 items-center rounded-chip px-3 text-fog-300 transition-colors duration-200 hover:text-white"
-                >
-                  {u.text}
-                </Link>
-              ))}
-            </nav>
+    <>
+      <div
+        ref={bar}
+        onFocus={() => bar.current?.removeAttribute("data-hidden")}
+        className={`${ui.root} sticky top-0 z-50 transition-transform duration-300 ease-soft data-[hidden]:-translate-y-full motion-reduce:transition-none`}
+      >
+        <a className="absolute left-4 top-[-60px] z-[60] rounded-chip bg-copper-400 px-3.5 py-2 text-navy-900 focus:top-3" href="#main">
+          Skip to content
+        </a>
+        <header className="relative z-30 bg-navy-900 text-white">
+          <div className="bg-navy-950 text-[.8125rem] text-fog-300">
+            <div className={`${ui.wrap} flex min-h-10 items-center justify-between gap-4 max-md:justify-end`}>
+              <span className="max-md:hidden">{nav.tagline}</span>
+              <nav className="flex gap-1" aria-label="Utility">
+                {nav.utility.map((u) => (
+                  <Link
+                    key={u.text}
+                    href={u.href}
+                    className="inline-flex min-h-8 items-center rounded-chip px-3 text-fog-300 transition-colors duration-200 hover:text-white"
+                  >
+                    {u.text}
+                  </Link>
+                ))}
+              </nav>
+            </div>
           </div>
-        </div>
-        <div className={`${ui.wrap} flex min-h-16 items-center gap-x-3 py-3 lg:min-h-[76px] lg:gap-x-6 xl:gap-x-9`}>
-          <Brand />
-          <DesktopNav />
-          <div className="flex items-center gap-2 max-lg:ml-auto sm:gap-2.5">
-            <DemoLink className={`${ui.btnCopper} group gap-2 max-lg:min-h-10 max-lg:px-3.5 max-lg:py-2 max-sm:px-3 max-sm:text-sm`}>
-              {nav.demo}
-              <svg
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="size-4 transition-transform duration-400 ease-quart group-hover:translate-x-[3px] max-sm:hidden motion-reduce:transition-none"
-              >
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </DemoLink>
+          <div className={`${ui.wrap} flex min-h-16 items-center gap-x-3 py-3 lg:min-h-[76px] lg:gap-x-6 xl:gap-x-9`}>
             <button
               type="button"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-menu"
-              onClick={() => setMobileOpen((o) => !o)}
-              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-ctl text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.3)] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1.5px_#fff] lg:hidden"
+              aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="mobile-drawer"
+              onClick={() => show()}
+              className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-ctl text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.3)] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1.5px_#fff] lg:hidden"
             >
-              {mobileOpen ? <XIcon size={20} aria-hidden="true" /> : <MenuIcon size={20} aria-hidden="true" />}
+              <MenuIcon size={20} aria-hidden="true" />
             </button>
-          </div>
-        </div>
-        {mobileOpen && (
-          <nav
-            id="mobile-menu"
-            aria-label="Main (mobile)"
-            onClick={(e) => (e.target as Element).closest("a") && setMobileOpen(false)}
-            className="absolute inset-x-0 top-full z-40 max-h-[75dvh] animate-menu-in overflow-y-auto overscroll-contain border-t border-t-copper-400/50 bg-navy-950 shadow-[0_40px_60px_-30px_rgba(0,0,0,.7)] lg:hidden"
-          >
-            <div className={`${ui.wrap} py-2`}>
-              <Link href="/operations/integrations" className={`${mobileSummary} after:hidden`}>Integrations</Link>
-              <Link href={nav.industries.href} className={`${mobileSummary} after:hidden`}>{nav.industries.text}</Link>
-              <details className="group/m">
-                <summary className={mobileSummary}>Product</summary>
-                <div className="grid gap-4 py-3 md:grid-cols-2">
-                  {nav.product.map((g) => (
-                    <div key={g.heading}>
-                      <h3 className="mb-2 px-2.5 font-body text-[.75rem] font-semibold uppercase leading-[normal] tracking-[.08em] text-copper-400">{g.heading}</h3>
-                      <div className="grid gap-1">
-                        <MenuLinks links={g.links} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </details>
-              <details className="group/m">
-                <summary className={mobileSummary}>Resources</summary>
-                <div className="grid gap-1 py-3 md:grid-cols-2"><MenuLinks links={nav.resources} /></div>
-              </details>
-              <details className="group/m">
-                <summary className={mobileSummary}>Company</summary>
-                <div className="grid gap-1 py-3 md:grid-cols-2"><MenuLinks links={nav.company} /></div>
-              </details>
+            <Brand />
+            <DesktopNav />
+            <div className="flex items-center gap-2 max-lg:ml-auto sm:gap-2.5">
+              <DemoLink className={`${ui.btnCopper} group gap-2 max-lg:min-h-10 max-lg:px-3.5 max-lg:py-2 max-sm:px-3 max-sm:text-sm`}>
+                {nav.demo}
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-400 ease-quart group-hover:translate-x-[3px] max-sm:hidden motion-reduce:transition-none"
+                >
+                  <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </DemoLink>
             </div>
-          </nav>
-        )}
-      </header>
-    </div>
+          </div>
+        </header>
+      </div>
+      <div className={ui.root}>
+        <Drawer open={open} section={section} setSection={setSection} onClose={close} closeBtn={closeBtn} />
+        <TabBar show={show} />
+      </div>
+    </>
   )
 }
 
@@ -472,6 +594,8 @@ export function SiteFooter() {
           </div>
         </div>
       </footer>
+      {/* Keeps the phone tab bar from covering the last of the footer. */}
+      <div aria-hidden="true" className="h-16 bg-navy-950 md:hidden" />
     </div>
   )
 }
