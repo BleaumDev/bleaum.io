@@ -5,7 +5,7 @@ import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { usePathname } from "next/navigation"
-import { BookOpenIcon, ChevronDownIcon, HomeIcon, InstagramIcon, LayoutGridIcon, LifeBuoyIcon, LinkedinIcon, MenuIcon, TwitterIcon, XIcon } from "lucide-react"
+import { Building2Icon, ChevronDownIcon, HomeIcon, InstagramIcon, LayoutGridIcon, LinkedinIcon, MenuIcon, PlugIcon, TwitterIcon, XIcon } from "lucide-react"
 import { DemoLink } from "@/components/views/home-client"
 import { footer, nav } from "@/components/views/home-content"
 import * as ui from "@/components/views/home-ui"
@@ -349,8 +349,9 @@ function Drawer({ open, section, setSection, onClose, closeBtn }: { open: boolea
           </button>
         </div>
         <nav aria-label="Main (mobile)" className="flex-1 overflow-y-auto overscroll-contain px-5 py-1">
-          <Link href="/operations/integrations" className={row}>Integrations</Link>
-          <Link href={nav.industries.href} className={row}>{nav.industries.text}</Link>
+          {/* Phones have these two in the bottom tab bar, so the drawer only lists them from tablet width up. */}
+          <Link href="/operations/integrations" className={`${row} max-md:hidden`}>Integrations</Link>
+          <Link href={nav.industries.href} className={`${row} max-md:hidden`}>{nav.industries.text}</Link>
           <Section id="product" label="Product" open={section === "product"} onToggle={toggle("product")}>
             <div className="grid gap-4">
               {nav.product.map((g) => (
@@ -381,11 +382,14 @@ function Drawer({ open, section, setSection, onClose, closeBtn }: { open: boolea
 const tab =
   "relative flex min-h-16 w-full cursor-pointer flex-col items-center justify-center gap-1 text-[.6875rem] font-medium text-fog-300 transition-colors duration-200 hover:text-white data-[on]:text-copper-400 before:absolute before:top-0 before:h-0.5 before:w-8 before:rounded-b-full before:bg-copper-400 before:opacity-0 before:transition-opacity data-[on]:before:opacity-100"
 
-// Phones only. Home and Support are links; Product, Resources and Menu open the drawer (Product and Resources
-// already unfolded). A tab lights up when you are on one of its pages.
+// Phones only. Home, Integrations and Industries are links; Product opens the drawer with its section unfolded and
+// Menu opens it as is (Resources and Company live there; Support is in the strip above the header).
+// A tab lights up when you are on one of its pages.
 function TabBar({ show }: { show: (s: Menu | null) => void }) {
   const path = usePathname()
   const at = (...p: string[]) => p.some((x) => path === x || path.startsWith(x + "/"))
+  // Integrations lives under /operations, so Product only lights up for the other pages there.
+  const integrations = at("/operations/integrations")
   const link = (href: string, label: string, Icon: typeof HomeIcon, on: boolean) => (
     <Link href={href} className={tab} data-on={on ? "" : undefined} aria-current={on ? "page" : undefined}>
       <Icon size={22} aria-hidden="true" />
@@ -405,9 +409,9 @@ function TabBar({ show }: { show: (s: Menu | null) => void }) {
     >
       <ul className="grid grid-cols-5">
         <li>{link("/", "Home", HomeIcon, path === "/")}</li>
-        <li>{opener("Product", LayoutGridIcon, "product", at("/grow", "/operations"))}</li>
-        <li>{opener("Resources", BookOpenIcon, "resources", at("/resources", "/blog", "/docs"))}</li>
-        <li>{link(nav.utility[0].href, nav.utility[0].text, LifeBuoyIcon, at(nav.utility[0].href))}</li>
+        <li>{opener("Product", LayoutGridIcon, "product", at("/grow", "/operations") && !integrations)}</li>
+        <li>{link("/operations/integrations", "Integrations", PlugIcon, integrations)}</li>
+        <li>{link(nav.industries.href, nav.industries.text, Building2Icon, at(nav.industries.href))}</li>
         <li>{opener("Menu", MenuIcon, null)}</li>
       </ul>
     </nav>
