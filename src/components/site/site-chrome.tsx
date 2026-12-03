@@ -274,7 +274,8 @@ function DesktopNav() {
   )
 }
 
-// Phone and tablet navigation: a drawer that slides in from the left, plus a tab bar along the bottom on phones.
+// Phone and tablet navigation: a drawer that slides in from the left. Tablets open it from the header's menu button;
+// phones have a tab bar along the bottom instead (its Menu tab opens the drawer), so no header button there.
 // Both sit outside the sticky header (its hide-on-scroll transform would otherwise become their containing block).
 const row =
   "group/s flex w-full items-center justify-between border-b border-b-white/10 py-3.5 text-left text-base font-medium text-fog-300 transition-colors duration-200 hover:text-white aria-expanded:text-white"
@@ -505,7 +506,7 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="mobile-drawer"
               onClick={() => show()}
-              className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-ctl text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.3)] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1.5px_#fff] lg:hidden"
+              className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-ctl text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.3)] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1.5px_#fff] max-md:hidden lg:hidden"
             >
               <MenuIcon size={20} aria-hidden="true" />
             </button>
