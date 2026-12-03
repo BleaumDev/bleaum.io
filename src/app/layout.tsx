@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/components/contexts/theme-provider";
-import { SiteHeader, SiteFooter } from "@/components/site-chrome";
+import { SiteHeader, SiteFooter } from "@/components/site/site-chrome";
 import { Space_Grotesk } from "next/font/google";
 import "@/styles/globals.css";
 import Script from 'next/script';
-import AnalyticsTracker from "@/components/AnalyticsTracker";
-import ScrollToTop from "@/components/ScrollToTop";
+import AnalyticsTracker from "@/components/site/AnalyticsTracker";
+import ScrollToTop from "@/components/site/ScrollToTop";
 import { GA_TRACKING_ID } from "@/lib/analytics";
-import { JsonLd } from "@/components/json-ld";
+import { JsonLd } from "@/components/site/json-ld";
 import { footer } from "@/components/views/home-content";
 import { SITE_URL } from "@/lib/site";
 

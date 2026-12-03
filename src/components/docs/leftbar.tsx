@@ -7,9 +7,9 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Logo, NavMenu } from "./navbar";
-import { Button } from "./ui/button";
+import { Button } from "@/components/ui/button";
 import { AlignLeftIcon } from "lucide-react";
-import { DialogTitle } from "./ui/dialog";
+import { DialogTitle } from "@/components/ui/dialog";
 import DocsMenu from "./docs-menu";
 
 export function Leftbar() {

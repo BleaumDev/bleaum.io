@@ -1,8 +1,8 @@
-import DocsBreadcrumb from "@/components/docs-breadcrumb";
-import DocsMenu from "@/components/docs-menu";
-import Pagination from "@/components/pagination";
-import Toc from "@/components/toc";
-import { Leftbar } from "@/components/leftbar";
+import DocsBreadcrumb from "@/components/docs/docs-breadcrumb";
+import DocsMenu from "@/components/docs/docs-menu";
+import Pagination from "@/components/docs/pagination";
+import Toc from "@/components/docs/toc";
+import { Leftbar } from "@/components/docs/leftbar";
 import { Bloom } from "@/components/views/bloom";
 import * as ui from "@/components/views/home-ui";
 import { page_routes } from "@/lib/routes-config";

@@ -3,7 +3,7 @@
 import React from 'react';
 import { ShoppingCartIcon, GlobeIcon, GiftIcon, CreditCardIcon, TruckIcon, BarChart2Icon, ShieldCheckIcon, BoxesIcon, PlugIcon, BookOpenIcon, UsersIcon, InfoIcon, LifeBuoyIcon, Building2Icon } from "lucide-react";
 import Link from "next/link";
-import { buttonVariants } from "./ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import Anchor from "./anchor";
 import { SheetLeftbar } from "./leftbar";
 // import { page_routes } from "@/lib/routes-config";
